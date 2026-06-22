@@ -1,0 +1,117 @@
+import { Upload, Wand2, Share2 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+
+interface Step {
+  number: string;
+  Icon: LucideIcon;
+  title: string;
+  description: string;
+  detail: string;
+}
+
+const steps: Step[] = [
+  {
+    number: '01',
+    Icon: Upload,
+    title: 'Vyberte styl a předejte fotky',
+    description:
+      'Zvolíte si styl a barevnou paletu. Fotky nám pošlete přes Google Drive nebo Úschovna.cz — nebo nám jednoduše dejte kontakt na vašeho fotografa a my se s ním domluvíme přímo za vás.',
+    detail: 'Google Drive · Úschovna.cz · Kontakt na fotografa',
+  },
+  {
+    number: '02',
+    Icon: Wand2,
+    title: 'My postavíme váš web na klíč',
+    description:
+      'Náš tým sestaví krásný interaktivní příběh vašeho dne — časová osa, galerie, váš příběh. Do 3 pracovních dnů máte výsledek ke schválení.',
+    detail: '≤ 3 pracovní dny · 1 kolo korektur zdarma',
+  },
+  {
+    number: '03',
+    Icon: Share2,
+    title: 'Sdílejte s rodinou a přáteli',
+    description:
+      'Obdržíte unikátní odkaz. Jeden klik ve WhatsApp nebo emailu a celý příběh vašeho dne se otevře komukoliv na světě — bez instalace, bez registrace.',
+    detail: 'WhatsApp · Email · Instagram',
+  },
+];
+
+export default function HowItWorksSection() {
+  return (
+    <section
+      id="jak-to-funguje"
+      aria-labelledby="how-it-works-heading"
+      className="py-24 px-6 bg-cream"
+    >
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center mb-16">
+          <p className="text-gold text-xs tracking-[0.2em] uppercase font-medium mb-3">
+            Jak to funguje
+          </p>
+          <h2
+            id="how-it-works-heading"
+            className="font-serif text-3xl md:text-4xl lg:text-5xl text-charcoal"
+          >
+            Tři kroky k{' '}
+            <em className="italic text-gold">dokonalé vzpomínce</em>
+          </h2>
+          <p className="text-charcoal/55 mt-4 max-w-lg mx-auto text-base md:text-lg">
+            Žádná technická znalost. Jen vaše fotky a příběh — o zbytek se postaráme my.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
+          {steps.map(({ number, Icon, title, description, detail }, index) => (
+            <article
+              key={number}
+              aria-labelledby={`step-${number}-title`}
+              className="group flex flex-col items-start"
+            >
+              {/* Icon circle with step number badge */}
+              <div className="relative mb-6">
+                <div className="w-16 h-16 rounded-full bg-champagne border border-gold/20 group-hover:border-gold/60 transition-colors duration-300 flex items-center justify-center">
+                  <Icon className="w-6 h-6 text-gold" aria-hidden="true" />
+                </div>
+                <span
+                  className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-charcoal text-cream text-xs font-semibold flex items-center justify-center"
+                  aria-label={`Krok číslo ${index + 1}`}
+                >
+                  {index + 1}
+                </span>
+              </div>
+
+              {/* Step number label */}
+              <span className="text-gold/50 text-xs font-medium tracking-[0.2em] uppercase mb-2">
+                Krok {number}
+              </span>
+
+              <h3
+                id={`step-${number}-title`}
+                className="font-serif text-xl text-charcoal mb-3 font-medium"
+              >
+                {title}
+              </h3>
+
+              <p className="text-charcoal/60 text-sm md:text-base leading-relaxed mb-4 flex-1">
+                {description}
+              </p>
+
+              <p className="text-gold text-xs font-medium tracking-wide">{detail}</p>
+            </article>
+          ))}
+        </div>
+
+        {/* Bottom CTA */}
+        <div className="mt-16 text-center">
+          <a
+            href="#kontakt"
+            aria-label="Zahájit objednávku digitální fotoknihy na klíč"
+            className="group inline-flex items-center gap-2 bg-charcoal text-cream px-8 py-4 text-sm font-medium tracking-wide hover:bg-gold transition-all duration-300 rounded-sm shadow-md"
+          >
+            Začít objednávku
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
