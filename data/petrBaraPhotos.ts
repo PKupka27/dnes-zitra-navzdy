@@ -1,0 +1,165 @@
+// Auto-generated — do not edit manually
+
+export interface Photo {
+  id: string;
+  src: string;
+  caption?: string;
+  portrait?: boolean;
+  objectPosition?: string;
+}
+
+export interface Chapter {
+  id: string;
+  title: string;
+  subtitle?: string;
+  photos: Photo[];
+}
+
+export const weddingInfoPB = {
+  coupleNames: "Petr & Bára",
+  bride: "Bára",
+  groom: "Petr",
+  date: "28. června 2025",
+  siteTitle: "Naše svatba",
+  tagline: "Náš nejkrásnější den",
+  closingQuote: "Dnes, zítra a navždy.",
+  photographer: "Redlich Photography",
+} as const;
+
+export const chapters: Chapter[] = [
+  {
+    id: "priprava",
+    title: "Přípravy",
+    subtitle: "Ranní chvíle před obřadem",
+    photos: [
+      { id: "priprava-1", src: "/redlichovi/Redlichovi-01689.jpg", portrait: true },
+      { id: "priprava-2", src: "/redlichovi/Redlichovi-01717.jpg", portrait: true },
+      { id: "priprava-3", src: "/redlichovi/Redlichovi-01746.jpg", portrait: true },
+      { id: "priprava-4", src: "/redlichovi/Redlichovi-01816.jpg", portrait: true },
+      { id: "priprava-5", src: "/redlichovi/Redlichovi-01853.jpg", portrait: true },
+      { id: "priprava-6", src: "/redlichovi/Redlichovi-01886.jpg", portrait: false },
+      { id: "priprava-7", src: "/redlichovi/Redlichovi-01917.jpg", portrait: true },
+      { id: "priprava-8", src: "/redlichovi/Redlichovi-01959.jpg", portrait: true },
+      { id: "priprava-9", src: "/redlichovi/Redlichovi-01997.jpg", portrait: true },
+      { id: "priprava-10", src: "/redlichovi/Redlichovi-02034.jpg", portrait: false },
+      { id: "priprava-11", src: "/redlichovi/Redlichovi-02068.jpg", portrait: true },
+      { id: "priprava-12", src: "/redlichovi/Redlichovi-02098.jpg", portrait: true },
+      { id: "priprava-13", src: "/redlichovi/Redlichovi-02144.jpg", portrait: true },
+      { id: "priprava-14", src: "/redlichovi/Redlichovi-02169.jpg", portrait: true },
+      { id: "priprava-15", src: "/redlichovi/Redlichovi-02186.jpg", portrait: true },
+      { id: "priprava-16", src: "/redlichovi/Redlichovi-02220.jpg", portrait: true },
+      { id: "priprava-17", src: "/redlichovi/Redlichovi-02405.jpg", portrait: true },
+      { id: "priprava-18", src: "/redlichovi/Redlichovi-02461.jpg", portrait: false },
+    ],
+  },
+  {
+    id: "obrad",
+    title: "Obřad",
+    subtitle: "Ten nejmocnější okamžik",
+    photos: [
+      { id: "obrad-1", src: "/redlichovi/Redlichovi-02489.jpg", portrait: true },
+      { id: "obrad-2", src: "/redlichovi/Redlichovi-02520.jpg", portrait: true },
+      { id: "obrad-3", src: "/redlichovi/Redlichovi-02543.jpg", portrait: false },
+      { id: "obrad-4", src: "/redlichovi/Redlichovi-02578.jpg", portrait: false },
+      { id: "obrad-5", src: "/redlichovi/Redlichovi-02603.jpg", portrait: false },
+      { id: "obrad-6", src: "/redlichovi/Redlichovi-02637.jpg", portrait: true },
+      { id: "obrad-7", src: "/redlichovi/Redlichovi-02676.jpg", portrait: false },
+      { id: "obrad-8", src: "/redlichovi/Redlichovi-02707.jpg", portrait: true },
+      { id: "obrad-9", src: "/redlichovi/Redlichovi-02733.jpg", portrait: true },
+      { id: "obrad-10", src: "/redlichovi/Redlichovi-02760.jpg", portrait: true },
+      { id: "obrad-11", src: "/redlichovi/Redlichovi-02791.jpg", portrait: true },
+      { id: "obrad-12", src: "/redlichovi/Redlichovi-02823.jpg", portrait: false },
+      { id: "obrad-13", src: "/redlichovi/Redlichovi-02862.jpg", portrait: true },
+      { id: "obrad-14", src: "/redlichovi/Redlichovi-02906.jpg", portrait: true },
+      { id: "obrad-15", src: "/redlichovi/Redlichovi-02945.jpg", portrait: true },
+      { id: "obrad-16", src: "/redlichovi/Redlichovi-02980.jpg", portrait: false },
+      { id: "obrad-17", src: "/redlichovi/Redlichovi-03009.jpg", portrait: true },
+      { id: "obrad-18", src: "/redlichovi/Redlichovi-03051.jpg", portrait: true },
+      { id: "obrad-19", src: "/redlichovi/Redlichovi-03071.jpg", portrait: true },
+      { id: "obrad-20", src: "/redlichovi/Redlichovi-03139.jpg", portrait: true },
+    ],
+  },
+  {
+    id: "portret",
+    title: "Portréty",
+    subtitle: "Jen vy dva",
+    photos: [
+      { id: "portret-1", src: "/redlichovi/Redlichovi-03193.jpg", portrait: false },
+      { id: "portret-2", src: "/redlichovi/Redlichovi-03262.jpg", portrait: true },
+      { id: "portret-3", src: "/redlichovi/Redlichovi-03295.jpg", portrait: false },
+      { id: "portret-4", src: "/redlichovi/Redlichovi-03327.jpg", portrait: true },
+      { id: "portret-5", src: "/redlichovi/Redlichovi-03354.jpg", portrait: true },
+      { id: "portret-6", src: "/redlichovi/Redlichovi-03384.jpg", portrait: true },
+      { id: "portret-7", src: "/redlichovi/Redlichovi-03409.jpg", portrait: false },
+      { id: "portret-8", src: "/redlichovi/Redlichovi-03428.jpg", portrait: false },
+      { id: "portret-9", src: "/redlichovi/Redlichovi-03443.jpg", portrait: true },
+      { id: "portret-10", src: "/redlichovi/Redlichovi-03466.jpg", portrait: true },
+      { id: "portret-11", src: "/redlichovi/Redlichovi-03528.jpg", portrait: true },
+      { id: "portret-12", src: "/redlichovi/Redlichovi-03557.jpg", portrait: false },
+      { id: "portret-13", src: "/redlichovi/Redlichovi-03586.jpg", portrait: true },
+      { id: "portret-14", src: "/redlichovi/Redlichovi-03608.jpg", portrait: true },
+      { id: "portret-15", src: "/redlichovi/Redlichovi-03624.jpg", portrait: true },
+      { id: "portret-16", src: "/redlichovi/Redlichovi-03651.jpg", portrait: true },
+      { id: "portret-17", src: "/redlichovi/Redlichovi-03684.jpg", portrait: true },
+      { id: "portret-18", src: "/redlichovi/Redlichovi-03712.jpg", portrait: true },
+      { id: "portret-19", src: "/redlichovi/Redlichovi-03760.jpg", portrait: true },
+      { id: "portret-20", src: "/redlichovi/Redlichovi-03776.jpg", portrait: true },
+    ],
+  },
+  {
+    id: "hostina",
+    title: "Hostina",
+    subtitle: "Oslava a tanec",
+    photos: [
+      { id: "hostina-1", src: "/redlichovi/Redlichovi-03806.jpg", portrait: false },
+      { id: "hostina-2", src: "/redlichovi/Redlichovi-03887.jpg", portrait: false },
+      { id: "hostina-3", src: "/redlichovi/Redlichovi-03924.jpg", portrait: false },
+      { id: "hostina-4", src: "/redlichovi/Redlichovi-03956.jpg", portrait: true },
+      { id: "hostina-5", src: "/redlichovi/Redlichovi-03972.jpg", portrait: false },
+      { id: "hostina-6", src: "/redlichovi/Redlichovi-04008.jpg", portrait: false },
+      { id: "hostina-7", src: "/redlichovi/Redlichovi-04041.jpg", portrait: false },
+      { id: "hostina-8", src: "/redlichovi/Redlichovi-04073.jpg", portrait: true },
+      { id: "hostina-9", src: "/redlichovi/Redlichovi-04102.jpg", portrait: true },
+      { id: "hostina-10", src: "/redlichovi/Redlichovi-04127.jpg", portrait: true },
+      { id: "hostina-11", src: "/redlichovi/Redlichovi-04147.jpg", portrait: false },
+      { id: "hostina-12", src: "/redlichovi/Redlichovi-04175.jpg", portrait: true },
+      { id: "hostina-13", src: "/redlichovi/Redlichovi-04204.jpg", portrait: true },
+      { id: "hostina-14", src: "/redlichovi/Redlichovi-04234.jpg", portrait: false },
+      { id: "hostina-15", src: "/redlichovi/Redlichovi-04248.jpg", portrait: true },
+      { id: "hostina-16", src: "/redlichovi/Redlichovi-04274.jpg", portrait: true },
+      { id: "hostina-17", src: "/redlichovi/Redlichovi-04295.jpg", portrait: true },
+      { id: "hostina-18", src: "/redlichovi/Redlichovi-04325.jpg", portrait: false },
+      { id: "hostina-19", src: "/redlichovi/Redlichovi-04348.jpg", portrait: true },
+      { id: "hostina-20", src: "/redlichovi/Redlichovi-04384.jpg", portrait: true },
+      { id: "hostina-21", src: "/redlichovi/Redlichovi-04423.jpg", portrait: true },
+      { id: "hostina-22", src: "/redlichovi/Redlichovi-04448.jpg", portrait: true },
+      { id: "hostina-23", src: "/redlichovi/Redlichovi-04463.jpg", portrait: false },
+      { id: "hostina-24", src: "/redlichovi/Redlichovi-04487.jpg", portrait: true },
+      { id: "hostina-25", src: "/redlichovi/Redlichovi-04501.jpg", portrait: true },
+    ],
+  },
+  {
+    id: "zaver",
+    title: "Zakončení",
+    subtitle: "Noční chvíle, nezapomenutelné",
+    photos: [
+      { id: "zaver-1", src: "/redlichovi/Redlichovi-04529.jpg", portrait: true },
+      { id: "zaver-2", src: "/redlichovi/Redlichovi-04547.jpg", portrait: true },
+      { id: "zaver-3", src: "/redlichovi/Redlichovi-04575.jpg", portrait: true },
+      { id: "zaver-4", src: "/redlichovi/Redlichovi-04591.jpg", portrait: true },
+      { id: "zaver-5", src: "/redlichovi/Redlichovi-04632.jpg", portrait: true },
+      { id: "zaver-6", src: "/redlichovi/Redlichovi-04655.jpg", portrait: true },
+      { id: "zaver-7", src: "/redlichovi/Redlichovi-04678.jpg", portrait: true },
+      { id: "zaver-8", src: "/redlichovi/Redlichovi-04707.jpg", portrait: true },
+      { id: "zaver-9", src: "/redlichovi/Redlichovi-04738.jpg", portrait: true },
+      { id: "zaver-10", src: "/redlichovi/Redlichovi-04779.jpg", portrait: true },
+      { id: "zaver-11", src: "/redlichovi/Redlichovi-04797.jpg", portrait: true },
+      { id: "zaver-12", src: "/redlichovi/Redlichovi-04851.jpg", portrait: false },
+      { id: "zaver-13", src: "/redlichovi/Redlichovi-04873.jpg", portrait: false },
+      { id: "zaver-14", src: "/redlichovi/Redlichovi-04911.jpg", portrait: true },
+      { id: "zaver-15", src: "/redlichovi/Redlichovi-04933.jpg", portrait: true },
+      { id: "zaver-16", src: "/redlichovi/Redlichovi-05002.jpg", portrait: true },
+      { id: "zaver-17", src: "/redlichovi/Redlichovi-05048.jpg", portrait: true },
+    ],
+  },
+];
