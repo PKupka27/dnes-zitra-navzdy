@@ -23,7 +23,7 @@ export default function ProblemSolutionSection() {
     <section
       id="proc-digitalni"
       aria-labelledby="problem-solution-heading"
-      className="py-24 px-6 bg-cream-dark"
+      className="py-24 px-6 bg-champagne-light"
     >
       <div className="max-w-6xl mx-auto">
         {/* Section header */}

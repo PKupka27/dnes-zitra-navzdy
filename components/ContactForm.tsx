@@ -122,7 +122,7 @@ export default function ContactForm() {
             >
               <option value="na-klic">Na klíč — 1 990 Kč (zaváděcí cena)</option>
               <option value="individualni">Individuální — od 7 990 Kč</option>
-              <option value="samoobsluha">Samoobsluha — upozornit při spuštění</option>
+              <option value="samoobsluha">Samoobsluha — 990 Kč</option>
             </select>
           </div>
 
