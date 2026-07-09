@@ -70,7 +70,9 @@ export default function HeroSection() {
             />
           </a>
           <a
-            href="#demo"
+            href="https://album.dneszitranavzdy.cz/album"
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label="Prohlédnout živé demo digitální fotoknihy"
             className="inline-flex items-center justify-center gap-2 border border-charcoal/25 text-charcoal px-8 py-4 text-sm font-medium tracking-wide hover:border-gold hover:text-gold transition-all duration-300 rounded-sm w-full sm:w-auto"
           >
