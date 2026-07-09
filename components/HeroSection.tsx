@@ -50,7 +50,7 @@ export default function HeroSection() {
 
         {/* Value proposition */}
         <p className="text-charcoal/60 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
-          Pošlete nám 30–50 fotek a my vytvoříme krásný{' '}
+          Pošlete nám fotky a my vytvoříme krásný{' '}
           <strong className="font-medium text-charcoal/80">interaktivní příběh</strong> vašeho
           dne. Sdílíte jedním odkazem přes WhatsApp — rodina i přátelé
           kdekoliv na světě vidí vše okamžitě.

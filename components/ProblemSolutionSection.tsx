@@ -1,7 +1,7 @@
 import { X, Check } from 'lucide-react';
 
 const problems = [
-  'Stojí 8 000–20 000 Kč a leží na poličce',
+  'Leží na poličce — vidíte ji jen doma',
   'Poškodí se vodou, teplem nebo prostě časem',
   'Těžká na přenášení, sdílení je nemožné',
   'Rodina v zahraničí ji nikdy neuvidí',

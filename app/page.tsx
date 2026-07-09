@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import HeroSection from '@/components/HeroSection';
+import FeaturesSection from '@/components/FeaturesSection';
+import TemplatesSection from '@/components/TemplatesSection';
 import ProblemSolutionSection from '@/components/ProblemSolutionSection';
 import HowItWorksSection from '@/components/HowItWorksSection';
 import PricingSection from '@/components/PricingSection';
@@ -61,6 +63,8 @@ export default function HomePage() {
       {/* ─── Main content ─────────────────────────────────────────────── */}
       <main id="main-content" role="main">
         <HeroSection />
+        <FeaturesSection />
+        <TemplatesSection />
         <ProblemSolutionSection />
         <HowItWorksSection />
         <PricingSection />

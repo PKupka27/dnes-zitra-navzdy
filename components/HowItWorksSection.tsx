@@ -15,8 +15,8 @@ const steps: Step[] = [
     Icon: Upload,
     title: 'Vyberte styl a předejte fotky',
     description:
-      'Zvolíte si styl a barevnou paletu. Fotky nám pošlete přes Google Drive nebo Úschovna.cz — nebo nám jednoduše dejte kontakt na vašeho fotografa a my se s ním domluvíme přímo za vás.',
-    detail: 'Google Drive · Úschovna.cz · Kontakt na fotografa',
+      'Zvolíte si styl a barevnou paletu. Pak si album nakonfigurujete sami v online editoru — nebo nám fotky jednoduše pošlete přes Google Drive či Úschovna.cz a my vše sestavíme za vás.',
+    detail: 'Online editor · Google Drive · Úschovna.cz',
   },
   {
     number: '02',
