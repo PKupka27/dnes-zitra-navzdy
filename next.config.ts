@@ -1,7 +1,37 @@
 import type { NextConfig } from 'next';
 
+/**
+ * Multi-zone host: dneszitranavzdy.cz je hlavní appka.
+ * Všechny cesty které nepatří sem (= /{slug}) se přepisují na wedding-project.
+ *
+ * Pořadí v Next.js:
+ *   1. beforeFiles rewrites (před stránkami)
+ *   2. Stránky (pages / app routes)
+ *   3. fallback rewrites ← sem patří slug catch-all
+ *
+ * Local dev:  WEDDING_APP_URL=http://localhost:3333
+ * Production: WEDDING_APP_URL=https://album.dneszitranavzdy.cz
+ */
+const WEDDING_APP_URL = process.env.WEDDING_APP_URL ?? 'http://localhost:3333';
+
 const nextConfig: NextConfig = {
-  // Optimised for AWS Amplify SSR deployment — no special output needed for Gen 2
+  async rewrites() {
+    return {
+      beforeFiles: [],
+      afterFiles: [],
+      /**
+       * fallback: spustí se jen když žádná stránka ani soubor v /public neodpovídá.
+       * Tedy /cenik, /o-nas atd. obslouží tato appka normálně.
+       * Neznámý /{slug} jde do wedding-project.
+       */
+      fallback: [
+        {
+          source: '/:slug',
+          destination: `${WEDDING_APP_URL}/:slug`,
+        },
+      ],
+    };
+  },
 };
 
 export default nextConfig;

@@ -56,11 +56,13 @@ export function GuestBook({ weddingId }: Props) {
   const [loading, setLoading] = useState(true);
   const textRef = useRef<HTMLTextAreaElement>(null);
 
+  const API = process.env.NEXT_PUBLIC_API_URL ?? "https://api.dneszitranavzdy.cz";
+
   useEffect(() => {
     let cancelled = false;
     async function load() {
       try {
-        const res = await fetch(`/api/messages?weddingId=${encodeURIComponent(weddingId)}`);
+        const res = await fetch(`${API}/api/messages?weddingId=${encodeURIComponent(weddingId)}`);
         const data = await res.json();
         if (!cancelled) setMessages(data.messages ?? []);
       } catch {
@@ -71,11 +73,11 @@ export function GuestBook({ weddingId }: Props) {
     }
     load();
     return () => { cancelled = true; };
-  }, [weddingId]);
+  }, [weddingId, API]);
 
   async function loadMessages() {
     try {
-      const res = await fetch(`/api/messages?weddingId=${encodeURIComponent(weddingId)}`);
+      const res = await fetch(`${API}/api/messages?weddingId=${encodeURIComponent(weddingId)}`);
       const data = await res.json();
       setMessages(data.messages ?? []);
     } catch {
@@ -92,10 +94,10 @@ export function GuestBook({ weddingId }: Props) {
     setError("");
 
     try {
-      const res = await fetch("/api/messages", {
+      const res = await fetch(`${API}/api/messages`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ weddingId, author: author.trim(), text: text.trim() }),
+        body: JSON.stringify({ weddingId, guestName: author.trim(), messageText: text.trim() }),
       });
       if (!res.ok) {
         const err = await res.json();
