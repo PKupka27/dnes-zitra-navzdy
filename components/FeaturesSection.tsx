@@ -51,7 +51,7 @@ export default function FeaturesSection() {
     <section
       id="co-dostanete"
       aria-labelledby="features-heading"
-      className="py-24 px-6 bg-cream"
+      className="py-24 px-6 bg-champagne-light"
     >
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
