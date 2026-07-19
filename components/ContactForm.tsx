@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import type { FormEvent, ChangeEvent } from 'react';
-import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { Send, CheckCircle2, AlertCircle, Loader2, Mail, Phone } from 'lucide-react';
 
 type FormState = 'idle' | 'loading' | 'success' | 'error';
 
@@ -99,6 +99,24 @@ export default function ContactForm() {
             Napište nám a do 24 hodin se ozveme s dalším postupem. Bez závazků, bez zbytečných
             kroků.
           </p>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-6 text-sm text-charcoal/60">
+            <a
+              href="mailto:info@dneszitranavzdy.cz"
+              className="flex items-center gap-2 hover:text-gold transition-colors duration-200"
+            >
+              <Mail className="w-4 h-4 text-gold" aria-hidden="true" />
+              info@dneszitranavzdy.cz
+            </a>
+            <span className="hidden sm:block text-charcoal/25">·</span>
+            <a
+              href="tel:+420732579117"
+              className="flex items-center gap-2 hover:text-gold transition-colors duration-200"
+            >
+              <Phone className="w-4 h-4 text-gold" aria-hidden="true" />
+              732 579 117
+            </a>
+          </div>
         </div>
 
         <form
