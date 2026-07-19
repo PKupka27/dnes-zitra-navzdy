@@ -25,16 +25,23 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Neplatný formát e-mailové adresy.' }, { status: 400 });
     }
 
-    const res = await fetch(`${WEDDING_BE_URL}/api/contact-inquiry`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ coupleNames, email, weddingDate, message, plan }),
-    });
+    let res: Response;
+    try {
+      res = await fetch(`${WEDDING_BE_URL}/api/contact-inquiry`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ coupleNames, email, weddingDate, message, plan }),
+      });
+    } catch (fetchErr) {
+      const msg = fetchErr instanceof Error ? fetchErr.message : String(fetchErr);
+      console.error('[ContactForm] Fetch failed, WEDDING_BE_URL=' + WEDDING_BE_URL, msg);
+      return NextResponse.json({ error: 'Chyba spojení s backendem: ' + WEDDING_BE_URL + ' — ' + msg }, { status: 500 });
+    }
 
     if (!res.ok) {
       const errorBody = await res.text().catch(() => '');
       console.error('[ContactForm] Backend error:', res.status, errorBody);
-      throw new Error('Backend error');
+      return NextResponse.json({ error: 'Backend vrátil chybu ' + res.status + ': ' + errorBody }, { status: 500 });
     }
 
     return NextResponse.json({ success: true }, { status: 200 });
