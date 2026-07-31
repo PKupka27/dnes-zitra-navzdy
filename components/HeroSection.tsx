@@ -1,4 +1,5 @@
 import { ArrowRight, ExternalLink, ChevronDown } from 'lucide-react';
+import LogoDZN from '@/components/LogoDZN';
 
 export default function HeroSection() {
   return (
@@ -28,6 +29,9 @@ export default function HeroSection() {
       />
 
       <div className="relative z-10 max-w-4xl mx-auto">
+        {/* Logo */}
+        <LogoDZN className="h-36 w-36 mx-auto mb-6" color="#7B1535" />
+
         {/* Brand badge */}
         <p className="inline-block text-gold text-xs font-medium tracking-[0.25em] uppercase mb-8 border border-gold/30 px-4 py-1.5 rounded-full">
           Živá fotokniha &nbsp;·&nbsp; Digitální svatební vzpomínky

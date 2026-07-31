@@ -22,7 +22,7 @@ const labelBase = 'block text-xs font-medium text-charcoal/55 uppercase tracking
 export default function ContactForm() {
   const [formState, setFormState] = useState<FormState>('idle');
   const [data, setData] = useState<FormData>({
-    plan: 'na-klic',
+    plan: 'standard',
     coupleNames: '',
     email: '',
     weddingDate: '',
@@ -144,9 +144,9 @@ export default function ContactForm() {
               className={inputBase}
               aria-label="Vyberte plán nebo typ dotazu"
             >
-              <option value="na-klic">Objednávka — Na klíč (1 990 Kč)</option>
-              <option value="individualni">Objednávka — Individuální (od 7 990 Kč)</option>
-              <option value="samoobsluha">Objednávka — Samoobsluha (990 Kč)</option>
+              <option value="basic">Objednávka — BASIC (1 490 Kč)</option>
+              <option value="standard">Objednávka — STANDARD (2 490 Kč)</option>
+              <option value="premium">Objednávka — PREMIUM (4 890 Kč)</option>
               <option value="dotaz">Mám dotaz</option>
             </select>
           </div>
