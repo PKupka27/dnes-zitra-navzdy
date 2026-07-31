@@ -48,10 +48,10 @@ export default function HomePage() {
 
             <a
               href="#kontakt"
-              aria-label="Objednat digitální svatební fotoknihu na klíč"
+              aria-label="Nezávazná objednávka digitální svatební fotoknihy"
               className="inline-flex bg-charcoal text-cream text-sm px-5 py-2.5 hover:bg-gold transition-colors duration-300 rounded-sm font-medium"
             >
-              Chci na klíč
+              Nezávazná objednávka
             </a>
           </div>
         </nav>

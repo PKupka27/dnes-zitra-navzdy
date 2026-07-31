@@ -101,14 +101,23 @@ export default function HowItWorksSection() {
           ))}
         </div>
 
+        {/* Edit mode note */}
+        <div className="mt-12 mx-auto max-w-2xl bg-champagne-light border border-gold/20 rounded-sm px-6 py-4 flex items-start gap-4">
+          <span className="text-gold text-lg mt-0.5" aria-hidden="true">✦</span>
+          <p className="text-charcoal/70 text-sm leading-relaxed">
+            <strong className="font-medium text-charcoal">Úpravy kdykoliv.</strong>{' '}
+            Po předání dostanete přístup do edit módu — texty, fotky i hudbu můžete upravit sami nebo nás požádat o změny. Album je vaše, ne naše.
+          </p>
+        </div>
+
         {/* Bottom CTA */}
-        <div className="mt-16 text-center">
+        <div className="mt-10 text-center">
           <a
             href="#kontakt"
-            aria-label="Zahájit objednávku digitální fotoknihy na klíč"
+            aria-label="Zahájit nezávaznou objednávku digitální fotoknihy"
             className="group inline-flex items-center gap-2 bg-charcoal text-cream px-8 py-4 text-sm font-medium tracking-wide hover:bg-gold transition-all duration-300 rounded-sm shadow-md"
           >
-            Začít objednávku
+            Nezávazná objednávka
           </a>
         </div>
       </div>

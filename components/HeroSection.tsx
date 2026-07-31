@@ -60,10 +60,10 @@ export default function HeroSection() {
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <a
             href="#kontakt"
-            aria-label="Objednat digitální svatební fotoknihu na klíč"
+            aria-label="Nezávazná objednávka digitální svatební fotoknihy"
             className="group inline-flex items-center justify-center gap-2 bg-charcoal text-cream px-8 py-4 text-sm font-medium tracking-wide hover:bg-gold transition-all duration-300 rounded-sm shadow-md w-full sm:w-auto"
           >
-            Chci svatbu na klíč
+            Nezávazná objednávka
             <ArrowRight
               className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200"
               aria-hidden="true"
@@ -73,10 +73,10 @@ export default function HeroSection() {
             href="https://album.dneszitranavzdy.cz/album"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Prohlédnout živé demo digitální fotoknihy"
+            aria-label="Ukázka — podívej se jak vypadá živá fotokniha"
             className="inline-flex items-center justify-center gap-2 border border-charcoal/25 text-charcoal px-8 py-4 text-sm font-medium tracking-wide hover:border-gold hover:text-gold transition-all duration-300 rounded-sm w-full sm:w-auto"
           >
-            Prohlédnout živé demo
+            Ukázka — podívej se jak to vypadá
             <ExternalLink className="w-4 h-4" aria-hidden="true" />
           </a>
         </div>

@@ -29,6 +29,8 @@ export default function ContactForm() {
     message: '',
   });
 
+  const isDotaz = data.plan === 'dotaz';
+
   const handleChange = (
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
   ) => {
@@ -92,12 +94,16 @@ export default function ContactForm() {
             id="contact-heading"
             className="font-serif text-3xl md:text-4xl lg:text-5xl text-charcoal mb-4"
           >
-            Začněte váš{' '}
-            <em className="italic text-gold">příběh dnes</em>
+            {isDotaz ? (
+              <>Máte <em className="italic text-gold">otázku?</em></>
+            ) : (
+              <>Začněte váš{' '}<em className="italic text-gold">příběh dnes</em></>
+            )}
           </h2>
           <p className="text-charcoal/55 text-base max-w-lg mx-auto">
-            Napište nám a do 24 hodin se ozveme s dalším postupem. Bez závazků, bez zbytečných
-            kroků.
+            {isDotaz
+              ? 'Napište nám — rádi odpovíme na cokoliv ohledně živé fotoknihy.'
+              : 'Napište nám a do 24 hodin se ozveme s dalším postupem. Bez závazků, bez zbytečných kroků.'}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-6 text-sm text-charcoal/60">
@@ -125,10 +131,10 @@ export default function ContactForm() {
           aria-label="Kontaktní formulář pro objednávku živé digitální fotoknihy"
           className="bg-cream rounded-2xl p-8 md:p-10 shadow-sm border border-gold/10 space-y-6"
         >
-          {/* Plan selector */}
+          {/* Plan / intent selector */}
           <div>
             <label htmlFor="plan" className={labelBase}>
-              Plán
+              Záměr
             </label>
             <select
               id="plan"
@@ -136,11 +142,12 @@ export default function ContactForm() {
               value={data.plan}
               onChange={handleChange}
               className={inputBase}
-              aria-label="Vyberte plán živé fotoknihy"
+              aria-label="Vyberte plán nebo typ dotazu"
             >
-              <option value="na-klic">Na klíč — 1 990 Kč (zaváděcí cena)</option>
-              <option value="individualni">Individuální — od 7 990 Kč</option>
-              <option value="samoobsluha">Samoobsluha — 990 Kč</option>
+              <option value="na-klic">Objednávka — Na klíč (1 990 Kč)</option>
+              <option value="individualni">Objednávka — Individuální (od 7 990 Kč)</option>
+              <option value="samoobsluha">Objednávka — Samoobsluha (990 Kč)</option>
+              <option value="dotaz">Mám dotaz</option>
             </select>
           </div>
 
@@ -243,7 +250,7 @@ export default function ContactForm() {
           <button
             type="submit"
             disabled={formState === 'loading'}
-            aria-label="Odeslat poptávku na živou digitální fotoknihu"
+            aria-label={isDotaz ? 'Odeslat dotaz' : 'Odeslat nezávaznou poptávku na živou digitální fotoknihu'}
             className="w-full inline-flex items-center justify-center gap-2 bg-charcoal text-cream py-4 px-8 text-sm font-medium tracking-wide hover:bg-gold transition-colors duration-300 rounded-sm disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {formState === 'loading' ? (
@@ -253,7 +260,7 @@ export default function ContactForm() {
               </>
             ) : (
               <>
-                Odeslat poptávku
+                {isDotaz ? 'Odeslat dotaz' : 'Nezávazná poptávka'}
                 <Send className="w-4 h-4" aria-hidden="true" />
               </>
             )}
