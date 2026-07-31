@@ -1,4 +1,5 @@
 import { Heart } from 'lucide-react';
+import LogoDZN from '@/components/LogoDZN';
 
 const navLinks = [
   { href: '#proc-digitalni', label: 'Proč digitální?' },
@@ -19,13 +20,7 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-10">
           {/* Brand */}
           <div className="text-center md:text-left">
-            <p className="font-serif text-2xl text-cream mb-1">
-              Živá{' '}
-              <em className="italic text-gold not-italic">fotokniha</em>
-            </p>
-            <p className="text-cream/40 text-sm italic font-serif">
-              Dnes. Zítra. Navždy.
-            </p>
+            <LogoDZN className="h-24 w-24" color="#FDFAF6" />
           </div>
 
           {/* Navigation */}

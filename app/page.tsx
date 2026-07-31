@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import LogoDZN from '@/components/LogoDZN';
 import HeroSection from '@/components/HeroSection';
 import FeaturesSection from '@/components/FeaturesSection';
 import TemplatesSection from '@/components/TemplatesSection';
@@ -19,12 +20,8 @@ export default function HomePage() {
           className="fixed top-0 left-0 right-0 z-50 bg-cream/80 backdrop-blur-md border-b border-gold/10"
         >
           <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-            <Link
-              href="/"
-              className="font-serif text-lg font-medium text-charcoal hover:text-gold transition-colors duration-200"
-              aria-label="Živá fotokniha — domovská stránka"
-            >
-              Živá <em className="italic text-gold not-italic">fotokniha</em>
+            <Link href="/" aria-label="Dnes. Zítra. Navždy. — domovská stránka">
+              <LogoDZN className="h-12 w-12" color="#7B1535" />
             </Link>
 
             {/* Desktop nav links */}

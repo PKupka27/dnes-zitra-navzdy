@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Playfair_Display, Inter } from 'next/font/google';
+import { Playfair_Display, Inter, Great_Vibes } from 'next/font/google';
 import './globals.css';
 
 const playfair = Playfair_Display({
@@ -13,6 +13,13 @@ const playfair = Playfair_Display({
 const inter = Inter({
   subsets: ['latin', 'latin-ext'],
   variable: '--font-inter',
+  display: 'swap',
+});
+
+const greatVibes = Great_Vibes({
+  subsets: ['latin'],
+  variable: '--font-great-vibes',
+  weight: '400',
   display: 'swap',
 });
 
@@ -140,7 +147,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="cs" className={`${playfair.variable} ${inter.variable}`}>
+    <html lang="cs" className={`${playfair.variable} ${inter.variable} ${greatVibes.variable}`}>
       <head>
         <script
           type="application/ld+json"
