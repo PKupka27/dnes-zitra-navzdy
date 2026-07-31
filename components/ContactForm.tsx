@@ -151,13 +151,11 @@ export default function ContactForm() {
             </select>
           </div>
 
-          {/* Couple names */}
+          {/* Name */}
           <div>
             <label htmlFor="coupleNames" className={labelBase}>
-              Jméno novomanželů{' '}
-              <span className="text-wine" aria-hidden="true">
-                *
-              </span>
+              {isDotaz ? 'Jméno' : 'Jméno novomanželů'}{' '}
+              <span className="text-wine" aria-hidden="true">*</span>
             </label>
             <input
               id="coupleNames"
@@ -167,23 +165,17 @@ export default function ContactForm() {
               autoComplete="name"
               value={data.coupleNames}
               onChange={handleChange}
-              placeholder="Jana & Tomáš Novákovi"
+              placeholder={isDotaz ? 'Vaše jméno' : 'Jana & Tomáš Novákovi'}
               className={inputBase}
               aria-required="true"
-              aria-describedby="coupleNames-hint"
             />
-            <p id="coupleNames-hint" className="sr-only">
-              Zadejte jméno nevěsty a ženicha
-            </p>
           </div>
 
           {/* Email */}
           <div>
             <label htmlFor="email" className={labelBase}>
               Email{' '}
-              <span className="text-wine" aria-hidden="true">
-                *
-              </span>
+              <span className="text-wine" aria-hidden="true">*</span>
             </label>
             <input
               id="email"
@@ -199,8 +191,8 @@ export default function ContactForm() {
             />
           </div>
 
-          {/* Wedding date */}
-          <div>
+          {/* Wedding date — skryté pro dotaz */}
+          {!isDotaz && <div>
             <label htmlFor="weddingDate" className={labelBase}>
               Datum svatby
             </label>
@@ -213,12 +205,12 @@ export default function ContactForm() {
               className={inputBase}
               aria-label="Datum vaší svatby (nepovinné)"
             />
-          </div>
+          </div>}
 
-          {/* Message / photo link */}
+          {/* Message */}
           <div>
             <label htmlFor="message" className={labelBase}>
-              Zpráva / odkaz na fotky
+              {isDotaz ? 'Váš dotaz' : 'Zpráva / odkaz na fotky'}
             </label>
             <textarea
               id="message"
@@ -226,7 +218,7 @@ export default function ContactForm() {
               value={data.message}
               onChange={handleChange}
               rows={4}
-              placeholder="Odkaz na Google Drive s fotkami, styl který se vám líbí, nebo cokoliv dalšího co chcete sdělit..."
+              placeholder={isDotaz ? 'Na co se chcete zeptat?' : 'Odkaz na Google Drive s fotkami, styl který se vám líbí, nebo cokoliv dalšího co chcete sdělit...'}
               className={`${inputBase} resize-none`}
               aria-label="Vaše zpráva nebo odkaz na fotky (nepovinné)"
             />
