@@ -10,44 +10,44 @@ interface FaqItem {
 
 const faqs: FaqItem[] = [
   {
-    question: 'Jak dlouho bude digitální fotokniha online?',
+    question: 'Co je živá fotokniha a jak se liší od tištěné?',
     answer:
-      'Plán Na klíč zahrnuje hosting na plné 2 roky od spuštění. Před vypršením vás s dostatečným předstihem upozorníme a nabídneme prodloužení za zvýhodněnou cenu. Vaše vzpomínky nikam nezmizí.',
+      'Živá fotokniha je interaktivní digitální album dostupné přes webový odkaz — kdekoliv na světě, okamžitě. Obsahuje galerii fotek v kategoriích, vzkazník pro hosty, lajkování fotek a sdílení jedním klikem přes WhatsApp. Tištěná fotokniha leží na polici, digitální žije s vámi.',
+  },
+  {
+    question: 'Kolik stojí digitální svatební album?',
+    answer:
+      'Ceny jsou jednorázové: BASIC 1 490 Kč (až 200 fotek, 1 rok), STANDARD 2 490 Kč (až 300 fotek, 2 roky, ochrana heslem), PREMIUM 4 890 Kč (až 500 fotek, tisk fyzické fotoknihy, vlastní doména). Hosting, funkce i sdílení jsou vždy v ceně — žádné skryté poplatky.',
+  },
+  {
+    question: 'Jak dlouho trvá vytvoření digitálního alba?',
+    answer:
+      'Do 3 pracovních dnů od doručení fotek. Stačí nám poslat odkaz na Google Drive nebo Úschovna.cz — nebo dejte kontakt na fotografa a my si fotky vyžádáme sami. Po dokončení dostanete album ke schválení a jedno kolo korektur je v ceně.',
+  },
+  {
+    question: 'Jak dlouho bude album online?',
+    answer:
+      'BASIC 1 rok, STANDARD a PREMIUM 2 roky od spuštění. Před vypršením vás upozorníme a nabídneme prodloužení. Vaše vzpomínky nikam nezmizí.',
   },
   {
     question: 'Kdo uvidí naše fotky?',
     answer:
-      'Váš web je dostupný pouze přes unikátní odkaz, který sdílíte vy sami. Není indexovaný ve vyhledávačích (robots: noindex) a nezobrazí se v Google. Vidí ho jen ten, komu odkaz sami pošlete.',
+      'Pouze ten, komu odkaz sami pošlete. Album není indexované ve vyhledávačích — Google ho nenajde. STANDARD a PREMIUM lze navíc chránit heslem.',
   },
   {
-    question: 'Bude fotokniha mít hudbu na pozadí?',
+    question: 'Mohou hosté zanechat vzkazy a fotky?',
     answer:
-      'Hudební podkres je funkce, kterou aktivně připravujeme — plánujeme ji spustit v průběhu podzimu 2025. Jakmile bude k dispozici, všichni stávající zákazníci ji obdrží automaticky zdarma.',
+      'Ano. Všechny balíčky mají vzkazník pod galerií pro textová přání. STANDARD a PREMIUM navíc umožňují hostům přiložit vlastní fotku z mobilu — momentky z vaší svatby přímo od vašich hostů.',
   },
   {
     question: 'Jak probíhá platba?',
     answer:
-      'Po potvrzení objednávky zašleme zálohovou fakturu na 50 % ceny. Po schválení finální verze doplatíte zbývajících 50 %. Přijímáme bankovní převod i platbu kartou přes zabezpečenou platební bránu.',
+      'Po potvrzení objednávky zašleme zálohovou fakturu na 50 % ceny. Po schválení finální verze doplatíte zbývajících 50 %. Přijímáme bankovní převod i platbu kartou.',
   },
   {
-    question: 'Co když nebudeme spokojeni s výsledkem?',
+    question: 'Lze objednat i tisk fyzické fotoknihy?',
     answer:
-      'V ceně je zahrnuto jedno kolo korektur — pošlete seznam změn a my je zapracujeme do 2 pracovních dnů. Naším cílem je, abyste byli nadšeni. Pokud máte specifické požadavky, sdělte nám je předem.',
-  },
-  {
-    question: 'Potřebujeme technické znalosti?',
-    answer:
-      'Vůbec ne. Na předání fotek se jednoduše domluvíme — pošlete nám odkaz na Google Drive, Úschovna.cz, nebo nám dejte kontakt na vašeho fotografa a my vše vyřešíme přímo s ním. Zbytek probíhá přes email a WhatsApp, žádná technika.',
-  },
-  {
-    question: 'Lze přidat video?',
-    answer:
-      'Ve standardním plánu Na klíč videa nejsou zahrnuta. V plánu Individuální je video plně podporováno. Pokud máte zájem o videosestřih, napište nám — připravíme individuální nabídku.',
-  },
-  {
-    question: 'Může fotoknihu vidět rodina v zahraničí?',
-    answer:
-      'Samozřejmě! Web je plně optimalizovaný pro mobilní telefony a funguje kdekoliv na světě. Stačí internetové připojení — bez nutnosti instalace aplikace nebo registrace.',
+      'Ano, v balíčku PREMIUM (4 890 Kč). Připravíme tiskové podklady nebo zajistíme přímou objednávku tisku ze selekce vašeho alba.',
   },
 ];
 
