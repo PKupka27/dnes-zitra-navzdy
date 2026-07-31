@@ -10,14 +10,14 @@ const config: Config = {
     extend: {
       colors: {
         cream: {
-          light: '#FEFEFB',
-          DEFAULT: '#FDFAF6',
-          dark: '#F5EFE6',
+          light: '#FEFCFB',
+          DEFAULT: '#FCF7F2',
+          dark: '#F5ECEE',
         },
         champagne: {
-          light: '#FAF0E6',
-          DEFAULT: '#F2E0C8',
-          dark: '#E8CBA8',
+          light: '#F2E8EC',
+          DEFAULT: '#E3D0D6',
+          dark: '#D4B5BE',
         },
         gold: {
           light: '#DFC99A',
@@ -25,9 +25,9 @@ const config: Config = {
           dark: '#A08040',
         },
         wine: {
-          light: '#A83050',
-          DEFAULT: '#7B1535',
-          dark: '#5C0F26',
+          light: '#8B1022',
+          DEFAULT: '#690B14',
+          dark: '#4A0910',
         },
         charcoal: {
           light: '#6B6B6B',

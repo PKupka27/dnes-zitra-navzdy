@@ -8,7 +8,7 @@ interface LogoDZNProps {
 
 export default function LogoDZN({
   className,
-  color = '#7B1535',
+  color = '#690B14',
   withBorder = true,
 }: LogoDZNProps) {
   return (

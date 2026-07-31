@@ -35,7 +35,7 @@ export default function HeroSection() {
         </p>
 
         {/* Logo — hlavní hero vizuál */}
-        <LogoDZN className="h-56 w-56 sm:h-64 sm:w-64 md:h-72 md:w-72 mx-auto mb-10" color="#7B1535" />
+        <LogoDZN className="h-56 w-56 sm:h-64 sm:w-64 md:h-72 md:w-72 mx-auto mb-10" color="#690B14" />
 
         {/* Main heading */}
         <h1

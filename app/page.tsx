@@ -21,7 +21,7 @@ export default function HomePage() {
         >
           <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
             <Link href="/" aria-label="Dnes. Zítra. Navždy. — domovská stránka">
-              <LogoDZN className="h-12 w-12" color="#7B1535" />
+              <LogoDZN className="h-12 w-12" color="#690B14" />
             </Link>
 
             {/* Desktop nav links */}
