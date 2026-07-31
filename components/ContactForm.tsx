@@ -15,7 +15,7 @@ interface FormData {
 }
 
 const inputBase =
-  'w-full bg-cream border border-charcoal/15 rounded-sm px-4 py-3 text-charcoal text-sm placeholder-charcoal/30 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/25 transition-colors duration-200';
+  'w-full bg-cream border border-charcoal/15 rounded-sm px-4 py-3 text-charcoal text-sm placeholder-charcoal/30 focus:outline-none focus:border-wine focus:ring-1 focus:ring-wine/25 transition-colors duration-200';
 
 const labelBase = 'block text-xs font-medium text-charcoal/55 uppercase tracking-wide mb-1.5';
 
@@ -64,7 +64,7 @@ export default function ContactForm() {
       >
         <div className="max-w-xl mx-auto text-center">
           <CheckCircle2
-            className="w-16 h-16 text-gold mx-auto mb-6"
+            className="w-16 h-16 text-wine mx-auto mb-6"
             aria-hidden="true"
           />
           <h2 className="font-serif text-3xl text-charcoal mb-4">
@@ -87,7 +87,7 @@ export default function ContactForm() {
     >
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-12">
-          <p className="text-gold text-xs tracking-[0.2em] uppercase font-medium mb-3">
+          <p className="text-wine text-xs tracking-[0.2em] uppercase font-medium mb-3">
             Objednávka
           </p>
           <h2
@@ -95,9 +95,9 @@ export default function ContactForm() {
             className="font-serif text-3xl md:text-4xl lg:text-5xl text-charcoal mb-4"
           >
             {isDotaz ? (
-              <>Máte <em className="italic text-gold">otázku?</em></>
+              <>Máte <em className="italic text-wine">otázku?</em></>
             ) : (
-              <>Začněte váš{' '}<em className="italic text-gold">příběh dnes</em></>
+              <>Začněte váš{' '}<em className="italic text-wine">příběh dnes</em></>
             )}
           </h2>
           <p className="text-charcoal/55 text-base max-w-lg mx-auto">
@@ -109,17 +109,17 @@ export default function ContactForm() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-6 text-sm text-charcoal/60">
             <a
               href="mailto:info@dneszitranavzdy.cz"
-              className="flex items-center gap-2 hover:text-gold transition-colors duration-200"
+              className="flex items-center gap-2 hover:text-wine transition-colors duration-200"
             >
-              <Mail className="w-4 h-4 text-gold" aria-hidden="true" />
+              <Mail className="w-4 h-4 text-wine" aria-hidden="true" />
               info@dneszitranavzdy.cz
             </a>
             <span className="hidden sm:block text-charcoal/25">·</span>
             <a
               href="tel:+420732579117"
-              className="flex items-center gap-2 hover:text-gold transition-colors duration-200"
+              className="flex items-center gap-2 hover:text-wine transition-colors duration-200"
             >
-              <Phone className="w-4 h-4 text-gold" aria-hidden="true" />
+              <Phone className="w-4 h-4 text-wine" aria-hidden="true" />
               732 579 117
             </a>
           </div>
@@ -129,7 +129,7 @@ export default function ContactForm() {
           onSubmit={handleSubmit}
           noValidate
           aria-label="Kontaktní formulář pro objednávku živé digitální fotoknihy"
-          className="bg-cream rounded-2xl p-8 md:p-10 shadow-sm border border-gold/10 space-y-6"
+          className="bg-cream rounded-2xl p-8 md:p-10 shadow-sm border border-wine/10 space-y-6"
         >
           {/* Plan / intent selector */}
           <div>
@@ -155,7 +155,7 @@ export default function ContactForm() {
           <div>
             <label htmlFor="coupleNames" className={labelBase}>
               Jméno novomanželů{' '}
-              <span className="text-gold" aria-hidden="true">
+              <span className="text-wine" aria-hidden="true">
                 *
               </span>
             </label>
@@ -181,7 +181,7 @@ export default function ContactForm() {
           <div>
             <label htmlFor="email" className={labelBase}>
               Email{' '}
-              <span className="text-gold" aria-hidden="true">
+              <span className="text-wine" aria-hidden="true">
                 *
               </span>
             </label>
@@ -251,7 +251,7 @@ export default function ContactForm() {
             type="submit"
             disabled={formState === 'loading'}
             aria-label={isDotaz ? 'Odeslat dotaz' : 'Odeslat nezávaznou poptávku na živou digitální fotoknihu'}
-            className="w-full inline-flex items-center justify-center gap-2 bg-charcoal text-cream py-4 px-8 text-sm font-medium tracking-wide hover:bg-gold transition-colors duration-300 rounded-sm disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full inline-flex items-center justify-center gap-2 bg-charcoal text-cream py-4 px-8 text-sm font-medium tracking-wide hover:bg-wine transition-colors duration-300 rounded-sm disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {formState === 'loading' ? (
               <>

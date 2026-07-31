@@ -17,7 +17,7 @@ export default function HomePage() {
       <header role="banner">
         <nav
           aria-label="Hlavní navigace"
-          className="fixed top-0 left-0 right-0 z-50 bg-cream/80 backdrop-blur-md border-b border-gold/10"
+          className="fixed top-0 left-0 right-0 z-50 bg-cream/80 backdrop-blur-md border-b border-wine/10"
         >
           <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
             <Link href="/" aria-label="Dnes. Zítra. Navždy. — domovská stránka">
@@ -38,7 +38,7 @@ export default function HomePage() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="hover:text-gold transition-colors duration-200"
+                    className="hover:text-wine transition-colors duration-200"
                   >
                     {link.label}
                   </a>
@@ -49,7 +49,7 @@ export default function HomePage() {
             <a
               href="#kontakt"
               aria-label="Nezávazná objednávka digitální svatební fotoknihy"
-              className="inline-flex bg-charcoal text-cream text-sm px-5 py-2.5 hover:bg-gold transition-colors duration-300 rounded-sm font-medium"
+              className="inline-flex bg-charcoal text-cream text-sm px-5 py-2.5 hover:bg-wine transition-colors duration-300 rounded-sm font-medium"
             >
               Nezávazná objednávka
             </a>

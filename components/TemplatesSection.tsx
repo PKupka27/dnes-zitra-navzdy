@@ -10,7 +10,7 @@ export default function TemplatesSection() {
       className="py-24 px-6 bg-cream-dark"
     >
       <div className="max-w-3xl mx-auto text-center">
-        <p className="text-gold text-xs tracking-[0.2em] uppercase font-medium mb-3">
+        <p className="text-wine text-xs tracking-[0.2em] uppercase font-medium mb-3">
           Ukázky šablon
         </p>
         <h2
@@ -18,7 +18,7 @@ export default function TemplatesSection() {
           className="font-serif text-3xl md:text-4xl lg:text-5xl text-charcoal mb-6"
         >
           Podívejte se, jak{' '}
-          <em className="italic text-gold">vypadá váš den</em>
+          <em className="italic text-wine">vypadá váš den</em>
         </h2>
         <p className="text-charcoal/55 text-base max-w-xl mx-auto mb-10 leading-relaxed">
           Živé album s ukázkovými fotkami — přímo v prohlížeči, bez instalace.
@@ -30,7 +30,7 @@ export default function TemplatesSection() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Prohlédnout ukázky šablon na album.dneszitranavzdy.cz"
-          className="group inline-flex items-center gap-3 bg-charcoal text-cream px-8 py-4 text-sm font-medium tracking-wide hover:bg-gold transition-all duration-300 rounded-sm shadow-md"
+          className="group inline-flex items-center gap-3 bg-charcoal text-cream px-8 py-4 text-sm font-medium tracking-wide hover:bg-wine transition-all duration-300 rounded-sm shadow-md"
         >
           Prohlédnout ukázky šablon
           <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" aria-hidden="true" />

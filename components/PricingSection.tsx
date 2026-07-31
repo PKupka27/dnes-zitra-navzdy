@@ -37,7 +37,7 @@ const plans: Plan[] = [
     cta: 'Mám zájem',
     ctaHref: '#kontakt',
     ctaClassName:
-      'border border-charcoal/25 text-charcoal hover:border-gold hover:text-gold transition-colors duration-300',
+      'border border-charcoal/25 text-charcoal hover:border-wine hover:text-wine transition-colors duration-300',
     highlighted: false,
   },
   {
@@ -47,7 +47,7 @@ const plans: Plan[] = [
     price: '2 490',
     currency: 'Kč',
     badge: 'Bestseller',
-    badgeClassName: 'bg-gold text-cream',
+    badgeClassName: 'bg-wine text-cream',
     description: 'Standardní svatby, rodinná setkání a běžné firemní akce.',
     features: [
       'Až 300 fotek (max. 3 MB / fotka)',
@@ -60,7 +60,7 @@ const plans: Plan[] = [
     ],
     cta: 'Nezávazná objednávka',
     ctaHref: '#kontakt',
-    ctaClassName: 'bg-charcoal text-cream hover:bg-gold transition-colors duration-300',
+    ctaClassName: 'bg-charcoal text-cream hover:bg-wine transition-colors duration-300',
     highlighted: true,
   },
   {
@@ -85,7 +85,7 @@ const plans: Plan[] = [
     cta: 'Nezávazná objednávka',
     ctaHref: '#kontakt',
     ctaClassName:
-      'border border-charcoal/25 text-charcoal hover:border-gold hover:text-gold transition-colors duration-300',
+      'border border-charcoal/25 text-charcoal hover:border-wine hover:text-wine transition-colors duration-300',
     highlighted: false,
   },
 ];
@@ -117,7 +117,7 @@ const tableRows: TableRow[] = [
 
 function Cell({ value, highlighted }: { value: CellValue; highlighted?: boolean }) {
   if (value === true)
-    return <Check className="w-4 h-4 text-gold mx-auto" aria-label="Ano" />;
+    return <Check className="w-4 h-4 text-wine mx-auto" aria-label="Ano" />;
   if (value === false)
     return <X className="w-3.5 h-3.5 text-charcoal/25 mx-auto" aria-label="Ne" />;
   return (
@@ -137,13 +137,13 @@ export default function PricingSection() {
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-16">
-          <p className="text-gold text-xs tracking-[0.2em] uppercase font-medium mb-3">Ceník</p>
+          <p className="text-wine text-xs tracking-[0.2em] uppercase font-medium mb-3">Ceník</p>
           <h2
             id="pricing-heading"
             className="font-serif text-3xl md:text-4xl lg:text-5xl text-charcoal"
           >
             Transparentní{' '}
-            <em className="italic text-gold">ceny</em>
+            <em className="italic text-wine">ceny</em>
           </h2>
           <p className="text-charcoal/55 mt-4 max-w-xl mx-auto text-base">
             Žádné skryté poplatky. Jednorázová platba za galerii — hosting, sdílení a funkce v ceně.
@@ -159,7 +159,7 @@ export default function PricingSection() {
               className={[
                 'relative flex flex-col rounded-2xl p-8 transition-shadow duration-300',
                 plan.highlighted
-                  ? 'bg-cream shadow-xl ring-2 ring-gold/35 md:-translate-y-2'
+                  ? 'bg-cream shadow-xl ring-2 ring-wine/35 md:-translate-y-2'
                   : 'bg-cream/70 shadow-sm hover:shadow-md',
               ].join(' ')}
             >
@@ -191,7 +191,7 @@ export default function PricingSection() {
                   <li key={i} className="flex items-start gap-2.5 text-sm text-charcoal/70">
                     <Check
                       className={`w-4 h-4 mt-0.5 flex-shrink-0 ${
-                        plan.highlighted ? 'text-gold' : 'text-charcoal/35'
+                        plan.highlighted ? 'text-wine' : 'text-charcoal/35'
                       }`}
                       aria-hidden="true"
                     />
@@ -216,17 +216,17 @@ export default function PricingSection() {
           <h3 className="font-serif text-2xl text-charcoal text-center mb-8">
             Srovnání balíčků
           </h3>
-          <div className="overflow-x-auto rounded-2xl border border-gold/15 bg-cream/60">
+          <div className="overflow-x-auto rounded-2xl border border-wine/15 bg-cream/60">
             <table className="w-full min-w-[540px] text-sm">
               <thead>
-                <tr className="border-b border-gold/15">
+                <tr className="border-b border-wine/15">
                   <th className="text-left px-5 py-4 text-charcoal/45 text-xs font-medium uppercase tracking-wide w-1/2">
                     Funkce / Parametr
                   </th>
                   <th className="px-4 py-4 text-center font-serif text-base text-charcoal font-semibold">
                     BASIC
                   </th>
-                  <th className="px-4 py-4 text-center font-serif text-base text-gold font-semibold bg-champagne/40">
+                  <th className="px-4 py-4 text-center font-serif text-base text-wine font-semibold bg-champagne/40">
                     STANDARD
                   </th>
                   <th className="px-4 py-4 text-center font-serif text-base text-charcoal font-semibold">
@@ -238,7 +238,7 @@ export default function PricingSection() {
                 {tableRows.map((row, i) => (
                   <tr
                     key={row.feature}
-                    className={`border-b border-gold/10 last:border-0 ${i % 2 === 0 ? '' : 'bg-cream/40'}`}
+                    className={`border-b border-wine/10 last:border-0 ${i % 2 === 0 ? '' : 'bg-cream/40'}`}
                   >
                     <td className="px-5 py-3.5 text-charcoal/70">{row.feature}</td>
                     <td className="px-4 py-3.5 text-center">

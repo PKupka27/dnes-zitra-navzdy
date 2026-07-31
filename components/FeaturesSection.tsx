@@ -55,7 +55,7 @@ export default function FeaturesSection() {
     >
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
-          <p className="text-gold text-xs tracking-[0.2em] uppercase font-medium mb-3">
+          <p className="text-wine text-xs tracking-[0.2em] uppercase font-medium mb-3">
             Co dostanete
           </p>
           <h2
@@ -63,7 +63,7 @@ export default function FeaturesSection() {
             className="font-serif text-3xl md:text-4xl lg:text-5xl text-charcoal"
           >
             Víc než jen{' '}
-            <em className="italic text-gold">fotoalbum</em>
+            <em className="italic text-wine">fotoalbum</em>
           </h2>
           <p className="text-charcoal/55 mt-4 max-w-xl mx-auto text-base">
             Váš den si zaslouží víc než statické stránky. Online album žije s vámi.
@@ -74,10 +74,10 @@ export default function FeaturesSection() {
           {features.map(({ Icon, title, description }) => (
             <article
               key={title}
-              className="group flex flex-col gap-4 rounded-2xl border border-gold/10 bg-champagne-light/50 p-7 hover:border-gold/30 hover:bg-champagne-light transition-all duration-200"
+              className="group flex flex-col gap-4 rounded-2xl border border-wine/10 bg-champagne-light/50 p-7 hover:border-wine/30 hover:bg-champagne-light transition-all duration-200"
             >
-              <div className="w-11 h-11 rounded-full bg-champagne border border-gold/20 group-hover:border-gold/50 transition-colors duration-200 flex items-center justify-center flex-shrink-0">
-                <Icon className="w-5 h-5 text-gold" aria-hidden="true" />
+              <div className="w-11 h-11 rounded-full bg-champagne border border-wine/20 group-hover:border-wine/50 transition-colors duration-200 flex items-center justify-center flex-shrink-0">
+                <Icon className="w-5 h-5 text-wine" aria-hidden="true" />
               </div>
               <h3 className="font-serif text-lg text-charcoal font-medium">{title}</h3>
               <p className="text-charcoal/60 text-sm leading-relaxed">{description}</p>

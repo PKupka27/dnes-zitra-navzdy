@@ -45,7 +45,7 @@ export default function HowItWorksSection() {
     >
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
-          <p className="text-gold text-xs tracking-[0.2em] uppercase font-medium mb-3">
+          <p className="text-wine text-xs tracking-[0.2em] uppercase font-medium mb-3">
             Jak to funguje
           </p>
           <h2
@@ -53,7 +53,7 @@ export default function HowItWorksSection() {
             className="font-serif text-3xl md:text-4xl lg:text-5xl text-charcoal"
           >
             Tři kroky k{' '}
-            <em className="italic text-gold">dokonalé vzpomínce</em>
+            <em className="italic text-wine">dokonalé vzpomínce</em>
           </h2>
           <p className="text-charcoal/55 mt-4 max-w-lg mx-auto text-base md:text-lg">
             Žádná technická znalost. Jen vaše fotky a příběh — o zbytek se postaráme my.
@@ -69,8 +69,8 @@ export default function HowItWorksSection() {
             >
               {/* Icon circle with step number badge */}
               <div className="relative mb-6">
-                <div className="w-16 h-16 rounded-full bg-champagne border border-gold/20 group-hover:border-gold/60 transition-colors duration-300 flex items-center justify-center">
-                  <Icon className="w-6 h-6 text-gold" aria-hidden="true" />
+                <div className="w-16 h-16 rounded-full bg-champagne border border-wine/20 group-hover:border-wine/60 transition-colors duration-300 flex items-center justify-center">
+                  <Icon className="w-6 h-6 text-wine" aria-hidden="true" />
                 </div>
                 <span
                   className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-charcoal text-cream text-xs font-semibold flex items-center justify-center"
@@ -81,7 +81,7 @@ export default function HowItWorksSection() {
               </div>
 
               {/* Step number label */}
-              <span className="text-gold/50 text-xs font-medium tracking-[0.2em] uppercase mb-2">
+              <span className="text-wine/50 text-xs font-medium tracking-[0.2em] uppercase mb-2">
                 Krok {number}
               </span>
 
@@ -96,14 +96,14 @@ export default function HowItWorksSection() {
                 {description}
               </p>
 
-              <p className="text-gold text-xs font-medium tracking-wide">{detail}</p>
+              <p className="text-wine text-xs font-medium tracking-wide">{detail}</p>
             </article>
           ))}
         </div>
 
         {/* Edit mode note */}
-        <div className="mt-12 mx-auto max-w-2xl bg-champagne-light border border-gold/20 rounded-sm px-6 py-4 flex items-start gap-4">
-          <span className="text-gold text-lg mt-0.5" aria-hidden="true">✦</span>
+        <div className="mt-12 mx-auto max-w-2xl bg-champagne-light border border-wine/20 rounded-sm px-6 py-4 flex items-start gap-4">
+          <span className="text-wine text-lg mt-0.5" aria-hidden="true">✦</span>
           <p className="text-charcoal/70 text-sm leading-relaxed">
             <strong className="font-medium text-charcoal">Úpravy kdykoliv.</strong>{' '}
             Po předání dostanete přístup do edit módu — texty, fotky i hudbu můžete upravit sami nebo nás požádat o změny. Album je vaše, ne naše.
@@ -115,7 +115,7 @@ export default function HowItWorksSection() {
           <a
             href="#kontakt"
             aria-label="Zahájit nezávaznou objednávku digitální fotoknihy"
-            className="group inline-flex items-center gap-2 bg-charcoal text-cream px-8 py-4 text-sm font-medium tracking-wide hover:bg-gold transition-all duration-300 rounded-sm shadow-md"
+            className="group inline-flex items-center gap-2 bg-charcoal text-cream px-8 py-4 text-sm font-medium tracking-wide hover:bg-wine transition-all duration-300 rounded-sm shadow-md"
           >
             Nezávazná objednávka
           </a>

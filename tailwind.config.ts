@@ -24,6 +24,11 @@ const config: Config = {
           DEFAULT: '#C9A66B',
           dark: '#A08040',
         },
+        wine: {
+          light: '#A83050',
+          DEFAULT: '#7B1535',
+          dark: '#5C0F26',
+        },
         charcoal: {
           light: '#6B6B6B',
           DEFAULT: '#2D2D2D',

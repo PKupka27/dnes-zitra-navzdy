@@ -28,7 +28,7 @@ export default function ProblemSolutionSection() {
       <div className="max-w-6xl mx-auto">
         {/* Section header */}
         <div className="text-center mb-16">
-          <p className="text-gold text-xs tracking-[0.2em] uppercase font-medium mb-3">
+          <p className="text-wine text-xs tracking-[0.2em] uppercase font-medium mb-3">
             Proč digitální?
           </p>
           <h2
@@ -36,14 +36,14 @@ export default function ProblemSolutionSection() {
             className="font-serif text-3xl md:text-4xl lg:text-5xl text-charcoal text-balance"
           >
             Tištěná kniha vs.{' '}
-            <em className="italic text-gold">Živá fotokniha</em>
+            <em className="italic text-wine">Živá fotokniha</em>
           </h2>
           <p className="text-charcoal/55 mt-4 max-w-xl mx-auto text-base">
             Tištěné fotoknihy byly skvělé. Digitální jsou navždy.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 overflow-hidden rounded-2xl shadow-sm border border-gold/10">
+        <div className="grid md:grid-cols-2 overflow-hidden rounded-2xl shadow-sm border border-wine/10">
           {/* ─── Problems column ──────────────────────────────────────── */}
           <div className="bg-cream p-8 md:p-12">
             <div className="flex items-center gap-3 mb-8">
@@ -70,10 +70,10 @@ export default function ProblemSolutionSection() {
           </div>
 
           {/* ─── Solutions column ─────────────────────────────────────── */}
-          <div className="bg-champagne-light p-8 md:p-12 border-t md:border-t-0 md:border-l border-gold/10">
+          <div className="bg-champagne-light p-8 md:p-12 border-t md:border-t-0 md:border-l border-wine/10">
             <div className="flex items-center gap-3 mb-8">
-              <div className="w-9 h-9 rounded-full bg-gold/15 flex items-center justify-center flex-shrink-0">
-                <Check className="w-4 h-4 text-gold-dark" aria-hidden="true" />
+              <div className="w-9 h-9 rounded-full bg-wine/15 flex items-center justify-center flex-shrink-0">
+                <Check className="w-4 h-4 text-wine-dark" aria-hidden="true" />
               </div>
               <h3 className="font-serif text-lg font-medium text-charcoal">
                 Živá fotokniha
@@ -83,7 +83,7 @@ export default function ProblemSolutionSection() {
               {solutions.map((solution, i) => (
                 <li key={i} className="flex items-start gap-3">
                   <Check
-                    className="w-4 h-4 text-gold mt-0.5 flex-shrink-0"
+                    className="w-4 h-4 text-wine mt-0.5 flex-shrink-0"
                     aria-hidden="true"
                   />
                   <span className="text-sm md:text-base text-charcoal/80 leading-relaxed">
@@ -99,7 +99,7 @@ export default function ProblemSolutionSection() {
           <a
             href="#kontakt"
             aria-label="Objednat digitální fotoknihu na klíč"
-            className="inline-flex items-center gap-1 text-gold text-sm font-medium hover:text-gold-dark transition-colors duration-200 underline underline-offset-4 decoration-gold/40"
+            className="inline-flex items-center gap-1 text-wine text-sm font-medium hover:text-wine-dark transition-colors duration-200 underline underline-offset-4 decoration-wine/40"
           >
             Chci digitální fotoknihu →
           </a>

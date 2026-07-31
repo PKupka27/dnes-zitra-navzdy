@@ -30,7 +30,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-cream/50 hover:text-gold transition-colors duration-200"
+                    className="text-cream/50 hover:text-wine transition-colors duration-200"
                   >
                     {link.label}
                   </a>
@@ -47,7 +47,7 @@ export default function Footer() {
           </p>
           <p className="flex items-center gap-1.5">
             Vytvořeno s{' '}
-            <Heart className="w-3 h-3 text-gold fill-gold" aria-hidden="true" /> pro české páry
+            <Heart className="w-3 h-3 text-wine fill-wine" aria-hidden="true" /> pro české páry
           </p>
         </div>
       </div>

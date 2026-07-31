@@ -66,7 +66,7 @@ export default function FaqSection() {
     >
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-16">
-          <p className="text-gold text-xs tracking-[0.2em] uppercase font-medium mb-3">
+          <p className="text-wine text-xs tracking-[0.2em] uppercase font-medium mb-3">
             Časté dotazy
           </p>
           <h2
@@ -74,7 +74,7 @@ export default function FaqSection() {
             className="font-serif text-3xl md:text-4xl lg:text-5xl text-charcoal"
           >
             Máte otázky?{' '}
-            <em className="italic text-gold">Máme odpovědi.</em>
+            <em className="italic text-wine">Máme odpovědi.</em>
           </h2>
         </div>
 
@@ -86,8 +86,8 @@ export default function FaqSection() {
                 key={index}
                 className={`border rounded-xl overflow-hidden transition-colors duration-200 ${
                   isOpen
-                    ? 'border-gold/40 bg-champagne-light'
-                    : 'border-charcoal/10 bg-cream hover:border-gold/25'
+                    ? 'border-wine/40 bg-champagne-light'
+                    : 'border-charcoal/10 bg-cream hover:border-wine/25'
                 }`}
               >
                 <dt>
@@ -100,18 +100,18 @@ export default function FaqSection() {
                   >
                     <span
                       className={`font-medium text-sm md:text-base pr-4 transition-colors duration-200 ${
-                        isOpen ? 'text-gold-dark' : 'text-charcoal group-hover:text-gold'
+                        isOpen ? 'text-wine-dark' : 'text-charcoal group-hover:text-wine'
                       }`}
                     >
                       {faq.question}
                     </span>
                     <span
                       className={`flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center transition-colors duration-200 ${
-                        isOpen ? 'bg-gold/20' : 'bg-champagne group-hover:bg-champagne-dark'
+                        isOpen ? 'bg-wine/20' : 'bg-champagne group-hover:bg-champagne-dark'
                       }`}
                     >
                       {isOpen ? (
-                        <Minus className="w-3 h-3 text-gold-dark" aria-hidden="true" />
+                        <Minus className="w-3 h-3 text-wine-dark" aria-hidden="true" />
                       ) : (
                         <Plus className="w-3 h-3 text-charcoal" aria-hidden="true" />
                       )}
@@ -136,7 +136,7 @@ export default function FaqSection() {
           Nenašli jste odpověď?{' '}
           <a
             href="#kontakt"
-            className="text-gold underline underline-offset-4 decoration-gold/40 hover:text-gold-dark transition-colors duration-200"
+            className="text-wine underline underline-offset-4 decoration-wine/40 hover:text-wine-dark transition-colors duration-200"
           >
             Napište nám
           </a>

@@ -20,37 +20,30 @@ export default function HeroSection() {
 
       {/* Decorative rings */}
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[420px] rounded-full border border-gold/10 pointer-events-none hidden sm:block"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[420px] rounded-full border border-wine/10 pointer-events-none hidden sm:block"
         aria-hidden="true"
       />
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full border border-gold/5 pointer-events-none hidden sm:block"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full border border-wine/5 pointer-events-none hidden sm:block"
         aria-hidden="true"
       />
 
       <div className="relative z-10 max-w-4xl mx-auto">
-        {/* Logo */}
-        <LogoDZN className="h-36 w-36 mx-auto mb-6" color="#7B1535" />
-
         {/* Brand badge */}
-        <p className="inline-block text-gold text-xs font-medium tracking-[0.25em] uppercase mb-8 border border-gold/30 px-4 py-1.5 rounded-full">
+        <p className="inline-block text-wine text-xs font-medium tracking-[0.25em] uppercase mb-8 border border-wine/30 px-4 py-1.5 rounded-full">
           Živá fotokniha &nbsp;·&nbsp; Digitální svatební vzpomínky
         </p>
+
+        {/* Logo — hlavní hero vizuál */}
+        <LogoDZN className="h-56 w-56 sm:h-64 sm:w-64 md:h-72 md:w-72 mx-auto mb-10" color="#7B1535" />
 
         {/* Main heading */}
         <h1
           id="hero-heading"
-          className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-charcoal leading-[1.05] tracking-tight mb-5"
+          className="font-serif text-2xl md:text-3xl text-charcoal/75 mb-6 font-normal italic"
         >
-          Dnes. Zítra.
-          <br />
-          <em className="text-gold not-italic font-semibold">Navždy.</em>
-        </h1>
-
-        {/* Sub-heading — also an H2 for semantic hierarchy */}
-        <h2 className="font-serif text-xl md:text-2xl text-charcoal/65 mb-6 font-normal italic">
           Vaše svatba v té nejkrásnější digitální podobě.
-        </h2>
+        </h1>
 
         {/* Value proposition */}
         <p className="text-charcoal/60 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
@@ -65,7 +58,7 @@ export default function HeroSection() {
           <a
             href="#kontakt"
             aria-label="Nezávazná objednávka digitální svatební fotoknihy"
-            className="group inline-flex items-center justify-center gap-2 bg-charcoal text-cream px-8 py-4 text-sm font-medium tracking-wide hover:bg-gold transition-all duration-300 rounded-sm shadow-md w-full sm:w-auto"
+            className="group inline-flex items-center justify-center gap-2 bg-charcoal text-cream px-8 py-4 text-sm font-medium tracking-wide hover:bg-wine transition-all duration-300 rounded-sm shadow-md w-full sm:w-auto"
           >
             Nezávazná objednávka
             <ArrowRight
@@ -78,7 +71,7 @@ export default function HeroSection() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Ukázka — podívej se jak vypadá živá fotokniha"
-            className="inline-flex items-center justify-center gap-2 border border-charcoal/25 text-charcoal px-8 py-4 text-sm font-medium tracking-wide hover:border-gold hover:text-gold transition-all duration-300 rounded-sm w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-2 border border-charcoal/25 text-charcoal px-8 py-4 text-sm font-medium tracking-wide hover:border-wine hover:text-wine transition-all duration-300 rounded-sm w-full sm:w-auto"
           >
             Ukázka — podívej se jak to vypadá
             <ExternalLink className="w-4 h-4" aria-hidden="true" />
