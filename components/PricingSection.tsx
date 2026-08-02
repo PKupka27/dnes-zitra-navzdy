@@ -80,6 +80,7 @@ const plans: Plan[] = [
       'Harmonogram / časová osa akce',
       'Nahrávání fotek od hostů ve vzkazníku',
       'Ochrana galerie heslem',
+      'Kombinace šablon na míru (mix designů)',
       'Prioritní zákaznická podpora',
     ],
     cta: 'Nezávazná objednávka',
@@ -112,6 +113,7 @@ const tableRows: TableRow[] = [
   { feature: 'White-label (bez loga)', basic: false, standard: true, premium: true },
   { feature: 'Vlastní doména (.cz)', basic: false, standard: false, premium: true },
   { feature: 'Tisk fyzické fotoknihy', basic: false, standard: false, premium: true },
+  { feature: 'Kombinace šablon na míru', basic: false, standard: false, premium: true },
   { feature: 'Prioritní support', basic: false, standard: false, premium: true },
 ];
 
