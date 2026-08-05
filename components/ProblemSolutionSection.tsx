@@ -10,10 +10,9 @@ const problems = [
 ];
 
 const solutions = [
-  'Zaváděcí cena 1 990 Kč, hosting 2 roky v ceně',
   'Uloženo bezpečně v cloudu — trvá navždy',
-  'Sdílíte jedním odkazem — WhatsApp, Messenger, email nebo cokoliv',
-  'Okamžitý přístup pro rodinu po celém světě',
+  'Sdílíte jedním odkazem — vidí ji rodina v zahraničí i na druhé straně republiky',
+  'Okamžitý přístup komukoliv na světě, bez instalace',
   'Hudební podkres, časová osa, interaktivní galerie',
   'Hotovo do 3 pracovních dnů, korektura zdarma',
 ];

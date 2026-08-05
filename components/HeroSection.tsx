@@ -80,8 +80,7 @@ export default function HeroSection() {
 
         {/* Micro social proof */}
         <p className="mt-10 text-charcoal/38 text-xs tracking-wide">
-          Zaváděcí cena pro prvních 10 párů &nbsp;·&nbsp; Hosting na 2 roky v ceně &nbsp;·&nbsp;
-          Bez technických znalostí
+          Zaváděcí cena pro prvních 10 párů &nbsp;·&nbsp; Bez technických znalostí
         </p>
       </div>
 
