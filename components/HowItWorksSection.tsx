@@ -15,8 +15,8 @@ const steps: Step[] = [
     Icon: Upload,
     title: 'Vyberte styl a předejte fotky',
     description:
-      'Zvolíte si styl a barevnou paletu. Pak si album nakonfigurujete sami v online editoru — nebo nám fotky jednoduše pošlete přes Google Drive či Úschovna.cz a my vše sestavíme za vás.',
-    detail: 'Online editor · Google Drive · Úschovna.cz',
+      'Zvolíte si styl a barevnou paletu. Pak si album nakonfigurujete sami v online editoru — nebo nám fotky jednoduše pošlete přes Google Drive, Úschovna.cz, případně stačí dát kontakt na fotografa a my si je vyžádáme sami.',
+    detail: 'Online editor · Google Drive · Úschovna · kontakt na fotografa',
   },
   {
     number: '02',
@@ -31,8 +31,8 @@ const steps: Step[] = [
     Icon: Share2,
     title: 'Sdílejte s rodinou a přáteli',
     description:
-      'Obdržíte unikátní odkaz. Jeden klik — a celý příběh vašeho dne se otevře komukoliv na světě. Sdílejte přes WhatsApp, Messenger, email nebo klidně Instagramem — bez instalace, bez registrace.',
-    detail: 'WhatsApp · Messenger · Email · Instagram',
+      'Obdržíte unikátní odkaz. Jeden klik — a celý příběh vašeho dne se otevře komukoliv na světě. Bez instalace, bez registrace, na jakémkoliv zařízení.',
+    detail: 'Jeden odkaz · Jakýkoliv kanál · Bez registrace',
   },
 ];
 

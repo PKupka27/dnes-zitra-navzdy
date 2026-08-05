@@ -12,7 +12,7 @@ const faqs: FaqItem[] = [
   {
     question: 'Co je živá fotokniha a jak se liší od tištěné?',
     answer:
-      'Živá fotokniha je interaktivní digitální album dostupné přes webový odkaz — kdekoliv na světě, okamžitě. Obsahuje galerii fotek v kategoriích, vzkazník pro hosty, lajkování fotek a sdílení jedním odkazem přes WhatsApp, Messenger, email nebo cokoliv dalšího. Tištěná fotokniha leží na polici, digitální žije s vámi.',
+      'Živá fotokniha je interaktivní digitální album dostupné přes webový odkaz — kdekoliv na světě, okamžitě. Obsahuje galerii fotek v kategoriích, vzkazník pro hosty, lajkování fotek a sdílení jedním odkazem. Tištěná fotokniha leží na polici, digitální žije s vámi.',
   },
   {
     question: 'Kolik stojí digitální svatební album?',

@@ -104,7 +104,7 @@ const tableRows: TableRow[] = [
   { feature: 'Cena', basic: '1 490 Kč', standard: '2 490 Kč', premium: '4 990 Kč' },
   { feature: 'Max. počet fotek', basic: '200', standard: '300', premium: '500' },
   { feature: 'Max. velikost fotky', basic: '3 MB', standard: '3 MB', premium: '3 MB' },
-  { feature: 'Doba provozu', basic: 'Neomezená', standard: 'Neomezená', premium: '3 roky + prodl.' },
+  { feature: 'Doba provozu', basic: true, standard: true, premium: '3 roky + prodl.' },
   { feature: 'Kategorizace (záložky)', basic: true, standard: true, premium: true },
   { feature: 'Odkaz na web / fotograf', basic: true, standard: true, premium: true },
   { feature: 'Lajkování fotek', basic: true, standard: true, premium: true },
