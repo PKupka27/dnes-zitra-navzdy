@@ -234,7 +234,7 @@ const jsonLd = {
           name: 'Jak dlouho trvá vytvoření digitálního alba ze svatby?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Digitální album vytvoříme do 3 pracovních dnů od doručení fotek a podkladů. Poté obdržíte album ke schválení a jedno kolo korektur je v ceně. Celý proces probíhá přes email a WhatsApp bez nutnosti technických znalostí.',
+            text: 'Digitální album vytvoříme do 3 pracovních dnů od doručení fotek a podkladů. Poté obdržíte album ke schválení a jedno kolo korektur je v ceně. Celý proces probíhá přes email, telefon, WhatsApp nebo Facebook — bez nutnosti technických znalostí.',
           },
         },
         {
@@ -258,7 +258,7 @@ const jsonLd = {
           name: 'Potřebujeme technické znalosti pro vytvoření digitálního alba?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Vůbec ne. Stačí nám poslat fotky přes Google Drive nebo Úschovna.cz — nebo nám dejte kontakt na fotografa a my si fotky vyžádáme sami. Vše ostatní vytvoříme za vás. Komunikace probíhá přes email a WhatsApp.',
+            text: 'Vůbec ne. Stačí nám poslat fotky přes Google Drive nebo Úschovna.cz — nebo nám dejte kontakt na fotografa a my si fotky vyžádáme sami. Vše ostatní vytvoříme za vás. Komunikujeme přes email, telefon, WhatsApp nebo Facebook.',
           },
         },
         {

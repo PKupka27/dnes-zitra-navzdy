@@ -42,7 +42,7 @@ const features: Feature[] = [
     Icon: Share2,
     title: 'Sdílení jedním odkazem',
     description:
-      'Zašlete odkaz přes WhatsApp nebo email. Rodina v zahraničí, přátelé v jiném městě — všichni vidí vše okamžitě.',
+      'Sdílejte jedním odkazem — přes WhatsApp, Messenger, email nebo cokoliv dalšího. Rodina v zahraničí, přátelé v jiném městě — všichni vidí vše okamžitě.',
   },
 ];
 

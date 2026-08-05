@@ -49,7 +49,7 @@ export default function HeroSection() {
         <p className="text-charcoal/60 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
           Pošlete nám fotky a my vytvoříme krásný{' '}
           <strong className="font-medium text-charcoal/80">interaktivní příběh</strong> vašeho
-          dne. Sdílíte jedním odkazem přes WhatsApp — rodina i přátelé
+          dne. Sdílíte jedním odkazem — rodina i přátelé
           kdekoliv na světě vidí vše okamžitě.
         </p>
 

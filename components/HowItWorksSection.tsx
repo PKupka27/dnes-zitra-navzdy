@@ -31,8 +31,8 @@ const steps: Step[] = [
     Icon: Share2,
     title: 'Sdílejte s rodinou a přáteli',
     description:
-      'Obdržíte unikátní odkaz. Jeden klik ve WhatsApp nebo emailu a celý příběh vašeho dne se otevře komukoliv na světě — bez instalace, bez registrace.',
-    detail: 'WhatsApp · Email · Instagram',
+      'Obdržíte unikátní odkaz. Jeden klik — a celý příběh vašeho dne se otevře komukoliv na světě. Sdílejte přes WhatsApp, Messenger, email nebo klidně Instagramem — bez instalace, bez registrace.',
+    detail: 'WhatsApp · Messenger · Email · Instagram',
   },
 ];
 
