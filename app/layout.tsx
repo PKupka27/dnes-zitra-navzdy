@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'Živá fotokniha | Digitální svatební album na klíč — od 1 490 Kč | Dnes. Zítra. Navždy.',
   description:
-    'Digitální svatební album s galerií, vzkazníkem a sdílením přes jeden odkaz. Vytvoříme za vás do 3 dnů. BASIC od 1 490 Kč, STANDARD od 2 490 Kč, PREMIUM od 4 890 Kč. Hosting 1–2 roky v ceně.',
+    'Digitální svatební album s galerií, vzkazníkem a sdílením přes jeden odkaz. Vytvoříme za vás do 3 dnů. BASIC od 1 490 Kč, STANDARD od 2 490 Kč, PREMIUM od 4 990 Kč. Neomezený hosting v ceně.',
   keywords: [
     'digitální svatební album',
     'živá fotokniha',
@@ -167,7 +167,7 @@ const jsonLd = {
             '@type': 'Offer',
             name: 'PREMIUM — All-Inclusive',
             description: 'Až 500 fotek, hosting na 2 roky, tisk fyzické fotoknihy, vlastní doména, prioritní podpora.',
-            price: '4890',
+            price: '4990',
             priceCurrency: 'CZK',
             availability: 'https://schema.org/InStock',
             url: `${siteUrl}/#cenik`,
@@ -226,7 +226,7 @@ const jsonLd = {
           name: 'Kolik stojí digitální svatební album?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Digitální svatební album od Živé fotoknihy stojí: BASIC 1 490 Kč (až 200 fotek, 1 rok hostingu), STANDARD 2 490 Kč (až 300 fotek, 2 roky hostingu, ochrana heslem, vzkazník s fotkou), PREMIUM 4 890 Kč (až 500 fotek, tisk fyzické fotoknihy, vlastní doména). Ceny jsou jednorázové — hosting, funkce i sdílení jsou v ceně.',
+            text: 'Digitální svatební album od Živé fotoknihy stojí: BASIC 1 490 Kč (až 200 fotek, neomezený hosting), STANDARD 2 490 Kč (až 300 fotek, neomezený hosting, ochrana heslem, vzkazník s fotkou), PREMIUM 4 990 Kč (až 500 fotek, hosting na 3 roky + prodloužení, tisk fyzické fotoknihy, vlastní doména). Ceny jsou jednorázové — hosting, funkce i sdílení jsou v ceně.',
           },
         },
         {
@@ -274,7 +274,7 @@ const jsonLd = {
           name: 'Lze objednat tisk fyzické fotoknihy?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Ano, v balíčku PREMIUM (4 890 Kč) je zahrnuta možnost tisku fyzické fotoknihy — připravíme podklady nebo zajistíme přímou objednávku tisku ze selekce galerie.',
+            text: 'Ano, v balíčku PREMIUM (4 990 Kč) je zahrnuta možnost tisku fyzické fotoknihy — připravíme podklady nebo zajistíme přímou objednávku tisku ze selekce galerie.',
           },
         },
       ],

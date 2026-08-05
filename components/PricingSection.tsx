@@ -28,7 +28,7 @@ const plans: Plan[] = [
     description: 'Menší rodinné oslavy, komorní obřady nebo portrétní fotosezení.',
     features: [
       'Až 200 fotek (max. 3 MB / fotka)',
-      'Hosting na 1 rok',
+      'Neomezený hosting',
       'Kategorizace fotek do záložek',
       'Lajkování fotek srdíčky',
       'Textový vzkazník pro hosty',
@@ -51,7 +51,7 @@ const plans: Plan[] = [
     description: 'Standardní svatby, rodinná setkání a běžné firemní akce.',
     features: [
       'Až 300 fotek (max. 3 MB / fotka)',
-      'Hosting na 2 roky (+ možnost prodloužení)',
+      'Neomezený hosting',
       'Ochrana galerie heslem',
       'Vzkazník s možností přiložit fotku',
       'Lajkování fotek',
@@ -67,14 +67,14 @@ const plans: Plan[] = [
     id: 'premium',
     name: 'PREMIUM',
     subtitle: 'All-Inclusive',
-    price: '4 890',
+    price: '4 990',
     currency: 'Kč',
     badge: 'Prémiové řešení',
     badgeClassName: 'border border-charcoal/15 text-charcoal/60',
     description: 'Velké celodenní svatby, konference a náročné akce s velkým množstvím hostů.',
     features: [
       'Až 500 fotek (max. 3 MB / fotka)',
-      'Hosting na 2 roky (+ možnost prodloužení)',
+      'Hosting na 3 roky (+ možnost prodloužení)',
       'Tisk fyzické fotoknihy',
       'Vlastní doména 2. řádu (jana-a-petr.cz)',
       'Harmonogram / časová osa akce',
@@ -101,10 +101,10 @@ interface TableRow {
 }
 
 const tableRows: TableRow[] = [
-  { feature: 'Cena', basic: '1 490 Kč', standard: '2 490 Kč', premium: '4 890 Kč' },
+  { feature: 'Cena', basic: '1 490 Kč', standard: '2 490 Kč', premium: '4 990 Kč' },
   { feature: 'Max. počet fotek', basic: '200', standard: '300', premium: '500' },
   { feature: 'Max. velikost fotky', basic: '3 MB', standard: '3 MB', premium: '3 MB' },
-  { feature: 'Doba provozu', basic: '1 rok', standard: '2 roky + prodl.', premium: '2 roky + prodl.' },
+  { feature: 'Doba provozu', basic: 'Neomezená', standard: 'Neomezená', premium: '3 roky + prodl.' },
   { feature: 'Kategorizace (záložky)', basic: true, standard: true, premium: true },
   { feature: 'Odkaz na web / fotograf', basic: true, standard: true, premium: true },
   { feature: 'Lajkování fotek', basic: true, standard: true, premium: true },

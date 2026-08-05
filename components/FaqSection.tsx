@@ -17,7 +17,7 @@ const faqs: FaqItem[] = [
   {
     question: 'Kolik stojí digitální svatební album?',
     answer:
-      'Ceny jsou jednorázové: BASIC 1 490 Kč (až 200 fotek, 1 rok), STANDARD 2 490 Kč (až 300 fotek, 2 roky, ochrana heslem), PREMIUM 4 890 Kč (až 500 fotek, tisk fyzické fotoknihy, vlastní doména). Hosting, funkce i sdílení jsou vždy v ceně — žádné skryté poplatky.',
+      'Ceny jsou jednorázové: BASIC 1 490 Kč (až 200 fotek, neomezený hosting), STANDARD 2 490 Kč (až 300 fotek, neomezený hosting, ochrana heslem), PREMIUM 4 990 Kč (až 500 fotek, hosting 3 roky + prodloužení, tisk fyzické fotoknihy, vlastní doména). Hosting, funkce i sdílení jsou vždy v ceně — žádné skryté poplatky.',
   },
   {
     question: 'Jak dlouho trvá vytvoření digitálního alba?',
@@ -27,7 +27,7 @@ const faqs: FaqItem[] = [
   {
     question: 'Jak dlouho bude album online?',
     answer:
-      'BASIC 1 rok, STANDARD a PREMIUM 2 roky od spuštění. Před vypršením vás upozorníme a nabídneme prodloužení. Vaše vzpomínky nikam nezmizí.',
+      'BASIC a STANDARD mají neomezený hosting — album zůstane online bez omezení. PREMIUM zahrnuje 3 roky (s možností prodloužení za poplatek). Vaše vzpomínky nikam nezmizí.',
   },
   {
     question: 'Kdo uvidí naše fotky?',
@@ -47,7 +47,7 @@ const faqs: FaqItem[] = [
   {
     question: 'Lze objednat i tisk fyzické fotoknihy?',
     answer:
-      'Ano, v balíčku PREMIUM (4 890 Kč). Připravíme tiskové podklady nebo zajistíme přímou objednávku tisku ze selekce vašeho alba.',
+      'Ano, v balíčku PREMIUM (4 990 Kč). Připravíme tiskové podklady nebo zajistíme přímou objednávku tisku ze selekce vašeho alba.',
   },
 ];
 

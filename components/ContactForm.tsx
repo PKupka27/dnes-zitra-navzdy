@@ -146,7 +146,7 @@ export default function ContactForm() {
             >
               <option value="basic">Objednávka — BASIC (1 490 Kč)</option>
               <option value="standard">Objednávka — STANDARD (2 490 Kč)</option>
-              <option value="premium">Objednávka — PREMIUM (4 890 Kč)</option>
+              <option value="premium">Objednávka — PREMIUM (4 990 Kč)</option>
               <option value="dotaz">Mám dotaz</option>
             </select>
           </div>
