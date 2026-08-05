@@ -262,6 +262,19 @@ export default function PricingSection() {
         <p className="text-center text-charcoal/38 text-xs mt-8 max-w-lg mx-auto">
           Ceny jsou uvedeny bez DPH. Platba převodem nebo kartou.
         </p>
+
+        {/* Custom model note */}
+        <div className="mt-6 text-center">
+          <p className="text-charcoal/55 text-sm max-w-xl mx-auto leading-relaxed">
+            Potřebujete něco jiného?{' '}
+            <strong className="font-medium text-charcoal/75">Individuální řešení na míru</strong>{' '}
+            — stačí nám napsat, co potřebujete, a cenu spočítáme.{' '}
+            <a href="#kontakt" className="text-wine underline underline-offset-2 hover:text-wine/70 transition-colors">
+              Nezávazně se zeptejte
+            </a>
+            .
+          </p>
+        </div>
       </div>
     </section>
   );
