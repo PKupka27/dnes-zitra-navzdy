@@ -1,5 +1,6 @@
 import { Heart } from 'lucide-react';
 import LogoDZN from '@/components/LogoDZN';
+import CheappsCredit from '@/components/CheappsCredit';
 
 const navLinks = [
   { href: '#proc-digitalni', label: 'Proč digitální?' },
@@ -45,10 +46,13 @@ export default function Footer() {
             © {new Date().getFullYear()} Živá fotokniha — Dnes. Zítra. Navždy. Všechna práva
             vyhrazena.
           </p>
-          <p className="flex items-center gap-1.5">
-            Vytvořeno s{' '}
-            <Heart className="w-3 h-3 text-wine fill-wine" aria-hidden="true" /> pro české páry
-          </p>
+          <div className="flex items-center gap-4">
+            <p className="flex items-center gap-1.5">
+              Vytvořeno s{' '}
+              <Heart className="w-3 h-3 text-wine fill-wine" aria-hidden="true" /> pro české páry
+            </p>
+            <CheappsCredit variant="dark" />
+          </div>
         </div>
       </div>
     </footer>
