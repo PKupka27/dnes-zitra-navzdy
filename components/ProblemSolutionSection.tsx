@@ -2,17 +2,17 @@ import { X, Check } from 'lucide-react';
 
 const problems = [
   'Leží na poličce — vidíte ji jen doma',
-  'Poškodí se vodou, teplem nebo prostě časem',
+  'Poškodí se časem',
   'Těžká na přenášení, sdílení je nemožné',
-  'Rodina v zahraničí ji nikdy neuvidí',
+  'Svatebčané z dálky ji neuvidí',
   'Žádný zvuk, žádný pohyb — jen statické stránky',
   'Tisk zabere týdny, korekce jsou drahé',
 ];
 
 const solutions = [
   'Uloženo bezpečně v cloudu — trvá navždy',
-  'Sdílíte jedním odkazem — vidí ji rodina v zahraničí i na druhé straně republiky',
-  'Okamžitý přístup komukoliv na světě, bez instalace',
+  'Sdílíte jedním odkazem — vidí ji svatebčané odkudkoliv',
+  'Hned po svatbě sdílíte a vidíte reakce hostů v reálném čase',
   'Hudební podkres, časová osa, interaktivní galerie',
   'Hotovo do 3 pracovních dnů, korektura zdarma',
 ];
