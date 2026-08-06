@@ -5,6 +5,7 @@ import FeaturesSection from '@/components/FeaturesSection';
 import TemplatesSection from '@/components/TemplatesSection';
 import ProblemSolutionSection from '@/components/ProblemSolutionSection';
 import HowItWorksSection from '@/components/HowItWorksSection';
+import PreviewSection from '@/components/PreviewSection';
 import PricingSection from '@/components/PricingSection';
 import FaqSection from '@/components/FaqSection';
 import ContactForm from '@/components/ContactForm';
@@ -60,6 +61,7 @@ export default function HomePage() {
       {/* ─── Main content ─────────────────────────────────────────────── */}
       <main id="main-content" role="main">
         <HeroSection />
+        <PreviewSection />
         <FeaturesSection />
         <TemplatesSection />
         <ProblemSolutionSection />
