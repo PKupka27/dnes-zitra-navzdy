@@ -1,5 +1,3 @@
-import Image from 'next/image';
-
 export default function CheappsCredit() {
   return (
     <a
@@ -8,14 +6,12 @@ export default function CheappsCredit() {
       rel="noopener noreferrer"
       title="Vytvořeno cheapps.cz"
       aria-label="Vytvořeno cheapps.cz"
-      className="opacity-50 hover:opacity-80 transition-opacity duration-200"
     >
-      <Image
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
         src="/cheapps-logo.png"
         alt="cheapps.cz"
-        width={120}
-        height={48}
-        style={{ height: 48, width: 'auto' }}
+        style={{ height: 48, width: 'auto', opacity: 0.5 }}
       />
     </a>
   );

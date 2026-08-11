@@ -51,7 +51,7 @@ export default function Footer() {
               Vytvořeno s{' '}
               <Heart className="w-3 h-3 text-wine fill-wine" aria-hidden="true" /> pro české páry
             </p>
-            <CheappsCredit variant="dark" />
+            <CheappsCredit />
           </div>
         </div>
       </div>
