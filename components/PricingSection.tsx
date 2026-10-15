@@ -1,4 +1,5 @@
 import { Check, X } from 'lucide-react';
+import { HOSTING, PRICE_NOTE } from '@/lib/hosting';
 
 interface Plan {
   id: string;
@@ -28,7 +29,7 @@ const plans: Plan[] = [
     description: 'Menší rodinné oslavy, komorní obřady nebo portrétní fotosezení.',
     features: [
       'Až 200 fotek (max. 3 MB / fotka)',
-      'Neomezený hosting',
+      `Hosting ${HOSTING.basic}`,
       'Kategorizace fotek do záložek',
       'Lajkování fotek srdíčky',
       'Textový vzkazník pro hosty',
@@ -51,7 +52,7 @@ const plans: Plan[] = [
     description: 'Standardní svatby, rodinná setkání a běžné firemní akce.',
     features: [
       'Až 300 fotek (max. 3 MB / fotka)',
-      'Neomezený hosting',
+      `Hosting ${HOSTING.standard}`,
       'Ochrana galerie heslem',
       'Vzkazník s možností přiložit fotku',
       'Lajkování fotek',
@@ -74,7 +75,7 @@ const plans: Plan[] = [
     description: 'Velké celodenní svatby, konference a náročné akce s velkým množstvím hostů.',
     features: [
       'Až 500 fotek (max. 3 MB / fotka)',
-      'Hosting na 3 roky (+ možnost prodloužení)',
+      `Hosting ${HOSTING.premium}`,
       'Tisk fyzické fotoknihy',
       'Vlastní doména 2. řádu (jana-a-petr.cz)',
       'Harmonogram / časová osa akce',
@@ -147,7 +148,7 @@ export default function PricingSection() {
             <em className="italic text-wine">ceny</em>
           </h2>
           <p className="text-charcoal/55 mt-4 max-w-xl mx-auto text-base">
-            Žádné skryté poplatky. Jednorázová platba za galerii — hosting, sdílení a funkce v ceně.
+            Žádné skryté poplatky. Jednorázová platba za galerii — hosting po dobu dle balíčku, sdílení a funkce v ceně.
           </p>
         </div>
 
@@ -259,7 +260,7 @@ export default function PricingSection() {
         </div>
 
         <p className="text-center text-charcoal/38 text-xs mt-8 max-w-lg mx-auto">
-          Ceny jsou uvedeny bez DPH. Platba převodem nebo kartou.
+          {PRICE_NOTE} Platba převodem nebo kartou.
         </p>
 
         {/* Custom model note */}

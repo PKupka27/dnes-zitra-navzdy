@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Plus, Minus } from 'lucide-react';
+import { HOSTING, HOSTING_AFTER_END } from '@/lib/hosting';
 
 interface FaqItem {
   question: string;
@@ -17,7 +18,7 @@ const faqs: FaqItem[] = [
   {
     question: 'Kolik stojí digitální svatební album?',
     answer:
-      'Ceny jsou jednorázové: BASIC 1 490 Kč (až 200 fotek, neomezený hosting), STANDARD 2 490 Kč (až 300 fotek, neomezený hosting, ochrana heslem), PREMIUM 4 990 Kč (až 500 fotek, hosting 3 roky + prodloužení, tisk fyzické fotoknihy, vlastní doména). Hosting, funkce i sdílení jsou vždy v ceně — žádné skryté poplatky.',
+      `Ceny jsou jednorázové: BASIC 1 490 Kč (až 200 fotek, hosting ${HOSTING.basic}), STANDARD 2 490 Kč (až 300 fotek, hosting ${HOSTING.standard}, ochrana heslem), PREMIUM 4 990 Kč (až 500 fotek, hosting ${HOSTING.premium}, tisk fyzické fotoknihy, vlastní doména). Hosting po uvedenou dobu, funkce i sdílení jsou v ceně — žádné skryté poplatky.`,
   },
   {
     question: 'Jak dlouho trvá vytvoření digitálního alba?',
@@ -27,7 +28,11 @@ const faqs: FaqItem[] = [
   {
     question: 'Jak dlouho bude album online?',
     answer:
-      'BASIC a STANDARD mají neomezený hosting — album zůstane online bez omezení. PREMIUM zahrnuje 3 roky (s možností prodloužení za poplatek). Vaše vzpomínky nikam nezmizí.',
+      `Doba hostingu od spuštění alba: BASIC ${HOSTING.basic}, STANDARD ${HOSTING.standard}, PREMIUM ${HOSTING.premium}.`,
+  },
+  {
+    question: 'Co se stane po skončení hostingu?',
+    answer: HOSTING_AFTER_END,
   },
   {
     question: 'Kdo uvidí naše fotky?',

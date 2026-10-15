@@ -14,7 +14,22 @@ import type { NextConfig } from 'next';
  */
 const WEDDING_APP_URL = process.env.WEDDING_APP_URL ?? 'http://localhost:3333';
 
+const NOINDEX = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }];
+
 const nextConfig: NextConfig = {
+  async headers() {
+    return [
+      // Ukázkové album v této appce
+      { source: '/petr-bara', headers: NOINDEX },
+      { source: '/petr-bara/:path*', headers: NOINDEX },
+      // Pokud by tato appka obsluhovala i album host
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'album.dneszitranavzdy.cz' }],
+        headers: NOINDEX,
+      },
+    ];
+  },
   async rewrites() {
     return {
       beforeFiles: [],

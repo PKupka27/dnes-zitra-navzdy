@@ -10,7 +10,7 @@ const problems = [
 ];
 
 const solutions = [
-  'Uloženo bezpečně v cloudu — trvá navždy',
+  'Uloženo bezpečně v cloudu po celou dobu hostingu',
   'Sdílíte jedním odkazem — vidí ji svatebčané odkudkoliv',
   'Hned po svatbě sdílíte a vidíte reakce hostů v reálném čase',
   'Hudební podkres, časová osa, interaktivní galerie',
@@ -38,7 +38,7 @@ export default function ProblemSolutionSection() {
             <em className="italic text-wine">Živá fotokniha</em>
           </h2>
           <p className="text-charcoal/55 mt-4 max-w-xl mx-auto text-base">
-            Tištěné fotoknihy byly skvělé. Digitální jsou navždy.
+            Tištěné fotoknihy byly skvělé. Digitální jsou vždy po ruce.
           </p>
         </div>
 
