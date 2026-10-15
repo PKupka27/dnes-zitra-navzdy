@@ -1,6 +1,7 @@
 import { Heart } from 'lucide-react';
 import LogoDZN from '@/components/LogoDZN';
 import CheappsCredit from '@/components/CheappsCredit';
+import NewsletterSignup from '@/components/NewsletterSignup';
 
 const navLinks = [
   { href: '#proc-digitalni', label: 'Proč digitální?' },
@@ -39,6 +40,10 @@ export default function Footer() {
               ))}
             </ul>
           </nav>
+        </div>
+
+        <div className="flex justify-center md:justify-start mb-10">
+          <NewsletterSignup />
         </div>
 
         <div className="border-t border-cream/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/35">
