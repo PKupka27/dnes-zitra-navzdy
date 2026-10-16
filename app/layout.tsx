@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Playfair_Display, Inter, Great_Vibes } from 'next/font/google';
 import './globals.css';
+import { HOSTING, HOSTING_AFTER_END, HOSTING_SUMMARY } from '@/lib/hosting';
 
 const playfair = Playfair_Display({
   subsets: ['latin', 'latin-ext'],
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'Živá fotokniha | Digitální svatební album na klíč — od 1 490 Kč | Dnes. Zítra. Navždy.',
   description:
-    'Digitální svatební album s galerií, vzkazníkem a sdílením přes jeden odkaz. Vytvoříme za vás do 3 dnů. BASIC od 1 490 Kč, STANDARD od 2 490 Kč, PREMIUM od 4 990 Kč. Neomezený hosting v ceně.',
+    `Digitální svatební album s galerií, vzkazníkem a sdílením přes jeden odkaz. Vytvoříme za vás do 3 dnů. BASIC od 1 490 Kč, STANDARD od 2 490 Kč, PREMIUM od 4 990 Kč. ${HOSTING_SUMMARY}.`,
   keywords: [
     'digitální svatební album',
     'živá fotokniha',
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
     siteName: 'Živá fotokniha – Dnes. Zítra. Navždy.',
     title: 'Živá fotokniha | Digitální svatební album na klíč od 1 490 Kč',
     description:
-      'Digitální album pro vaši svatbu. Galerie, vzkazník hostů, sdílení jedním odkazem. Hotovo do 3 dnů, hosting až 2 roky v ceně.',
+      `Digitální album pro vaši svatbu. Galerie, vzkazník hostů, sdílení jedním odkazem. Hotovo do 3 dnů, ${HOSTING_SUMMARY}.`,
     images: [
       {
         url: '/logo-dzn.jpeg',
@@ -69,7 +70,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Živá fotokniha | Digitální svatební album na klíč od 1 490 Kč',
     description:
-      'Digitální album pro vaši svatbu. Galerie, vzkazník hostů, sdílení jedním odkazem. Hotovo do 3 dnů.',
+      `Digitální album pro vaši svatbu. Galerie, vzkazník hostů, sdílení jedním odkazem. Hotovo do 3 dnů, ${HOSTING_SUMMARY}.`,
     images: ['/logo-dzn.jpeg'],
   },
   robots: {
@@ -148,7 +149,7 @@ const jsonLd = {
           {
             '@type': 'Offer',
             name: 'BASIC — Komorní akce',
-            description: 'Až 200 fotek, hosting na 1 rok, kategorizace, lajkování, textový vzkazník.',
+            description: `Až 200 fotek, hosting ${HOSTING.basic}, kategorizace, lajkování, textový vzkazník.`,
             price: '1490',
             priceCurrency: 'CZK',
             availability: 'https://schema.org/InStock',
@@ -157,7 +158,7 @@ const jsonLd = {
           {
             '@type': 'Offer',
             name: 'STANDARD — Zlatý střed',
-            description: 'Až 300 fotek, hosting na 2 roky, ochrana heslem, vzkazník s fotkou, white-label.',
+            description: `Až 300 fotek, hosting ${HOSTING.standard}, ochrana heslem, vzkazník s fotkou, white-label.`,
             price: '2490',
             priceCurrency: 'CZK',
             availability: 'https://schema.org/InStock',
@@ -166,7 +167,7 @@ const jsonLd = {
           {
             '@type': 'Offer',
             name: 'PREMIUM — All-Inclusive',
-            description: 'Až 500 fotek, hosting na 2 roky, tisk fyzické fotoknihy, vlastní doména, prioritní podpora.',
+            description: `Až 500 fotek, hosting ${HOSTING.premium}, tisk fyzické fotoknihy, vlastní doména, prioritní podpora.`,
             price: '4990',
             priceCurrency: 'CZK',
             availability: 'https://schema.org/InStock',
@@ -226,7 +227,7 @@ const jsonLd = {
           name: 'Kolik stojí digitální svatební album?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Digitální svatební album od Živé fotoknihy stojí: BASIC 1 490 Kč (až 200 fotek, neomezený hosting), STANDARD 2 490 Kč (až 300 fotek, neomezený hosting, ochrana heslem, vzkazník s fotkou), PREMIUM 4 990 Kč (až 500 fotek, hosting na 3 roky + prodloužení, tisk fyzické fotoknihy, vlastní doména). Ceny jsou jednorázové — hosting, funkce i sdílení jsou v ceně.',
+            text: `Digitální svatební album od Živé fotoknihy stojí: BASIC 1 490 Kč (až 200 fotek, hosting ${HOSTING.basic}), STANDARD 2 490 Kč (až 300 fotek, hosting ${HOSTING.standard}, ochrana heslem, vzkazník s fotkou), PREMIUM 4 990 Kč (až 500 fotek, hosting ${HOSTING.premium}, tisk fyzické fotoknihy, vlastní doména). Ceny jsou jednorázové — hosting po uvedenou dobu, funkce i sdílení jsou v ceně.`,
           },
         },
         {
@@ -242,7 +243,15 @@ const jsonLd = {
           name: 'Jak dlouho bude digitální fotokniha online?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Balíček BASIC zahrnuje hosting na 1 rok, balíčky STANDARD a PREMIUM na 2 roky od spuštění. Před vypršením vás s dostatečným předstihem upozorníme a nabídneme prodloužení za zvýhodněnou cenu. Vaše vzpomínky nikam nezmizí.',
+            text: `Doba hostingu od spuštění alba: BASIC ${HOSTING.basic}, STANDARD ${HOSTING.standard}, PREMIUM ${HOSTING.premium}.`,
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Co se stane po skončení hostingu?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: HOSTING_AFTER_END,
           },
         },
         {

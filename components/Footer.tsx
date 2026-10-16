@@ -1,13 +1,14 @@
 import { Heart } from 'lucide-react';
 import LogoDZN from '@/components/LogoDZN';
 import CheappsCredit from '@/components/CheappsCredit';
+import { SELLER } from '@/lib/hosting';
 
 const navLinks = [
-  { href: '#proc-digitalni', label: 'Proč digitální?' },
-  { href: '#jak-to-funguje', label: 'Jak to funguje' },
-  { href: '#cenik', label: 'Ceník' },
-  { href: '#faq', label: 'FAQ' },
-  { href: '#kontakt', label: 'Kontakt' },
+  { href: '/#proc-digitalni', label: 'Proč digitální?' },
+  { href: '/#jak-to-funguje', label: 'Jak to funguje' },
+  { href: '/#cenik', label: 'Ceník' },
+  { href: '/#faq', label: 'FAQ' },
+  { href: '/#kontakt', label: 'Kontakt' },
 ];
 
 export default function Footer() {
@@ -39,6 +40,24 @@ export default function Footer() {
               ))}
             </ul>
           </nav>
+        </div>
+
+        <div className="border-t border-cream/10 pt-6 pb-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/45">
+          <p>
+            Provozovatel: {SELLER.name}, IČO: {SELLER.ico}, sídlo: {SELLER.address}
+          </p>
+          <ul className="flex gap-5" role="list">
+            <li>
+              <a href="/obchodni-podminky" className="hover:text-wine transition-colors duration-200">
+                Obchodní podmínky
+              </a>
+            </li>
+            <li>
+              <a href="/ochrana-osobnich-udaju" className="hover:text-wine transition-colors duration-200">
+                Ochrana osobních údajů
+              </a>
+            </li>
+          </ul>
         </div>
 
         <div className="border-t border-cream/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/35">

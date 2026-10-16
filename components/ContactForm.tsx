@@ -21,6 +21,7 @@ const labelBase = 'block text-xs font-medium text-charcoal/55 uppercase tracking
 
 export default function ContactForm() {
   const [formState, setFormState] = useState<FormState>('idle');
+  const [consent, setConsent] = useState(false);
   const [data, setData] = useState<FormData>({
     plan: 'standard',
     coupleNames: '',
@@ -39,6 +40,7 @@ export default function ContactForm() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!consent) return;
     setFormState('loading');
 
     try {
@@ -224,6 +226,31 @@ export default function ContactForm() {
             />
           </div>
 
+          {/* Consent */}
+          <div className="flex items-start gap-3">
+            <input
+              id="consent"
+              name="consent"
+              type="checkbox"
+              required
+              checked={consent}
+              onChange={(e) => setConsent(e.target.checked)}
+              className="mt-1 accent-wine"
+              aria-required="true"
+            />
+            <label htmlFor="consent" className="text-xs text-charcoal/60 leading-relaxed">
+              Beru na vědomí zpracování osobních údajů za účelem vyřízení poptávky dle{' '}
+              <a href="/ochrana-osobnich-udaju" target="_blank" className="text-wine underline underline-offset-2">
+                zásad ochrany osobních údajů
+              </a>{' '}
+              a souhlasím s{' '}
+              <a href="/obchodni-podminky" target="_blank" className="text-wine underline underline-offset-2">
+                obchodními podmínkami
+              </a>
+              . <span className="text-wine" aria-hidden="true">*</span>
+            </label>
+          </div>
+
           {/* Error state */}
           {formState === 'error' && (
             <div
@@ -241,7 +268,7 @@ export default function ContactForm() {
           {/* Submit */}
           <button
             type="submit"
-            disabled={formState === 'loading'}
+            disabled={formState === 'loading' || !consent}
             aria-label={isDotaz ? 'Odeslat dotaz' : 'Odeslat nezávaznou poptávku na živou digitální fotoknihu'}
             className="w-full inline-flex items-center justify-center gap-2 bg-charcoal text-cream py-4 px-8 text-sm font-medium tracking-wide hover:bg-wine transition-colors duration-300 rounded-sm disabled:opacity-60 disabled:cursor-not-allowed"
           >
@@ -259,8 +286,7 @@ export default function ContactForm() {
           </button>
 
           <p className="text-center text-xs text-charcoal/35">
-            Odesláním formuláře souhlasíte se zpracováním osobních údajů za účelem
-            zodpovězení vaší poptávky. Odpovídáme do 24 hodin.
+            Odpovídáme do 24 hodin.
           </p>
         </form>
       </div>

@@ -5,6 +5,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
+      // Ukázkové album — neindexovat
+      disallow: ['/petr-bara'],
     },
     sitemap: 'https://dneszitranavzdy.cz/sitemap.xml',
   };
