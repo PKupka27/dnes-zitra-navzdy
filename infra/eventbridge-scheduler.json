@@ -1,0 +1,22 @@
+{
+  "_comment": "Šablona – NEaplikováno. EventBridge rule (cron v UTC; 05:00 UTC = 07:00 CEST / 06:00 CET) → API destination. Pro přesnou pražskou 7:00 použijte EventBridge Scheduler (ScheduleExpressionTimezone Europe/Prague) + Lambda target.",
+  "Connection": {
+    "Name": "dzn-newsletter-cron",
+    "AuthorizationType": "API_KEY",
+    "AuthParameters": { "ApiKeyAuthParameters": { "ApiKeyName": "Authorization", "ApiKeyValue": "Bearer <NEWSLETTER_CRON_SECRET>" } }
+  },
+  "ApiDestination": {
+    "Name": "dzn-newsletter-send",
+    "InvocationEndpoint": "https://dneszitranavzdy.cz/api/newsletter/send",
+    "HttpMethod": "POST",
+    "InvocationRateLimitPerSecond": 1
+  },
+  "Rule": { "Name": "dzn-newsletter-friday", "ScheduleExpression": "cron(0 5 ? * FRI *)", "State": "ENABLED" },
+  "Scheduler": {
+    "Name": "dzn-newsletter-friday",
+    "ScheduleExpression": "cron(0 7 ? * FRI *)",
+    "ScheduleExpressionTimezone": "Europe/Prague",
+    "FlexibleTimeWindow": { "Mode": "OFF" },
+    "RetryPolicy": { "MaximumRetryAttempts": 2 }
+  }
+}

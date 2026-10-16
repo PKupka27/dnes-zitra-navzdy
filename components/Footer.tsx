@@ -1,6 +1,7 @@
 import { Heart } from 'lucide-react';
 import LogoDZN from '@/components/LogoDZN';
 import CheappsCredit from '@/components/CheappsCredit';
+import NewsletterSignup from '@/components/NewsletterSignup';
 import { SELLER } from '@/lib/hosting';
 
 const navLinks = [
@@ -40,6 +41,10 @@ export default function Footer() {
               ))}
             </ul>
           </nav>
+        </div>
+
+        <div className="flex justify-center md:justify-start mb-10">
+          <NewsletterSignup />
         </div>
 
         <div className="border-t border-cream/10 pt-6 pb-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/45">
