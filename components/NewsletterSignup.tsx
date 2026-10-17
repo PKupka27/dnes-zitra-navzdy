@@ -4,6 +4,9 @@ import { useState } from 'react';
 
 type State = 'idle' | 'loading' | 'ok' | 'error';
 
+/** Backend newsletteru běží ve wedding-be (Spring Boot na Elastic Beanstalk). */
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'https://api.dneszitranavzdy.cz';
+
 export default function NewsletterSignup() {
   const [email, setEmail] = useState('');
   const [consent, setConsent] = useState(false);
@@ -15,7 +18,7 @@ export default function NewsletterSignup() {
     e.preventDefault();
     setState('loading');
     try {
-      const res = await fetch('/api/newsletter/subscribe', {
+      const res = await fetch(`${API_URL}/api/newsletter/subscribe`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, consent, website }),
