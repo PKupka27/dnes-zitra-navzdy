@@ -29,6 +29,15 @@ export default function OchranaOsobnichUdajuPage() {
           ],
         },
         {
+          title: 'Newsletter (páteční novinky)',
+          paragraphs: [
+            'Pokud se přihlásíte k odběru novinek, zpracováváme váš e-mail a záznam o udělení souhlasu (znění souhlasu, datum a čas, IP adresa a identifikace prohlížeče) a údaje o potvrzení či odhlášení odběru.',
+            'Účel: zasílání novinek, inspirace a nabídek služby Dnes. Zítra. Navždy. zpravidla jednou týdně v pátek. Právní základ: váš souhlas podle čl. 6 odst. 1 písm. a) GDPR. Odběr je aktivní až po potvrzení odkazem v potvrzovacím e-mailu (double opt-in).',
+            `Souhlas můžete kdykoli odvolat odkazem „Odhlásit odběr“ v každém e-mailu, nebo na ${SELLER.email}. Odvolání souhlasu nemá vliv na zákonnost zpracování před jeho odvoláním.`,
+            'Údaje uchováváme po dobu trvání odběru; po odhlášení si ponecháme jen e-mail a záznam o souhlasu a jeho odvolání po dobu nezbytnou k prokázání souladu se zákonem [DOPLNIT: např. 3 roky]. Nepotvrzené přihlášky mažeme [DOPLNIT: např. po 30 dnech]. E-maily rozesíláme prostřednictvím služby Amazon Web Services (Amazon SES, region EU – Frankfurt); údaje jsou uloženy v databázi MongoDB Atlas [DOPLNIT: region].',
+          ],
+        },
+        {
           title: 'Osobní údaje páru a hostů',
           paragraphs: [
             '[DOPLNIT: fotografie v albu, vzkazy a fotky nahrané hosty, jména ve vzkazníku; kdo za obsah odpovídá; jak může host požádat o odstranění svého vzkazu/fotky]',
