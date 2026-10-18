@@ -17,6 +17,20 @@ const WEDDING_APP_URL = process.env.WEDDING_APP_URL ?? 'http://localhost:3333';
 const NOINDEX = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }];
 
 const nextConfig: NextConfig = {
+  /**
+   * www → apex (301). Cesta i query string se zachovají (Next přenáší query automaticky).
+   * Redirecty běží před headers/rewrites, apex (bez www) tím není dotčen.
+   */
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.dneszitranavzdy.cz' }],
+        destination: 'https://dneszitranavzdy.cz/:path*',
+        statusCode: 301,
+      },
+    ];
+  },
   async headers() {
     return [
       // Ukázkové album v této appce
