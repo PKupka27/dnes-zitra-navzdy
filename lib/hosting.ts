@@ -1,28 +1,30 @@
 /**
- * JEDINÝ zdroj pravdy pro délku hostingu jednotlivých balíčků.
- * [DOPLNIT] Petr musí doplnit skutečné hodnoty (např. '1 rok', '2 roky', '3 roky').
- * Hodnoty se propisují do ceníku, FAQ, JSON-LD (schema.org) i og/twitter popisů.
+ * JEDINÝ zdroj pravdy pro délku hostingu a údaje o prodávajícím.
+ * Hodnoty se propisují do ceníku, FAQ, JSON-LD (schema.org), og/twitter popisů i právních stránek.
  */
 export const HOSTING = {
-  basic: '[DOPLNIT] let',
-  standard: '[DOPLNIT] let',
-  premium: '[DOPLNIT] let',
+  basic: '1 rok',
+  standard: '2 roky',
+  premium: '5 let',
 } as const;
 
-/** [DOPLNIT] Co se stane s albem po skončení hostingu (prodloužení, cena, export fotek…). */
+/** Cena prodloužení hostingu. */
+export const HOSTING_EXTENSION = '490 Kč na dalších 5 let';
+
+/** Co se stane s albem po skončení hostingu. */
 export const HOSTING_AFTER_END =
-  '[DOPLNIT: co se stane po skončení hostingu — např. upozornění předem, možnost prodloužení a jeho cena, možnost stažení fotek, smazání dat po X dnech].';
+  `30 dní před koncem hostingu vám pošleme upozornění e-mailem. Hosting můžete prodloužit (${HOSTING_EXTENSION}), nebo si stáhnout všechny fotky v ZIP archivu. Pokud hosting neprodloužíte, album se po skončení uzamkne a po 90 dnech jej i všechna data (fotky, vzkazy) trvale smažeme.`;
 
 export const HOSTING_SUMMARY = `hosting v ceně: BASIC ${HOSTING.basic}, STANDARD ${HOSTING.standard}, PREMIUM ${HOSTING.premium}`;
 
-/** Údaje o prodávajícím — [DOPLNIT] */
+/** Údaje o prodávajícím. */
 export const SELLER = {
-  name: '[DOPLNIT: jméno a příjmení / název firmy]',
-  ico: '[DOPLNIT: IČO]',
-  address: '[DOPLNIT: sídlo / místo podnikání]',
+  name: 'Petr Kupka',
+  ico: '17989027',
+  address: 'Družstevní 641, 411 08 Štětí',
   email: 'info@dneszitranavzdy.cz',
   phone: '+420 732 579 117',
 } as const;
 
-/** Poznámka k ceně / DPH — [DOPLNIT] */
-export const PRICE_NOTE = 'Konečná cena [DOPLNIT: včetně DPH / nejsem plátce DPH].';
+/** Poznámka k ceně / DPH. */
+export const PRICE_NOTE = 'Nejsem plátce DPH, uvedené ceny jsou konečné.';
