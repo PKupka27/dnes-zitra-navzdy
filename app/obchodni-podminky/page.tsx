@@ -12,47 +12,51 @@ export default function ObchodniPodminkyPage() {
   return (
     <LegalPage
       title="Obchodní podmínky"
-      intro="Tyto obchodní podmínky upravují vztah mezi prodávajícím a kupujícím při objednávce služby Živá fotokniha (digitální svatební album). Účinné od [DOPLNIT: datum]."
+      intro="Tyto obchodní podmínky upravují vztah mezi prodávajícím a kupujícím při objednávce služby Živá fotokniha (digitální svatební album). Účinné od 19. 10. 2026."
       sections={[
         {
           title: 'Prodávající',
           paragraphs: [
             `${SELLER.name}, IČO: ${SELLER.ico}, sídlo: ${SELLER.address}.`,
             `Kontakt: ${SELLER.email}, ${SELLER.phone}.`,
-            '[DOPLNIT: zápis v živnostenském / obchodním rejstříku, DIČ pokud je plátce DPH]',
+            'Prodávající je fyzická osoba podnikající podle živnostenského zákona, zapsaná v živnostenském rejstříku. Prodávající není plátcem DPH.',
           ],
         },
         {
           title: 'Objednávka a uzavření smlouvy',
           paragraphs: [
-            '[DOPLNIT: jak probíhá objednávka (formulář / email), kdy je smlouva uzavřena (např. potvrzením objednávky a úhradou zálohy), předání podkladů a fotek, termín dodání, počet korektur]',
+            'Objednávku lze učinit formulářem na webu nebo e-mailem. Smlouva je uzavřena potvrzením objednávky ze strany prodávajícího a úhradou zálohy.',
+            'Kupující předá fotografie (např. odkazem na Google Drive nebo Úschovnu, případně kontaktem na fotografa). Prodávající album připraví do 3 pracovních dnů od doručení kompletních podkladů a předá jej ke schválení. V ceně je jedno kolo korektur.',
           ],
         },
         {
           title: 'Cena a platba',
           paragraphs: [
             `Ceny balíčků jsou uvedeny v ceníku na webu. ${PRICE_NOTE}`,
-            '[DOPLNIT: zálohová faktura (např. 50 %), doplatek, splatnost, způsoby platby]',
+            'Po potvrzení objednávky vystavíme zálohovou fakturu na 50 % ceny se splatností 7 dní. Zbývajících 50 % kupující uhradí po schválení finální verze alba. Platit lze bankovním převodem nebo kartou.',
             `Doba hostingu v ceně: BASIC ${HOSTING.basic}, STANDARD ${HOSTING.standard}, PREMIUM ${HOSTING.premium}. Po skončení hostingu: ${HOSTING_AFTER_END}`,
           ],
         },
         {
           title: 'Odstoupení od smlouvy',
           paragraphs: [
-            '[DOPLNIT: lhůta 14 dní pro spotřebitele; výjimka u služby/digitálního obsahu zhotoveného na míru a zahájeného s výslovným souhlasem spotřebitele; postup a vrácení plateb; vzorový formulář pro odstoupení]',
+            'Spotřebitel může od smlouvy odstoupit bez udání důvodu do 14 dnů ode dne jejího uzavření, a to oznámením na e-mail prodávajícího.',
+            'Pokud spotřebitel výslovně požádá, aby prodávající začal album připravovat před uplynutím lhůty, a služba je poté zcela poskytnuta, právo na odstoupení zaniká (§ 1837 písm. a) občanského zákoníku). Při odstoupení během přípravy uhradí spotřebitel poměrnou část ceny za již poskytnuté plnění.',
+            'Platby vrátíme do 14 dnů od odstoupení stejným způsobem, jakým byly přijaty.',
           ],
         },
         {
           title: 'Reklamace',
           paragraphs: [
-            '[DOPLNIT: práva z vadného plnění, jak a kde reklamovat, lhůta pro vyřízení (max. 30 dní), dostupnost alba]',
+            'Pokud album nefunguje nebo neodpovídá objednávce, kontaktujte nás na e-mailu prodávajícího s popisem vady. Reklamaci vyřídíme bez zbytečného odkladu, nejpozději do 30 dnů od jejího uplatnění.',
+            'Usilujeme o nepřetržitou dostupnost alba po celou dobu hostingu. Krátkodobé výpadky způsobené údržbou nebo poskytovateli infrastruktury nejsou vadou plnění.',
           ],
         },
         {
           title: 'Mimosoudní řešení sporů a závěrečná ustanovení',
           paragraphs: [
             'K mimosoudnímu řešení spotřebitelských sporů je příslušná Česká obchodní inspekce (www.coi.cz).',
-            '[DOPLNIT: rozhodné právo, změny podmínek, účinnost]',
+            'Smluvní vztah se řídí právním řádem České republiky, zejména zákonem č. 89/2012 Sb., občanský zákoník. Prodávající může podmínky změnit; pro již uzavřené smlouvy platí znění účinné v době objednávky.',
           ],
         },
       ]}
