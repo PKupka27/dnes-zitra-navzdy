@@ -58,6 +58,11 @@ const nextConfig: NextConfig = {
           source: '/:slug',
           destination: `${WEDDING_APP_URL}/:slug`,
         },
+        {
+          // podstránky alba, např. /{slug}/sprava (Edit Mode)
+          source: '/:slug/:path*',
+          destination: `${WEDDING_APP_URL}/:slug/:path*`,
+        },
       ],
     };
   },
