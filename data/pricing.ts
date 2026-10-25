@@ -72,7 +72,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     features: [
       { text: 'Až 500 fotek (max. 3 MB / fotka)' },
       { text: `Hosting ${HOSTING.premium}` },
-      { text: 'Vlastní doména 2. řádu (např. jana-a-petr.cz) — nastavíme vám ji na vyžádání' },
+      { text: 'Vlastní doména 2. řádu (např. jana-a-petr.cz) — zařídíme ji za vás' },
       { text: 'Harmonogram / časová osa akce' },
       { text: 'Nahrávání fotek od hostů ve vzkazníku', soon: true },
       { text: 'Ochrana galerie heslem' },
@@ -112,7 +112,7 @@ export const COMPARE_ROWS: CompareRow[] = [
   { feature: 'White-label (bez loga)', basic: false, standard: true, premium: true },
   { feature: 'Kombinace šablon na míru', basic: false, standard: false, premium: true },
   { feature: 'Prioritní podpora', basic: false, standard: false, premium: true },
-  { feature: 'Vlastní doména 2. řádu (.cz)', basic: false, standard: false, premium: 'Nastavíme na vyžádání' },
+  { feature: 'Vlastní doména 2. řádu (.cz)', basic: false, standard: false, premium: 'Zařídíme za vás' },
   { feature: 'Fyzická fotokniha (volitelný doplněk)', basic: 'Za příplatek', standard: 'Za příplatek', premium: 'Za příplatek' },
 ];
 
@@ -135,6 +135,6 @@ export const PRICING_ADDONS: PricingAddon[] = [
   },
 ];
 
-/** Poznámka k vlastní doméně (PREMIUM). Registrační poplatek za doménu není součástí ceny balíčku. */
+/** Poznámka k vlastní doméně (PREMIUM). Neuvádět poplatky ani kdo hradí roční registraci, dokud to majitel neurčí. */
 export const DOMAIN_NOTE =
-  'Nastavení vlastní domény vám zařídíme na vyžádání. Poplatek za registraci domény u registrátora hradí novomanželé.';
+  'Vlastní doménu zařídíme za vás celou — registraci, nastavení DNS i propojení s albem. Podrobnosti domluvíme při objednávce.';

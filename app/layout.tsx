@@ -170,7 +170,7 @@ const jsonLd = {
           {
             '@type': 'Offer',
             name: 'PREMIUM — All-Inclusive',
-            description: `Až 500 fotek, hosting ${HOSTING.premium}, vlastní doména 2. řádu (nastavíme na vyžádání), prioritní podpora.`,
+            description: `Až 500 fotek, hosting ${HOSTING.premium}, vlastní doména 2. řádu (zařídíme za vás), prioritní podpora.`,
             price: '4990',
             priceCurrency: 'CZK',
             availability: 'https://schema.org/InStock',

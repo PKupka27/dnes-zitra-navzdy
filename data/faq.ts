@@ -21,7 +21,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: 'Kolik stojí digitální svatební album?',
-    answer: `Ceny jsou jednorázové: BASIC 1 490 Kč (až 200 fotek, hosting ${HOSTING.basic}), STANDARD 2 490 Kč (až 300 fotek, hosting ${HOSTING.standard}, ochrana heslem), PREMIUM 4 990 Kč (až 500 fotek, hosting ${HOSTING.premium}, vlastní doména 2. řádu — nastavíme ji na vyžádání, prioritní podpora). Hosting po uvedenou dobu, funkce i sdílení jsou v ceně — žádné skryté poplatky. Volitelně si k jakémukoli balíčku můžete přidat fyzickou fotoknihu (${PRICING_ADDONS[0].priceNote.toLowerCase()}) a u vlastní domény hradíte registrační poplatek registrátorovi.`,
+    answer: `Ceny jsou jednorázové: BASIC 1 490 Kč (až 200 fotek, hosting ${HOSTING.basic}), STANDARD 2 490 Kč (až 300 fotek, hosting ${HOSTING.standard}, ochrana heslem), PREMIUM 4 990 Kč (až 500 fotek, hosting ${HOSTING.premium}, vlastní doména 2. řádu — zařídíme ji za vás, prioritní podpora). Hosting po uvedenou dobu, funkce i sdílení jsou v ceně — žádné skryté poplatky. Volitelně si k jakémukoli balíčku můžete přidat fyzickou fotoknihu (${PRICING_ADDONS[0].priceNote.toLowerCase()}).`,
   },
   {
     question: 'Jak dlouho trvá vytvoření digitálního alba?',
@@ -63,7 +63,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: 'Mohu mít album na vlastní doméně?',
     llms: true,
     answer:
-      'Ano, vlastní doména 2. řádu (např. jana-a-petr.cz) je součástí balíčku PREMIUM. Nastavíme vám ji na vyžádání. Poplatek za registraci domény u registrátora hradí novomanželé.',
+      'Ano, vlastní doména 2. řádu (např. jana-a-petr.cz) je součástí balíčku PREMIUM. Zařídíme ji za vás celou — registraci, nastavení DNS i propojení s albem. Nemusíte nic řešit u registrátora. Podrobnosti domluvíme při objednávce.',
   },
 ];
 
