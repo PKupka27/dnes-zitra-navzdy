@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Check, X } from 'lucide-react';
 import { HOSTING, PRICE_NOTE } from '@/lib/hosting';
 
@@ -261,6 +262,15 @@ export default function PricingSection() {
 
         <p className="text-center text-charcoal/38 text-xs mt-8 max-w-lg mx-auto">
           {PRICE_NOTE} Platba převodem nebo kartou.
+        </p>
+
+        <p className="mt-4 text-center text-sm">
+          <Link
+            href="/cenik"
+            className="text-wine underline underline-offset-2 hover:text-wine/70 transition-colors"
+          >
+            Podrobný ceník a hosting
+          </Link>
         </p>
 
         {/* Custom model note */}

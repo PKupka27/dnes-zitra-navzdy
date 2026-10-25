@@ -1,22 +1,41 @@
 import type { MetadataRoute } from 'next';
+import { PAGE_LASTMOD, SITE_URL } from '@/lib/seo';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: 'https://dneszitranavzdy.cz',
-      lastModified: new Date(),
+      url: SITE_URL,
+      lastModified: PAGE_LASTMOD.home,
       changeFrequency: 'weekly',
       priority: 1,
     },
     {
-      url: 'https://dneszitranavzdy.cz/obchodni-podminky',
-      lastModified: new Date(),
+      url: `${SITE_URL}/cenik`,
+      lastModified: PAGE_LASTMOD.cenik,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/faq`,
+      lastModified: PAGE_LASTMOD.faq,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/pro-fotografy`,
+      lastModified: PAGE_LASTMOD.proFotografy,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
+      url: `${SITE_URL}/obchodni-podminky`,
+      lastModified: PAGE_LASTMOD.obchodniPodminky,
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
-      url: 'https://dneszitranavzdy.cz/ochrana-osobnich-udaju',
-      lastModified: new Date(),
+      url: `${SITE_URL}/ochrana-osobnich-udaju`,
+      lastModified: PAGE_LASTMOD.ochranaOsobnichUdaju,
       changeFrequency: 'yearly',
       priority: 0.3,
     },

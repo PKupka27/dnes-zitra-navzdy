@@ -7,8 +7,9 @@ import { SELLER } from '@/lib/hosting';
 const navLinks = [
   { href: '/#proc-digitalni', label: 'Proč digitální?' },
   { href: '/#jak-to-funguje', label: 'Jak to funguje' },
-  { href: '/#cenik', label: 'Ceník' },
-  { href: '/#faq', label: 'FAQ' },
+  { href: '/cenik', label: 'Ceník' },
+  { href: '/faq', label: 'FAQ' },
+  { href: '/pro-fotografy', label: 'Pro fotografy' },
   { href: '/#kontakt', label: 'Kontakt' },
 ];
 
