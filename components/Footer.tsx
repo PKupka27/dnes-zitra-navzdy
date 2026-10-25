@@ -9,6 +9,7 @@ const navLinks = [
   { href: '/#jak-to-funguje', label: 'Jak to funguje' },
   { href: '/cenik', label: 'Ceník' },
   { href: '/faq', label: 'FAQ' },
+  { href: '/clanky', label: 'Články' },
   { href: '/pro-fotografy', label: 'Pro fotografy' },
   { href: '/#kontakt', label: 'Kontakt' },
 ];

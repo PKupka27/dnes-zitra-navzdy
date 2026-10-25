@@ -13,7 +13,7 @@ import type { Crumb } from '@/lib/seo';
 export const metadata: Metadata = pageMetadata({
   title: 'Pro fotografy: partnerský program Živé fotoknihy',
   description:
-    'Jste fotograf? Připravujeme partnerský program: hotové digitální album pro vaše páry, varianta pod vaší značkou a provize za doporučení. Ozvěte se nám.',
+    'Jste svatební fotograf? Připravujeme partnerský program: hotové digitální album pro vaše páry, varianta pod vaší značkou a provize za doporučení.',
   path: '/pro-fotografy',
 });
 

@@ -36,7 +36,7 @@ export default function PreviewSection() {
             id="preview-heading"
             className="font-serif text-3xl md:text-4xl text-charcoal"
           >
-            Podívejte se,{' '}
+            Ukázka digitálního svatebního alba:{' '}
             <em className="italic text-wine">jak to vypadá</em>
           </h2>
           <p className="text-charcoal/55 mt-4 max-w-lg mx-auto text-base">

@@ -52,8 +52,8 @@ export default function HowItWorksSection() {
             id="how-it-works-heading"
             className="font-serif text-3xl md:text-4xl lg:text-5xl text-charcoal"
           >
-            Tři kroky k{' '}
-            <em className="italic text-wine">dokonalé vzpomínce</em>
+            Jak objednat digitální svatební album:{' '}
+            <em className="italic text-wine">tři kroky</em>
           </h2>
           <p className="text-charcoal/55 mt-4 max-w-lg mx-auto text-base md:text-lg">
             Žádná technická znalost. Jen vaše fotky a příběh — o zbytek se postaráme my.

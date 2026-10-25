@@ -99,7 +99,7 @@ export default function ContactForm() {
             {isDotaz ? (
               <>Máte <em className="italic text-wine">otázku?</em></>
             ) : (
-              <>Začněte váš{' '}<em className="italic text-wine">příběh dnes</em></>
+              <>Objednejte si svatební album a začněte{' '}<em className="italic text-wine">svůj příběh dnes</em></>
             )}
           </h2>
           <p className="text-charcoal/55 text-base max-w-lg mx-auto">

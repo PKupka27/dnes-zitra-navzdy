@@ -1,7 +1,8 @@
+import { ARTICLES } from '@/data/articles';
 import { FAQ_ITEMS } from '@/data/faq';
 import { DOMAIN_NOTE, PRICING_ADDONS, PRICING_PLANS, formatPrice } from '@/data/pricing';
 import { HOSTING, HOSTING_AFTER_END, HOSTING_EXTENSION, SELLER } from '@/lib/hosting';
-import { SITE_URL } from '@/lib/seo';
+import { SITE_URL, stripLinks } from '@/lib/seo';
 
 /** /llms.txt — stručný popis služby pro jazykové modely (konvence llmstxt.org). Generováno při buildu ze sdílených dat. */
 export const dynamic = 'force-static';
@@ -14,8 +15,12 @@ function buildLlmsTxt(): string {
 
   const addons = PRICING_ADDONS.map((a) => `- **${a.name}** (volitelný doplněk): ${a.description} ${a.priceNote}.`).join('\n');
 
+  const articles = ARTICLES.map(
+    (a) => `- [${a.title}](${SITE_URL}/clanky/${a.slug}): ${stripLinks(a.answer.split('. ')[0])}.`,
+  ).join('\n');
+
   const faq = FAQ_ITEMS.filter((f) => f.llms)
-    .map((f) => `- **${f.question}** ${f.answer}`)
+    .map((f) => `- **${f.question}** ${stripLinks(f.answer)}`)
     .join('\n');
 
   return `# Živá fotokniha — Dnes. Zítra. Navždy.
@@ -53,6 +58,11 @@ ${faq}
 - [Ceník](${SITE_URL}/cenik): balíčky BASIC, STANDARD, PREMIUM, hosting a srovnání
 - [Časté dotazy](${SITE_URL}/faq): všechny odpovědi na otázky o ceně, hostingu, soukromí a platbě
 - [Pro fotografy](${SITE_URL}/pro-fotografy): připravovaný partnerský program pro svatební fotografy
+- [Články](${SITE_URL}/clanky): praktické články o digitálním svatebním albu (cena, sdílení fotek s hosty, vzkazník a QR kód, digitální vs. tištěné album, jak vybrat)
+
+### Články
+
+${articles}
 
 ## Právní informace
 

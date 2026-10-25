@@ -21,8 +21,8 @@ export default function FaqSection() {
             id="faq-heading"
             className="font-serif text-3xl md:text-4xl lg:text-5xl text-charcoal"
           >
-            Máte otázky?{' '}
-            <em className="italic text-wine">Máme odpovědi.</em>
+            Časté otázky o digitálním albu:{' '}
+            <em className="italic text-wine">máme odpovědi</em>
           </h2>
         </div>
 

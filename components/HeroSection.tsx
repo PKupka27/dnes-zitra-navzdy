@@ -42,7 +42,7 @@ export default function HeroSection() {
           id="hero-heading"
           className="font-serif text-2xl md:text-3xl text-charcoal/75 mb-6 font-normal italic"
         >
-          Vaše svatba v té nejkrásnější digitální podobě.
+          Digitální svatební album: vaše svatba v té nejkrásnější podobě.
         </h1>
 
         {/* Value proposition */}

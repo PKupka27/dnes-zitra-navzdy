@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { ARTICLES } from '@/data/articles';
 import { PAGE_LASTMOD, SITE_URL } from '@/lib/seo';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -27,6 +28,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.6,
     },
+    {
+      url: `${SITE_URL}/clanky`,
+      lastModified: PAGE_LASTMOD.clanky,
+      changeFrequency: 'weekly',
+      priority: 0.7,
+    },
+    ...ARTICLES.map((article) => ({
+      url: `${SITE_URL}/clanky/${article.slug}`,
+      lastModified: article.dateModified,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
     {
       url: `${SITE_URL}/obchodni-podminky`,
       lastModified: PAGE_LASTMOD.obchodniPodminky,

@@ -9,11 +9,81 @@ import PreviewSection from '@/components/PreviewSection';
 import PricingSection from '@/components/PricingSection';
 import FaqSection from '@/components/FaqSection';
 import ContactForm from '@/components/ContactForm';
+import ExploreSection from '@/components/ExploreSection';
 import Footer from '@/components/Footer';
+import JsonLd from '@/components/JsonLd';
+import { PRICING_PLANS } from '@/data/pricing';
+import { SITE_URL } from '@/lib/seo';
+
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      '@id': `${SITE_URL}/#service`,
+      name: 'Digitální svatební album — Živá fotokniha',
+      serviceType: 'Digitální svatební album',
+      provider: { '@id': `${SITE_URL}/#organization` },
+      description:
+        'Vytvoříme interaktivní digitální album pro vaši svatbu. Obsahuje galerii fotek s kategoriemi, vzkazník pro hosty, lajkování fotek a sdílení přes jeden odkaz. Hotovo do 3 pracovních dnů. K jakémukoli balíčku lze volitelně přidat i fyzickou fotoknihu z digitálního alba (cena podle rozsahu a formátu, nabídka na vyžádání).',
+      areaServed: { '@type': 'Country', name: 'Česká republika' },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Ceník živé fotoknihy',
+        // Ceny a funkce ze sdílených dat; funkce „připravujeme“ se do popisu nikdy nezahrnují.
+        itemListElement: PRICING_PLANS.map((plan) => ({
+          '@type': 'Offer',
+          name: `${plan.name} — ${plan.subtitle}`,
+          description: `${plan.description} ${plan.features
+            .filter((f) => !f.soon)
+            .map((f) => f.text)
+            .join(', ')}.`,
+          price: String(plan.price),
+          priceCurrency: 'CZK',
+          availability: 'https://schema.org/InStock',
+          url: `${SITE_URL}/cenik#${plan.id}`,
+        })),
+      },
+    },
+
+    {
+      '@type': 'HowTo',
+      name: 'Jak objednat digitální svatební album na klíč',
+      description: 'Tři kroky k hotovému digitálnímu albu za 3 pracovní dny.',
+      totalTime: 'P3D',
+      supply: [{ '@type': 'HowToSupply', name: 'Fotografie ze svatby (30–500 ks)' }],
+      tool: [{ '@type': 'HowToTool', name: 'Google Drive nebo Úschovna.cz pro sdílení fotek' }],
+      step: [
+        {
+          '@type': 'HowToStep',
+          position: 1,
+          name: 'Vyberte styl a předejte fotky',
+          text: 'Vyberte si balíček a vizuální styl. Fotky nám pošlete přes Google Drive nebo Úschovna.cz — nebo si album nakonfigurujte sami v online editoru.',
+          url: `${SITE_URL}/#jak-to-funguje`,
+        },
+        {
+          '@type': 'HowToStep',
+          position: 2,
+          name: 'My postavíme album na klíč',
+          text: 'Náš tým sestaví interaktivní album — galerie, kategorie, vzkazník pro hosty. Do 3 pracovních dnů máte výsledek ke schválení. Jedno kolo korektur je v ceně.',
+          url: `${SITE_URL}/#jak-to-funguje`,
+        },
+        {
+          '@type': 'HowToStep',
+          position: 3,
+          name: 'Sdílejte s rodinou a přáteli',
+          text: 'Obdržíte unikátní odkaz. Jeden klik ve WhatsApp nebo emailu a album se otevře komukoliv na světě — bez instalace, bez registrace.',
+          url: `${SITE_URL}/#jak-to-funguje`,
+        },
+      ],
+    },
+  ],
+};
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={homeJsonLd} />
       {/* ─── Fixed navigation ─────────────────────────────────────────── */}
       <header role="banner">
         <nav
@@ -35,6 +105,7 @@ export default function HomePage() {
                 { href: '#jak-to-funguje', label: 'Jak to funguje' },
                 { href: '#cenik', label: 'Ceník' },
                 { href: '/faq', label: 'FAQ' },
+                { href: '/clanky', label: 'Články' },
                 { href: '/pro-fotografy', label: 'Pro fotografy' },
               ].map((link) => (
                 <li key={link.href}>
@@ -69,6 +140,7 @@ export default function HomePage() {
         <HowItWorksSection />
         <PricingSection />
         <FaqSection />
+        <ExploreSection />
         <ContactForm />
       </main>
 
