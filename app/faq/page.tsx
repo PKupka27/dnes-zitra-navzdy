@@ -12,7 +12,7 @@ import type { Crumb } from '@/lib/seo';
 export const metadata: Metadata = pageMetadata({
   title: 'Časté dotazy – digitální svatební album | Živá fotokniha',
   description:
-    'Odpovědi na časté dotazy o digitálním svatebním albu Živá fotokniha: cena, doba výroby, hosting, soukromí fotek, vzkazy od hostů, platba a tisk.',
+    'Odpovědi na časté dotazy o digitálním svatebním albu Živá fotokniha: cena, doba výroby, hosting, soukromí fotek, vzkazy od hostů, platba, vlastní doména a volitelná fyzická fotokniha.',
   path: '/faq',
 });
 

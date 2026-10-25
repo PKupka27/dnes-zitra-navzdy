@@ -72,8 +72,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     features: [
       { text: 'Až 500 fotek (max. 3 MB / fotka)' },
       { text: `Hosting ${HOSTING.premium}` },
-      { text: 'Tisk fyzické fotoknihy', soon: true },
-      { text: 'Vlastní doména 2. řádu (jana-a-petr.cz)', soon: true },
+      { text: 'Vlastní doména 2. řádu (např. jana-a-petr.cz) — nastavíme vám ji na vyžádání' },
       { text: 'Harmonogram / časová osa akce' },
       { text: 'Nahrávání fotek od hostů ve vzkazníku', soon: true },
       { text: 'Ochrana galerie heslem' },
@@ -106,12 +105,36 @@ export const COMPARE_ROWS: CompareRow[] = [
   { feature: 'Max. velikost fotky', basic: '3 MB', standard: '3 MB', premium: '3 MB' },
   { feature: 'Hosting', basic: HOSTING.basic, standard: HOSTING.standard, premium: HOSTING.premium },
   { feature: 'Kategorizace (záložky)', basic: true, standard: true, premium: true },
+  { feature: 'Odkaz na web / fotografa', basic: true, standard: true, premium: true },
   { feature: 'Lajkování fotek', basic: true, standard: true, premium: true },
   { feature: 'Vzkazník', basic: 'Jen text', standard: 'Text + foto (připravujeme)', premium: 'Text + foto (připravujeme)' },
   { feature: 'Ochrana heslem', basic: false, standard: true, premium: true },
   { feature: 'White-label (bez loga)', basic: false, standard: true, premium: true },
   { feature: 'Kombinace šablon na míru', basic: false, standard: false, premium: true },
   { feature: 'Prioritní podpora', basic: false, standard: false, premium: true },
-  { feature: 'Vlastní doména (.cz)', basic: false, standard: false, premium: 'soon' },
-  { feature: 'Tisk fyzické fotoknihy', basic: false, standard: false, premium: 'soon' },
+  { feature: 'Vlastní doména 2. řádu (.cz)', basic: false, standard: false, premium: 'Nastavíme na vyžádání' },
+  { feature: 'Fyzická fotokniha (volitelný doplněk)', basic: 'Za příplatek', standard: 'Za příplatek', premium: 'Za příplatek' },
 ];
+
+/** Volitelný doplněk dostupný k jakémukoli balíčku (není součástí žádného balíčku). */
+export interface PricingAddon {
+  id: string;
+  name: string;
+  description: string;
+  /** Cena zatím není stanovena – nikdy zde neuvádějte konkrétní částku, dokud ji majitel neschválí. */
+  priceNote: string;
+}
+
+export const PRICING_ADDONS: PricingAddon[] = [
+  {
+    id: 'fyzicka-fotokniha',
+    name: 'Fyzická fotokniha',
+    description:
+      'K jakémukoli balíčku (BASIC, STANDARD i PREMIUM) si můžete přidat možnost nechat si z našeho digitálního alba udělat i fyzickou fotoknihu. Hlavní službou zůstává digitální album, tisk je volitelný doplněk.',
+    priceNote: 'Cena podle rozsahu a formátu, nabídka na vyžádání',
+  },
+];
+
+/** Poznámka k vlastní doméně (PREMIUM). Registrační poplatek za doménu není součástí ceny balíčku. */
+export const DOMAIN_NOTE =
+  'Nastavení vlastní domény vám zařídíme na vyžádání. Poplatek za registraci domény u registrátora hradí novomanželé.';

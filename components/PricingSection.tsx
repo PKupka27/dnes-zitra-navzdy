@@ -1,128 +1,58 @@
 import Link from 'next/link';
-import { Check, X } from 'lucide-react';
-import { HOSTING, PRICE_NOTE } from '@/lib/hosting';
+import { Check, Clock, X } from 'lucide-react';
+import {
+  COMPARE_ROWS,
+  DOMAIN_NOTE,
+  PRICING_ADDONS,
+  PRICING_PLANS,
+  formatPrice,
+} from '@/data/pricing';
+import type { CompareRow, CompareValue, PricingPlan } from '@/data/pricing';
+import { PRICE_NOTE } from '@/lib/hosting';
 
-interface Plan {
-  id: string;
-  name: string;
-  subtitle: string;
-  price: string;
-  currency: string;
+/** Prezentační údaje úvodní stránky; obsah (ceny, funkce, srovnání, doplňky) pochází z data/pricing.ts. */
+interface PlanStyle {
   badge: string;
   badgeClassName: string;
-  description: string;
-  features: string[];
   cta: string;
-  ctaHref: string;
   ctaClassName: string;
-  highlighted: boolean;
 }
 
-const plans: Plan[] = [
-  {
-    id: 'basic',
-    name: 'BASIC',
-    subtitle: 'Komorní akce',
-    price: '1 490',
-    currency: 'Kč',
+const planStyles: Record<PricingPlan['id'], PlanStyle> = {
+  basic: {
     badge: 'Základní',
     badgeClassName: 'bg-charcoal/10 text-charcoal/60',
-    description: 'Menší rodinné oslavy, komorní obřady nebo portrétní fotosezení.',
-    features: [
-      'Až 200 fotek (max. 3 MB / fotka)',
-      `Hosting ${HOSTING.basic}`,
-      'Kategorizace fotek do záložek',
-      'Lajkování fotek srdíčky',
-      'Textový vzkazník pro hosty',
-      'Sdílení přes volně přístupný odkaz',
-    ],
     cta: 'Mám zájem',
-    ctaHref: '#kontakt',
     ctaClassName:
       'border border-charcoal/25 text-charcoal hover:border-wine hover:text-wine transition-colors duration-300',
-    highlighted: false,
   },
-  {
-    id: 'standard',
-    name: 'STANDARD',
-    subtitle: 'Zlatý střed',
-    price: '2 490',
-    currency: 'Kč',
+  standard: {
     badge: 'Bestseller',
     badgeClassName: 'bg-wine text-cream',
-    description: 'Standardní svatby, rodinná setkání a běžné firemní akce.',
-    features: [
-      'Až 300 fotek (max. 3 MB / fotka)',
-      `Hosting ${HOSTING.standard}`,
-      'Ochrana galerie heslem',
-      'Vzkazník s možností přiložit fotku',
-      'Lajkování fotek',
-      'White-label — bez loga platformy',
-      'Výběr ze všech šablon a barev',
-    ],
     cta: 'Nezávazná objednávka',
-    ctaHref: '#kontakt',
     ctaClassName: 'bg-charcoal text-cream hover:bg-wine transition-colors duration-300',
-    highlighted: true,
   },
-  {
-    id: 'premium',
-    name: 'PREMIUM',
-    subtitle: 'All-Inclusive',
-    price: '4 990',
-    currency: 'Kč',
+  premium: {
     badge: 'Prémiové řešení',
     badgeClassName: 'border border-charcoal/15 text-charcoal/60',
-    description: 'Velké celodenní svatby, konference a náročné akce s velkým množstvím hostů.',
-    features: [
-      'Až 500 fotek (max. 3 MB / fotka)',
-      `Hosting ${HOSTING.premium}`,
-      'Tisk fyzické fotoknihy',
-      'Vlastní doména 2. řádu (jana-a-petr.cz)',
-      'Harmonogram / časová osa akce',
-      'Nahrávání fotek od hostů ve vzkazníku',
-      'Ochrana galerie heslem',
-      'Kombinace šablon na míru (mix designů)',
-      'Prioritní zákaznická podpora',
-    ],
     cta: 'Nezávazná objednávka',
-    ctaHref: '#kontakt',
     ctaClassName:
       'border border-charcoal/25 text-charcoal hover:border-wine hover:text-wine transition-colors duration-300',
-    highlighted: false,
   },
+};
+
+const tableRows: CompareRow[] = [
+  { feature: 'Cena', basic: formatPrice(PRICING_PLANS[0].price), standard: formatPrice(PRICING_PLANS[1].price), premium: formatPrice(PRICING_PLANS[2].price) },
+  ...COMPARE_ROWS,
 ];
 
-type CellValue = string | boolean;
-
-interface TableRow {
-  feature: string;
-  basic: CellValue;
-  standard: CellValue;
-  premium: CellValue;
-}
-
-const tableRows: TableRow[] = [
-  { feature: 'Cena', basic: '1 490 Kč', standard: '2 490 Kč', premium: '4 990 Kč' },
-  { feature: 'Max. počet fotek', basic: '200', standard: '300', premium: '500' },
-  { feature: 'Max. velikost fotky', basic: '3 MB', standard: '3 MB', premium: '3 MB' },
-  { feature: 'Kategorizace (záložky)', basic: true, standard: true, premium: true },
-  { feature: 'Odkaz na web / fotograf', basic: true, standard: true, premium: true },
-  { feature: 'Lajkování fotek', basic: true, standard: true, premium: true },
-  { feature: 'Vzkazník', basic: 'Jen text', standard: 'Text + foto', premium: 'Text + foto' },
-  { feature: 'Ochrana heslem', basic: false, standard: true, premium: true },
-  { feature: 'White-label (bez loga)', basic: false, standard: true, premium: true },
-  { feature: 'Vlastní doména (.cz)', basic: false, standard: false, premium: true },
-  { feature: 'Tisk fyzické fotoknihy', basic: false, standard: false, premium: true },
-  { feature: 'Kombinace šablon na míru', basic: false, standard: false, premium: true },
-  { feature: 'Prioritní support', basic: false, standard: false, premium: true },
-];
-
-function Cell({ value, highlighted }: { value: CellValue; highlighted?: boolean }) {
+function Cell({ value, highlighted }: { value: CompareValue; highlighted?: boolean }) {
   if (value === true)
     return <Check className="w-4 h-4 text-wine mx-auto" aria-label="Ano" />;
   if (value === false)
     return <X className="w-3.5 h-3.5 text-charcoal/25 mx-auto" aria-label="Ne" />;
+  if (value === 'soon')
+    return <span className="text-xs text-wine font-medium">připravujeme</span>;
   return (
     <span className={`text-sm ${highlighted ? 'font-semibold text-charcoal' : 'text-charcoal/65'}`}>
       {value}
@@ -155,7 +85,9 @@ export default function PricingSection() {
 
         {/* Plan cards */}
         <div className="grid md:grid-cols-3 gap-6 lg:gap-8 items-start">
-          {plans.map((plan) => (
+          {PRICING_PLANS.map((plan) => {
+            const style = planStyles[plan.id];
+            return (
             <article
               key={plan.id}
               aria-labelledby={`plan-${plan.id}-name`}
@@ -167,9 +99,9 @@ export default function PricingSection() {
               ].join(' ')}
             >
               <span
-                className={`inline-block self-start text-xs font-medium px-3 py-1 rounded-full mb-5 ${plan.badgeClassName}`}
+                className={`inline-block self-start text-xs font-medium px-3 py-1 rounded-full mb-5 ${style.badgeClassName}`}
               >
-                {plan.badge}
+                {style.badge}
               </span>
 
               <h3
@@ -182,36 +114,48 @@ export default function PricingSection() {
 
               <div className="flex items-end gap-1.5 mb-4">
                 <span className="font-serif text-4xl font-semibold text-charcoal leading-none">
-                  {plan.price}
+                  {plan.price.toLocaleString('cs-CZ').replace(/\s/g, ' ')}
                 </span>
-                <span className="text-charcoal/55 text-sm mb-1">{plan.currency}</span>
+                <span className="text-charcoal/55 text-sm mb-1">Kč</span>
               </div>
 
               <p className="text-charcoal/55 text-sm mb-6 leading-relaxed">{plan.description}</p>
 
               <ul className="space-y-3 mb-8 flex-1" role="list">
-                {plan.features.map((feature, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-sm text-charcoal/70">
-                    <Check
-                      className={`w-4 h-4 mt-0.5 flex-shrink-0 ${
-                        plan.highlighted ? 'text-wine' : 'text-charcoal/35'
-                      }`}
-                      aria-hidden="true"
-                    />
-                    {feature}
+                {plan.features.map((feature) => (
+                  <li key={feature.text} className="flex items-start gap-2.5 text-sm text-charcoal/70">
+                    {feature.soon ? (
+                      <Clock className="w-4 h-4 mt-0.5 flex-shrink-0 text-gold-dark" aria-hidden="true" />
+                    ) : (
+                      <Check
+                        className={`w-4 h-4 mt-0.5 flex-shrink-0 ${
+                          plan.highlighted ? 'text-wine' : 'text-charcoal/35'
+                        }`}
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span>
+                      {feature.text}
+                      {feature.soon && (
+                        <span className="ml-2 inline-block rounded-full bg-gold-light/40 px-2 py-0.5 text-[11px] font-medium text-gold-dark">
+                          připravujeme
+                        </span>
+                      )}
+                    </span>
                   </li>
                 ))}
               </ul>
 
               <a
-                href={plan.ctaHref}
-                aria-label={`${plan.cta} — balíček ${plan.name}, cena ${plan.price} Kč`}
-                className={`block text-center py-3.5 px-6 text-sm font-medium rounded-sm ${plan.ctaClassName}`}
+                href="#kontakt"
+                aria-label={`${style.cta} — balíček ${plan.name}, cena ${formatPrice(plan.price)}`}
+                className={`block text-center py-3.5 px-6 text-sm font-medium rounded-sm ${style.ctaClassName}`}
               >
-                {plan.cta}
+                {style.cta}
               </a>
             </article>
-          ))}
+            );
+          })}
         </div>
 
         {/* Comparison table */}
@@ -263,6 +207,31 @@ export default function PricingSection() {
         <p className="text-center text-charcoal/38 text-xs mt-8 max-w-lg mx-auto">
           {PRICE_NOTE} Platba převodem nebo kartou.
         </p>
+        <p className="text-center text-charcoal/38 text-xs mt-2 max-w-lg mx-auto">{DOMAIN_NOTE}</p>
+
+        {/* Volitelné doplňky */}
+        <div className="mt-16 max-w-3xl mx-auto">
+          <h3 className="font-serif text-2xl text-charcoal text-center mb-6">Volitelné doplňky</h3>
+          {PRICING_ADDONS.map((addon) => (
+            <div
+              key={addon.id}
+              className="rounded-2xl border border-wine/15 bg-cream/60 p-6 md:p-8 text-center"
+            >
+              <span className="inline-block rounded-full bg-champagne/60 px-3 py-1 text-xs font-medium text-wine mb-3">
+                doplněk k jakémukoli balíčku
+              </span>
+              <h4 className="font-serif text-xl text-charcoal mb-3">{addon.name}</h4>
+              <p className="text-charcoal/65 text-sm leading-relaxed mb-3">{addon.description}</p>
+              <p className="text-charcoal font-medium text-sm mb-4">{addon.priceNote}.</p>
+              <a
+                href="#kontakt"
+                className="text-wine underline underline-offset-2 hover:text-wine/70 transition-colors text-sm"
+              >
+                Zeptat se na nabídku
+              </a>
+            </div>
+          ))}
+        </div>
 
         <p className="mt-4 text-center text-sm">
           <Link

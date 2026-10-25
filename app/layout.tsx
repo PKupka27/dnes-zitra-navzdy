@@ -28,7 +28,7 @@ const siteUrl = 'https://dneszitranavzdy.cz';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Živá fotokniha | Digitální svatební album na klíč — od 1 490 Kč | Dnes. Zítra. Navždy.',
+  title: 'Živá fotokniha | Digitální svatební album od 1 490 Kč',
   description:
     `Digitální svatební album s galerií, vzkazníkem a sdílením přes jeden odkaz. Vytvoříme za vás do 3 dnů. BASIC od 1 490 Kč, STANDARD od 2 490 Kč, PREMIUM od 4 990 Kč. ${HOSTING_SUMMARY}.`,
   keywords: [
@@ -143,7 +143,7 @@ const jsonLd = {
       serviceType: 'Digitální svatební album',
       provider: { '@id': `${siteUrl}/#organization` },
       description:
-        'Vytvoříme interaktivní digitální album pro vaši svatbu. Obsahuje galerii fotek s kategoriemi, vzkazník pro hosty, lajkování fotek a sdílení přes jeden odkaz. Hotovo do 3 pracovních dnů.',
+        'Vytvoříme interaktivní digitální album pro vaši svatbu. Obsahuje galerii fotek s kategoriemi, vzkazník pro hosty, lajkování fotek a sdílení přes jeden odkaz. Hotovo do 3 pracovních dnů. K jakémukoli balíčku lze volitelně přidat i fyzickou fotoknihu z digitálního alba (cena podle rozsahu a formátu, nabídka na vyžádání).',
       areaServed: { '@type': 'Country', name: 'Česká republika' },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
@@ -170,7 +170,7 @@ const jsonLd = {
           {
             '@type': 'Offer',
             name: 'PREMIUM — All-Inclusive',
-            description: `Až 500 fotek, hosting ${HOSTING.premium}, tisk fyzické fotoknihy, vlastní doména, prioritní podpora.`,
+            description: `Až 500 fotek, hosting ${HOSTING.premium}, vlastní doména 2. řádu (nastavíme na vyžádání), prioritní podpora.`,
             price: '4990',
             priceCurrency: 'CZK',
             availability: 'https://schema.org/InStock',
