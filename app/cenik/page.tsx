@@ -7,7 +7,9 @@ import JsonLd from '@/components/JsonLd';
 import SiteHeader from '@/components/SiteHeader';
 import {
   COMPARE_ROWS,
+  DOMAIN_NOTE,
   PRICE_FROM,
+  PRICING_ADDONS,
   PRICING_PLANS,
   formatPrice,
 } from '@/data/pricing';
@@ -83,6 +85,15 @@ export default function CenikPage() {
           item: productJsonLd(plan),
         })),
       },
+      ...PRICING_ADDONS.map((addon) => ({
+        '@type': 'Service',
+        '@id': `${SITE_URL}/cenik#${addon.id}`,
+        name: `Živá fotokniha — ${addon.name} (volitelný doplněk)`,
+        description: `${addon.description} ${addon.priceNote}.`,
+        serviceType: 'Tisk fyzické fotoknihy z digitálního alba',
+        provider: { '@id': `${SITE_URL}/#organization` },
+        areaServed: { '@type': 'Country', name: 'Česká republika' },
+      })),
       breadcrumbJsonLd(crumbs),
     ],
   };
@@ -184,6 +195,34 @@ export default function CenikPage() {
             {PRICE_NOTE} Platba převodem nebo kartou. Funkce označené „připravujeme“ ještě nejsou
             spuštěné.
           </p>
+          <p className="text-center text-charcoal/50 text-xs mt-2 max-w-xl mx-auto">{DOMAIN_NOTE}</p>
+
+          {/* Doplňky */}
+          <section aria-labelledby="addons-heading" className="mt-20 max-w-3xl mx-auto">
+            <h2 id="addons-heading" className="font-serif text-2xl md:text-3xl text-charcoal text-center mb-6">
+              Volitelné doplňky
+            </h2>
+            {PRICING_ADDONS.map((addon) => (
+              <div
+                key={addon.id}
+                id={addon.id}
+                className="rounded-2xl border border-wine/15 bg-cream/60 p-6 md:p-8 text-center scroll-mt-28"
+              >
+                <span className="inline-block rounded-full bg-champagne/60 px-3 py-1 text-xs font-medium text-wine mb-3">
+                  doplněk k jakémukoli balíčku
+                </span>
+                <h3 className="font-serif text-xl text-charcoal mb-3">{addon.name}</h3>
+                <p className="text-charcoal/65 text-sm leading-relaxed mb-3">{addon.description}</p>
+                <p className="text-charcoal font-medium text-sm mb-4">{addon.priceNote}.</p>
+                <Link
+                  href="/#kontakt"
+                  className="text-wine underline underline-offset-2 hover:text-wine/70 transition-colors text-sm"
+                >
+                  Zeptat se na nabídku
+                </Link>
+              </div>
+            ))}
+          </section>
 
           {/* Hosting */}
           <section aria-labelledby="hosting-heading" className="mt-20 max-w-3xl mx-auto">

@@ -1,3 +1,4 @@
+import { PRICING_ADDONS } from '@/data/pricing';
 import { HOSTING, HOSTING_AFTER_END } from '@/lib/hosting';
 
 /**
@@ -20,7 +21,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: 'Kolik stojí digitální svatební album?',
-    answer: `Ceny jsou jednorázové: BASIC 1 490 Kč (až 200 fotek, hosting ${HOSTING.basic}), STANDARD 2 490 Kč (až 300 fotek, hosting ${HOSTING.standard}, ochrana heslem), PREMIUM 4 990 Kč (až 500 fotek, hosting ${HOSTING.premium}, tisk fyzické fotoknihy, vlastní doména). Hosting po uvedenou dobu, funkce i sdílení jsou v ceně — žádné skryté poplatky.`,
+    answer: `Ceny jsou jednorázové: BASIC 1 490 Kč (až 200 fotek, hosting ${HOSTING.basic}), STANDARD 2 490 Kč (až 300 fotek, hosting ${HOSTING.standard}, ochrana heslem), PREMIUM 4 990 Kč (až 500 fotek, hosting ${HOSTING.premium}, vlastní doména 2. řádu — nastavíme ji na vyžádání, prioritní podpora). Hosting po uvedenou dobu, funkce i sdílení jsou v ceně — žádné skryté poplatky. Volitelně si k jakémukoli balíčku můžete přidat fyzickou fotoknihu (${PRICING_ADDONS[0].priceNote.toLowerCase()}) a u vlastní domény hradíte registrační poplatek registrátorovi.`,
   },
   {
     question: 'Jak dlouho trvá vytvoření digitálního alba?',
@@ -55,8 +56,14 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: 'Lze objednat i tisk fyzické fotoknihy?',
+    llms: true,
+    answer: `Ano, k jakémukoli balíčku (BASIC, STANDARD i PREMIUM) si můžete přidat možnost nechat si z našeho digitálního alba udělat i fyzickou fotoknihu. Hlavní službou zůstává digitální album, fyzická fotokniha je volitelný doplněk mimo cenu balíčku. ${PRICING_ADDONS[0].priceNote}. Stačí nám napsat přes kontaktní formulář.`,
+  },
+  {
+    question: 'Mohu mít album na vlastní doméně?',
+    llms: true,
     answer:
-      'Ano, v balíčku PREMIUM (4 990 Kč). Připravíme tiskové podklady nebo zajistíme přímou objednávku tisku ze selekce vašeho alba.',
+      'Ano, vlastní doména 2. řádu (např. jana-a-petr.cz) je součástí balíčku PREMIUM. Nastavíme vám ji na vyžádání. Poplatek za registraci domény u registrátora hradí novomanželé.',
   },
 ];
 

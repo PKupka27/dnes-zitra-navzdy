@@ -1,5 +1,5 @@
 import { FAQ_ITEMS } from '@/data/faq';
-import { PRICING_PLANS, formatPrice } from '@/data/pricing';
+import { DOMAIN_NOTE, PRICING_ADDONS, PRICING_PLANS, formatPrice } from '@/data/pricing';
 import { HOSTING, HOSTING_AFTER_END, HOSTING_EXTENSION, SELLER } from '@/lib/hosting';
 import { SITE_URL } from '@/lib/seo';
 
@@ -11,6 +11,8 @@ function buildLlmsTxt(): string {
     (p) =>
       `- **${p.name}** (${p.subtitle}): ${formatPrice(p.price)}, až ${p.maxPhotos} fotek, hosting ${p.hosting}.`,
   ).join('\n');
+
+  const addons = PRICING_ADDONS.map((a) => `- **${a.name}** (volitelný doplněk): ${a.description} ${a.priceNote}.`).join('\n');
 
   const faq = FAQ_ITEMS.filter((f) => f.llms)
     .map((f) => `- **${f.question}** ${f.answer}`)
@@ -26,7 +28,13 @@ Ceny jsou jednorázové a konečné, prodejce není plátce DPH.
 
 ${plans}
 
-Funkce balíčků označené na webu jako „připravujeme“ (např. tisk fyzické fotoknihy, vlastní doména) ještě nejsou spuštěné. Svatební web před svatbou a balíčky s ním jsou v přípravě, ceny zatím nejsou stanoveny.
+Vlastní doména 2. řádu (např. jana-a-petr.cz) je součástí balíčku PREMIUM. ${DOMAIN_NOTE}
+
+### Volitelné doplňky (k jakémukoli balíčku)
+
+${addons}
+
+Funkce označené na webu jako „připravujeme“ (např. vzkazník s možností přiložit fotku) ještě nejsou spuštěné. Svatební web před svatbou a balíčky s ním jsou v přípravě, ceny zatím nejsou stanoveny.
 
 ## Hosting
 
