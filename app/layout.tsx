@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Playfair_Display, Inter, Great_Vibes } from 'next/font/google';
 import './globals.css';
-import { HOSTING, HOSTING_AFTER_END, HOSTING_SUMMARY } from '@/lib/hosting';
+import { HOSTING, HOSTING_SUMMARY } from '@/lib/hosting';
 
 const playfair = Playfair_Display({
   subsets: ['latin', 'latin-ext'],
@@ -94,7 +94,10 @@ export const metadata: Metadata = {
   },
 };
 
-/** Schema.org structured data — kompletní graf pro SEO + AEO */
+/**
+ * Schema.org structured data — kompletní graf pro SEO + AEO.
+ * FAQPage zde záměrně není: je na stránce /faq (data/faq.ts), aby nebyla duplicitní.
+ */
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -206,85 +209,6 @@ const jsonLd = {
           name: 'Sdílejte s rodinou a přáteli',
           text: 'Obdržíte unikátní odkaz. Jeden klik ve WhatsApp nebo emailu a album se otevře komukoliv na světě — bez instalace, bez registrace.',
           url: `${siteUrl}/#jak-to-funguje`,
-        },
-      ],
-    },
-
-    // ── FAQPage ───────────────────────────────────────────────────────────────
-    {
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Co je živá fotokniha?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Živá fotokniha je interaktivní digitální album pro vaši svatbu dostupné přes webový odkaz. Obsahuje galerii fotek rozdělených do kategorií (přípravy, obřad, party), vzkazník pro hosty, lajkování fotek a sdílení přes jeden odkaz přes WhatsApp nebo email. Na rozdíl od tištěné fotoknihy je dostupná kdekoliv na světě, okamžitě po vytvoření.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Kolik stojí digitální svatební album?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: `Digitální svatební album od Živé fotoknihy stojí: BASIC 1 490 Kč (až 200 fotek, hosting ${HOSTING.basic}), STANDARD 2 490 Kč (až 300 fotek, hosting ${HOSTING.standard}, ochrana heslem, vzkazník s fotkou), PREMIUM 4 990 Kč (až 500 fotek, hosting ${HOSTING.premium}, tisk fyzické fotoknihy, vlastní doména). Ceny jsou jednorázové — hosting po uvedenou dobu, funkce i sdílení jsou v ceně.`,
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Jak dlouho trvá vytvoření digitálního alba ze svatby?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Digitální album vytvoříme do 3 pracovních dnů od doručení fotek a podkladů. Poté obdržíte album ke schválení a jedno kolo korektur je v ceně. Celý proces probíhá přes email, telefon, WhatsApp nebo Facebook — bez nutnosti technických znalostí.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Jak dlouho bude digitální fotokniha online?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: `Doba hostingu od spuštění alba: BASIC ${HOSTING.basic}, STANDARD ${HOSTING.standard}, PREMIUM ${HOSTING.premium}.`,
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Co se stane po skončení hostingu?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: HOSTING_AFTER_END,
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Kdo uvidí naše svatební fotky?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Album je dostupné pouze přes unikátní odkaz, který sdílíte vy sami. Není indexované ve vyhledávačích (robots: noindex) a nezobrazí se v Google. Vidí ho jen ten, komu odkaz sami pošlete. Balíčky STANDARD a PREMIUM lze navíc chránit heslem.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Potřebujeme technické znalosti pro vytvoření digitálního alba?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Vůbec ne. Stačí nám poslat fotky přes Google Drive nebo Úschovna.cz — nebo nám dejte kontakt na fotografa a my si fotky vyžádáme sami. Vše ostatní vytvoříme za vás. Komunikujeme přes email, telefon, WhatsApp nebo Facebook.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Lze do digitálního alba přidat vzkazy od hostů?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Ano. Všechny balíčky obsahují vzkazník — textový formulář pod galerií, kde hosté zanechají přání a vzpomínky. Balíčky STANDARD a PREMIUM navíc umožňují hostům přiložit k vzkazu vlastní fotku z mobilu.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Lze objednat tisk fyzické fotoknihy?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Ano, v balíčku PREMIUM (4 990 Kč) je zahrnuta možnost tisku fyzické fotoknihy — připravíme podklady nebo zajistíme přímou objednávku tisku ze selekce galerie.',
-          },
         },
       ],
     },

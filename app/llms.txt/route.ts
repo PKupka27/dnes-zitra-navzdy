@@ -1,0 +1,74 @@
+import { FAQ_ITEMS } from '@/data/faq';
+import { PRICING_PLANS, formatPrice } from '@/data/pricing';
+import { HOSTING, HOSTING_AFTER_END, HOSTING_EXTENSION, SELLER } from '@/lib/hosting';
+import { SITE_URL } from '@/lib/seo';
+
+/** /llms.txt — stručný popis služby pro jazykové modely (konvence llmstxt.org). Generováno při buildu ze sdílených dat. */
+export const dynamic = 'force-static';
+
+function buildLlmsTxt(): string {
+  const plans = PRICING_PLANS.map(
+    (p) =>
+      `- **${p.name}** (${p.subtitle}): ${formatPrice(p.price)}, až ${p.maxPhotos} fotek, hosting ${p.hosting}.`,
+  ).join('\n');
+
+  const faq = FAQ_ITEMS.filter((f) => f.llms)
+    .map((f) => `- **${f.question}** ${f.answer}`)
+    .join('\n');
+
+  return `# Živá fotokniha — Dnes. Zítra. Navždy.
+
+> Živá fotokniha je digitální svatební album na klíč: interaktivní galerie fotek ze svatby v kategoriích, vzkazník pro hosty, lajkování fotek a sdílení jedním odkazem. Album sestavíme za novomanžele do 3 pracovních dnů od doručení fotek. Služba je určena českým párům, web je v češtině.
+
+## Balíčky a ceny
+
+Ceny jsou jednorázové a konečné, prodejce není plátce DPH.
+
+${plans}
+
+Funkce balíčků označené na webu jako „připravujeme“ (např. tisk fyzické fotoknihy, vlastní doména) ještě nejsou spuštěné. Svatební web před svatbou a balíčky s ním jsou v přípravě, ceny zatím nejsou stanoveny.
+
+## Hosting
+
+- Doba hostingu v ceně: BASIC ${HOSTING.basic}, STANDARD ${HOSTING.standard}, PREMIUM ${HOSTING.premium}.
+- Prodloužení hostingu: ${HOSTING_EXTENSION}.
+- ${HOSTING_AFTER_END}
+- Alba nejsou indexovaná ve vyhledávačích, vidí je jen ten, komu pár pošle odkaz.
+
+## Časté dotazy (výběr)
+
+${faq}
+
+## Stránky
+
+- [Úvodní stránka](${SITE_URL}/): popis služby, ukázka alba, postup objednávky
+- [Ceník](${SITE_URL}/cenik): balíčky BASIC, STANDARD, PREMIUM, hosting a srovnání
+- [Časté dotazy](${SITE_URL}/faq): všechny odpovědi na otázky o ceně, hostingu, soukromí a platbě
+- [Pro fotografy](${SITE_URL}/pro-fotografy): připravovaný partnerský program pro svatební fotografy
+
+## Právní informace
+
+- [Obchodní podmínky](${SITE_URL}/obchodni-podminky)
+- [Ochrana osobních údajů](${SITE_URL}/ochrana-osobnich-udaju)
+
+## Kontakt
+
+- E-mail: ${SELLER.email}
+- Telefon: ${SELLER.phone}
+- Kontaktní formulář: [${SITE_URL}/#kontakt](${SITE_URL}/#kontakt)
+- Provozovatel: ${SELLER.name}, IČO ${SELLER.ico}, neplátce DPH.
+
+## Optional
+
+- [Mapa stránek](${SITE_URL}/sitemap.xml)
+`;
+}
+
+export function GET() {
+  return new Response(buildLlmsTxt(), {
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'public, max-age=3600',
+    },
+  });
+}

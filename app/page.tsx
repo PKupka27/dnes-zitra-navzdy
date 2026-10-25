@@ -34,7 +34,8 @@ export default function HomePage() {
                 { href: '#proc-digitalni', label: 'Proč digitální?' },
                 { href: '#jak-to-funguje', label: 'Jak to funguje' },
                 { href: '#cenik', label: 'Ceník' },
-                { href: '#faq', label: 'FAQ' },
+                { href: '/faq', label: 'FAQ' },
+                { href: '/pro-fotografy', label: 'Pro fotografy' },
               ].map((link) => (
                 <li key={link.href}>
                   <a
