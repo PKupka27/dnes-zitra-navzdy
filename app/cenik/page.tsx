@@ -24,8 +24,8 @@ import { SITE_URL, breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 import type { Crumb } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: `Ceník digitálního svatebního alba od ${formatPrice(PRICE_FROM)} | Živá fotokniha`,
-  description: `Ceník Živé fotoknihy: BASIC ${formatPrice(PRICING_PLANS[0].price)}, STANDARD ${formatPrice(PRICING_PLANS[1].price)}, PREMIUM ${formatPrice(PRICING_PLANS[2].price)}. Jednorázová cena, hosting 1, 2 nebo 5 let, prodloužení ${HOSTING_EXTENSION}.`,
+  title: `Ceník digitálního svatebního alba od ${formatPrice(PRICE_FROM)}`,
+  description: `BASIC ${formatPrice(PRICING_PLANS[0].price)}, STANDARD ${formatPrice(PRICING_PLANS[1].price)}, PREMIUM ${formatPrice(PRICING_PLANS[2].price)}. Jednorázová cena, hosting 1, 2 nebo 5 let, prodloužení ${HOSTING_EXTENSION}. Bez skrytých poplatků.`,
   path: '/cenik',
 });
 

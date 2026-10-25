@@ -34,8 +34,8 @@ export default function ProblemSolutionSection() {
             id="problem-solution-heading"
             className="font-serif text-3xl md:text-4xl lg:text-5xl text-charcoal text-balance"
           >
-            Tištěná kniha vs.{' '}
-            <em className="italic text-wine">Živá fotokniha</em>
+            Digitální vs. tištěné svatební album:{' '}
+            <em className="italic text-wine">proč Živá fotokniha</em>
           </h2>
           <p className="text-charcoal/55 mt-4 max-w-xl mx-auto text-base">
             Tištěné fotoknihy byly skvělé. Digitální jsou vždy po ruce.

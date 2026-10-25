@@ -17,8 +17,8 @@ export default function TemplatesSection() {
           id="templates-heading"
           className="font-serif text-3xl md:text-4xl lg:text-5xl text-charcoal mb-6"
         >
-          Podívejte se, jak{' '}
-          <em className="italic text-wine">vypadá váš den</em>
+          Šablony svatebního alba:{' '}
+          <em className="italic text-wine">vyberte si svůj styl</em>
         </h2>
         <p className="text-charcoal/55 text-base max-w-xl mx-auto mb-10 leading-relaxed">
           Živé album s ukázkovými fotkami — přímo v prohlížeči, bez instalace.

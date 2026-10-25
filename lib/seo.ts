@@ -15,6 +15,8 @@ export const PAGE_LASTMOD = {
   proFotografy: '2026-10-25',
   obchodniPodminky: '2026-10-18',
   ochranaOsobnichUdaju: '2026-10-18',
+  /** Index sekce /clanky (u jednotlivých článků se použije dateModified z data/articles.ts). */
+  clanky: '2026-10-25',
 } as const;
 
 interface PageMetaInput {
@@ -22,13 +24,26 @@ interface PageMetaInput {
   description: string;
   /** Cesta začínající lomítkem, např. '/faq'. */
   path: string;
+  /** Typ stránky pro Open Graph (výchozí 'website'; články 'article'). */
+  type?: 'website' | 'article';
+  /** ISO datum publikace (jen pro type 'article'). */
+  publishedTime?: string;
+  /** ISO datum poslední změny (jen pro type 'article'). */
+  modifiedTime?: string;
 }
 
 /**
  * Kompletní metadata stránky. Next.js u openGraph/twitter nedědí po klíčích,
  * proto se vždy vyplní celé (včetně obrázku), a canonical je vždy vlastní.
  */
-export function pageMetadata({ title, description, path }: PageMetaInput): Metadata {
+export function pageMetadata({
+  title,
+  description,
+  path,
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+}: PageMetaInput): Metadata {
   const url = `${SITE_URL}${path}`;
   const images = [
     {
@@ -43,13 +58,14 @@ export function pageMetadata({ title, description, path }: PageMetaInput): Metad
     description,
     alternates: { canonical: url },
     openGraph: {
-      type: 'website',
+      type,
       locale: 'cs_CZ',
       url,
       siteName: SITE_NAME,
       title,
       description,
       images,
+      ...(type === 'article' ? { publishedTime, modifiedTime } : {}),
     },
     twitter: {
       card: 'summary_large_image',
@@ -77,4 +93,9 @@ export function breadcrumbJsonLd(crumbs: Crumb[]) {
       item: `${SITE_URL}${c.path === '/' ? '' : c.path}`,
     })),
   };
+}
+
+/** Odstraní markup odkazů [text](/cesta) → text (pro JSON-LD a počítání slov). */
+export function stripLinks(text: string): string {
+  return text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1');
 }

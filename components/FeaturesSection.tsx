@@ -62,8 +62,8 @@ export default function FeaturesSection() {
             id="features-heading"
             className="font-serif text-3xl md:text-4xl lg:text-5xl text-charcoal"
           >
-            Víc než jen{' '}
-            <em className="italic text-wine">fotoalbum</em>
+            Co umí digitální svatební album:{' '}
+            <em className="italic text-wine">víc než fotoalbum</em>
           </h2>
           <p className="text-charcoal/55 mt-4 max-w-xl mx-auto text-base">
             Váš den si zaslouží víc než statické stránky. Online album žije s vámi.

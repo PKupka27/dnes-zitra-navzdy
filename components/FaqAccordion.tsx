@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Plus, Minus } from 'lucide-react';
+import RichText from '@/components/RichText';
 import type { FaqItem } from '@/data/faq';
 
 /** Rozbalovací seznam otázek (sdílený: teaser na úvodní stránce i /faq). */
@@ -66,7 +67,7 @@ export default function FaqAccordion({
               hidden={!isOpen}
               className="px-6 pb-6 text-charcoal/65 text-sm md:text-base leading-relaxed"
             >
-              {faq.answer}
+              <RichText text={faq.answer} />
             </dd>
           </div>
         );

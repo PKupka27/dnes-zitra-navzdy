@@ -1,9 +1,11 @@
 import { PRICING_ADDONS } from '@/data/pricing';
 import { HOSTING, HOSTING_AFTER_END } from '@/lib/hosting';
+import { stripLinks } from '@/lib/seo';
 
 /**
  * JEDINÝ zdroj pravdy pro časté dotazy.
  * Používá je stránka /faq (celý seznam + FAQPage JSON-LD), teaser na úvodní stránce a /llms.txt.
+ * V odpovědích lze použít odkazy ve tvaru [text](/cesta); do JSON-LD se zapíše čistý text (stripLinks).
  */
 export interface FaqItem {
   question: string;
@@ -21,7 +23,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: 'Kolik stojí digitální svatební album?',
-    answer: `Ceny jsou jednorázové: BASIC 1 490 Kč (až 200 fotek, hosting ${HOSTING.basic}), STANDARD 2 490 Kč (až 300 fotek, hosting ${HOSTING.standard}, ochrana heslem), PREMIUM 4 990 Kč (až 500 fotek, hosting ${HOSTING.premium}, vlastní doména 2. řádu — zařídíme ji za vás, prioritní podpora). Hosting po uvedenou dobu, funkce i sdílení jsou v ceně — žádné skryté poplatky. Volitelně si k jakémukoli balíčku můžete přidat fyzickou fotoknihu (${PRICING_ADDONS[0].priceNote.toLowerCase()}).`,
+    answer: `Ceny jsou jednorázové: BASIC 1 490 Kč (až 200 fotek, hosting ${HOSTING.basic}), STANDARD 2 490 Kč (až 300 fotek, hosting ${HOSTING.standard}, ochrana heslem), PREMIUM 4 990 Kč (až 500 fotek, hosting ${HOSTING.premium}, vlastní doména 2. řádu — zařídíme ji za vás, prioritní podpora). Hosting po uvedenou dobu, funkce i sdílení jsou v ceně — žádné skryté poplatky. Volitelně si k jakémukoli balíčku můžete přidat fyzickou fotoknihu (${PRICING_ADDONS[0].priceNote.toLowerCase()}). Podrobné srovnání balíčků najdete v [ceníku digitálního svatebního alba](/cenik).`,
   },
   {
     question: 'Jak dlouho trvá vytvoření digitálního alba?',
@@ -31,7 +33,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: 'Jak dlouho bude album online?',
-    answer: `Doba hostingu od spuštění alba: BASIC ${HOSTING.basic}, STANDARD ${HOSTING.standard}, PREMIUM ${HOSTING.premium}.`,
+    answer: `Doba hostingu od spuštění alba: BASIC ${HOSTING.basic}, STANDARD ${HOSTING.standard}, PREMIUM ${HOSTING.premium}. Přehled balíčků je v [ceníku](/cenik).`,
   },
   {
     question: 'Co se stane po skončení hostingu?',
@@ -57,13 +59,13 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Lze objednat i tisk fyzické fotoknihy?',
     llms: true,
-    answer: `Ano, k jakémukoli balíčku (BASIC, STANDARD i PREMIUM) si můžete přidat možnost nechat si z našeho digitálního alba udělat i fyzickou fotoknihu. Hlavní službou zůstává digitální album, fyzická fotokniha je volitelný doplněk mimo cenu balíčku. ${PRICING_ADDONS[0].priceNote}. Stačí nám napsat přes kontaktní formulář.`,
+    answer: `Ano, k jakémukoli balíčku (BASIC, STANDARD i PREMIUM) si můžete přidat možnost nechat si z našeho digitálního alba udělat i fyzickou fotoknihu. Hlavní službou zůstává digitální album, fyzická fotokniha je volitelný doplněk mimo cenu balíčku. ${PRICING_ADDONS[0].priceNote}. Stačí nám napsat přes kontaktní formulář. Více v [ceníku v části volitelné doplňky](/cenik#fyzicka-fotokniha).`,
   },
   {
     question: 'Mohu mít album na vlastní doméně?',
     llms: true,
     answer:
-      'Ano, vlastní doména 2. řádu (např. jana-a-petr.cz) je součástí balíčku PREMIUM. Zařídíme ji za vás celou — registraci, nastavení DNS i propojení s albem. Nemusíte nic řešit u registrátora. Podrobnosti domluvíme při objednávce.',
+      'Ano, vlastní doména 2. řádu (např. jana-a-petr.cz) je součástí balíčku PREMIUM. Zařídíme ji za vás celou — registraci, nastavení DNS i propojení s albem. Nemusíte nic řešit u registrátora. Podrobnosti domluvíme při objednávce. Balíček PREMIUM najdete v [ceníku](/cenik#premium).',
   },
 ];
 
@@ -78,7 +80,7 @@ export function faqPageJsonLd(items: FaqItem[] = FAQ_ITEMS) {
     mainEntity: items.map((item) => ({
       '@type': 'Question',
       name: item.question,
-      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      acceptedAnswer: { '@type': 'Answer', text: stripLinks(item.answer) },
     })),
   };
 }

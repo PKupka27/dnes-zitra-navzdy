@@ -4,6 +4,7 @@ import LogoDZN from '@/components/LogoDZN';
 const links = [
   { href: '/cenik', label: 'Ceník' },
   { href: '/faq', label: 'FAQ' },
+  { href: '/clanky', label: 'Články' },
   { href: '/pro-fotografy', label: 'Pro fotografy' },
 ];
 
