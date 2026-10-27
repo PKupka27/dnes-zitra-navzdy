@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import LogoDZN from '@/components/LogoDZN';
+import { ALBUM_DEMO_URL } from '@/data/templates';
 
-const links = [
+const links: { href: string; label: string; external?: boolean }[] = [
+  { href: ALBUM_DEMO_URL, label: 'Ukázky', external: true },
   { href: '/cenik', label: 'Ceník' },
   { href: '/faq', label: 'FAQ' },
   { href: '/clanky', label: 'Články' },
@@ -24,9 +26,20 @@ export default function SiteHeader() {
           <ul className="hidden md:flex items-center gap-8 text-sm text-charcoal/60" role="list">
             {links.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="hover:text-wine transition-colors duration-200">
-                  {link.label}
-                </Link>
+                {link.external ? (
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-wine transition-colors duration-200"
+                  >
+                    {link.label}
+                  </a>
+                ) : (
+                  <Link href={link.href} className="hover:text-wine transition-colors duration-200">
+                    {link.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

@@ -1,10 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import type { FormEvent, ChangeEvent } from 'react';
-import { Send, CheckCircle2, AlertCircle, Loader2, Mail, Phone } from 'lucide-react';
+import { useSearchParams } from 'next/navigation';
+import { Send, CheckCircle2, AlertCircle, Loader2, Mail, Phone, ExternalLink } from 'lucide-react';
+import { PRICING_PLANS, formatPrice } from '@/data/pricing';
+import { ALBUM_TEMPLATES, TEMPLATE_ADVICE, findTemplate, templateDemoUrl } from '@/data/templates';
 
-type FormState = 'idle' | 'loading' | 'success' | 'error';
+type FormState = 'idle' | 'loading' | 'success' | 'error' | 'rate-limited';
+type Flow = '' | 'sam' | 'na-klic';
+type ErrorKey = 'coupleNames' | 'email' | 'weddingDate' | 'flow' | 'photosLink';
 
 interface FormData {
   plan: string;
@@ -12,12 +17,48 @@ interface FormData {
   email: string;
   weddingDate: string;
   message: string;
+  /** Způsob zpracování: sám / na klíč (jen u objednávky). */
+  flow: Flow;
+  /** Id šablony nebo „poradte“. */
+  templateId: string;
+  /** Odkaz na fotky (jen při „na klíč“). */
+  photosLink: string;
+  /** Honeypot – skryté pole (záměrně ne „web“/„e-mail“, aby ho nevyplnil automatický doplňovač), u lidí vždy prázdné. */
+  extraNote: string;
 }
+
+const PLAN_IDS: string[] = [...PRICING_PLANS.map((p) => p.id), 'dotaz'];
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'https://api.dneszitranavzdy.cz';
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const HTTP_URL_RE = /^https?:\/\/\S+$/i;
 
 const inputBase =
   'w-full bg-cream border border-charcoal/15 rounded-sm px-4 py-3 text-charcoal text-sm placeholder-charcoal/30 focus:outline-none focus:border-wine focus:ring-1 focus:ring-wine/25 transition-colors duration-200';
 
+const errorText = 'mt-1.5 text-xs text-red-700';
+
+function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null;
+  return (
+    <p id={id} role="alert" className={errorText}>
+      {message}
+    </p>
+  );
+}
+
 const labelBase = 'block text-xs font-medium text-charcoal/55 uppercase tracking-wide mb-1.5';
+
+/** Čte URL parametry a předává je formuláři (reaguje i na soft navigaci z ceníku). Nic nevykresluje. */
+function UrlPrefill({ onPrefill }: { onPrefill: (params: URLSearchParams) => void }) {
+  const searchParams = useSearchParams();
+  const query = searchParams.toString();
+  useEffect(() => {
+    if (query) onPrefill(new URLSearchParams(query));
+  }, [query, onPrefill]);
+  return null;
+}
 
 export default function ContactForm() {
   const [formState, setFormState] = useState<FormState>('idle');
@@ -28,34 +69,105 @@ export default function ContactForm() {
     email: '',
     weddingDate: '',
     message: '',
+    flow: '',
+    templateId: TEMPLATE_ADVICE,
+    photosLink: '',
+    extraNote: '',
   });
+  const [errors, setErrors] = useState<Partial<Record<ErrorKey, string>>>({});
 
   const isDotaz = data.plan === 'dotaz';
+  const selectedTemplate = findTemplate(data.templateId);
+
+  /** Předvyplnění z URL (?balicek=…&sablona=…&zpusob=…), např. z ceníku nebo z dema šablony. */
+  const applyPrefill = useCallback((params: URLSearchParams) => {
+    const plan = params.get('balicek') ?? params.get('plan');
+    const template = params.get('sablona');
+    const flow = params.get('zpusob');
+    setData((prev) => ({
+      ...prev,
+      plan: plan && PLAN_IDS.includes(plan) ? plan : prev.plan,
+      templateId:
+        template && (template === TEMPLATE_ADVICE || findTemplate(template)) ? template : prev.templateId,
+      flow: flow === 'sam' || flow === 'na-klic' ? flow : prev.flow,
+    }));
+  }, []);
 
   const handleChange = (
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
   ) => {
-    setData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    const { name, value } = e.target;
+    setData((prev) => ({ ...prev, [name]: value }));
+    setErrors((prev) => ({ ...prev, [name]: undefined }));
+  };
+
+  const validate = (): Partial<Record<ErrorKey, string>> => {
+    const next: Partial<Record<ErrorKey, string>> = {};
+    if (!data.coupleNames.trim()) next.coupleNames = isDotaz ? 'Vyplňte své jméno.' : 'Vyplňte jména novomanželů.';
+    if (!EMAIL_RE.test(data.email.trim())) next.email = 'Zadejte platný e-mail, na který se vám ozveme.';
+    if (!isDotaz) {
+      if (!data.weddingDate) next.weddingDate = 'Vyplňte datum svatby (u objednávky ho potřebujeme).';
+      if (!data.flow) next.flow = 'Vyberte, jak chcete album vytvořit.';
+      if (data.flow === 'na-klic' && data.photosLink.trim() && !HTTP_URL_RE.test(data.photosLink.trim())) {
+        next.photosLink = 'Odkaz musí začínat https:// (např. z Úschovny, WeTransferu nebo Google Drive).';
+      }
+    }
+    return next;
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!consent) return;
+
+    const found = validate();
+    setErrors(found);
+    if (Object.keys(found).length > 0) {
+      const first = (['coupleNames', 'email', 'weddingDate', 'flow', 'photosLink'] as ErrorKey[]).find((k) => found[k]);
+      if (first) document.getElementById(first === 'flow' ? 'flow-sam' : first)?.focus();
+      return;
+    }
+
     setFormState('loading');
 
+    // Odesílají se jen vyplněná pole; u dotazu žádná pole objednávky.
+    const payload: Record<string, string> = {
+      plan: data.plan,
+      coupleNames: data.coupleNames.trim(),
+      email: data.email.trim(),
+      weddingDate: isDotaz ? '' : data.weddingDate,
+      message: data.message,
+      extraNote: data.extraNote,
+    };
+    if (!isDotaz) {
+      payload.flow = data.flow;
+      payload.templateId = data.templateId;
+      if (data.flow === 'na-klic' && data.photosLink.trim()) payload.photosLink = data.photosLink.trim();
+    }
+
     try {
-      const res = await fetch('https://api.dneszitranavzdy.cz/api/contact-inquiry', {
+      const res = await fetch(`${API_URL}/api/contact-inquiry`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify(payload),
       });
 
+      if (res.status === 429) {
+        setFormState('rate-limited');
+        return;
+      }
       if (!res.ok) throw new Error('Server error');
       setFormState('success');
     } catch {
       setFormState('error');
     }
   };
+
+  // Po odeslání je potvrzení kratší než formulář – zobrazit ho od začátku sekce (pod pevnou hlavičkou).
+  useEffect(() => {
+    if (formState === 'success') {
+      document.getElementById('kontakt')?.scrollIntoView({ block: 'start' });
+    }
+  }, [formState]);
 
   if (formState === 'success') {
     return (
@@ -72,10 +184,37 @@ export default function ContactForm() {
           <h2 className="font-serif text-3xl text-charcoal mb-4">
             Zpráva odeslána!
           </h2>
-          <p className="text-charcoal/60 text-base leading-relaxed max-w-md mx-auto">
-            Děkujeme za zájem o Živou fotoknihu. Ozveme se vám do 24 hodin na váš
-            email s dalšími kroky. Těšíme se na spolupráci!
-          </p>
+          {isDotaz ? (
+            <p className="text-charcoal/60 text-base leading-relaxed max-w-md mx-auto">
+              Děkujeme za váš dotaz. Ozveme se vám do 24 hodin na váš email.
+            </p>
+          ) : (
+            <>
+              <p className="text-charcoal/60 text-base leading-relaxed max-w-md mx-auto mb-8">
+                Děkujeme za zájem o Živou fotoknihu. Poptávka je nezávazná — ozveme se vám do 24 hodin na
+                váš email.
+              </p>
+              <div className="text-left bg-cream rounded-2xl p-6 border border-wine/10 max-w-md mx-auto">
+                <h3 className="font-serif text-xl text-charcoal mb-3">Co bude dál</h3>
+                <ol className="space-y-3 text-sm text-charcoal/70 leading-relaxed list-decimal list-inside">
+                  <li>Ozveme se vám, potvrdíme balíček, šablonu a termín.</li>
+                  {data.flow === 'sam' ? (
+                    <li>
+                      Založíme vám album a pošleme odkaz a PIN — fotky si do něj nahrajete a seřadíte
+                      sami.
+                    </li>
+                  ) : (
+                    <li>
+                      Pošlete nám fotky (odkaz z Úschovny, WeTransferu nebo Google Drive
+                      {data.photosLink.trim() ? ' — ten jste už vyplnili' : ', stačí odpovědět na náš email'}
+                      ). Album sestavíme do 3 pracovních dnů od doručení fotek.
+                    </li>
+                  )}
+                  <li>Album vám před zveřejněním ukážeme ke schválení a pošleme odkaz ke sdílení.</li>
+                </ol>
+              </div>
+            </>
+          )}
         </div>
       </section>
     );
@@ -87,6 +226,9 @@ export default function ContactForm() {
       aria-labelledby="contact-heading"
       className="py-24 px-6 bg-champagne-light"
     >
+      <Suspense fallback={null}>
+        <UrlPrefill onPrefill={applyPrefill} />
+      </Suspense>
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-12">
           <p className="text-wine text-xs tracking-[0.2em] uppercase font-medium mb-3">
@@ -131,7 +273,7 @@ export default function ContactForm() {
           onSubmit={handleSubmit}
           noValidate
           aria-label="Kontaktní formulář pro objednávku živé digitální fotoknihy"
-          className="bg-cream rounded-2xl p-8 md:p-10 shadow-sm border border-wine/10 space-y-6"
+          className="relative overflow-hidden bg-cream rounded-2xl p-8 md:p-10 shadow-sm border border-wine/10 space-y-6"
         >
           {/* Plan / intent selector */}
           <div>
@@ -146,9 +288,11 @@ export default function ContactForm() {
               className={inputBase}
               aria-label="Vyberte plán nebo typ dotazu"
             >
-              <option value="basic">Objednávka — BASIC (1 490 Kč)</option>
-              <option value="standard">Objednávka — STANDARD (2 490 Kč)</option>
-              <option value="premium">Objednávka — PREMIUM (4 990 Kč)</option>
+              {PRICING_PLANS.map((plan) => (
+                <option key={plan.id} value={plan.id}>
+                  Objednávka — {plan.name} ({formatPrice(plan.price)})
+                </option>
+              ))}
               <option value="dotaz">Mám dotaz</option>
             </select>
           </div>
@@ -170,7 +314,10 @@ export default function ContactForm() {
               placeholder={isDotaz ? 'Vaše jméno' : 'Jana & Tomáš Novákovi'}
               className={inputBase}
               aria-required="true"
+              aria-invalid={!!errors.coupleNames}
+              aria-describedby={errors.coupleNames ? 'coupleNames-error' : undefined}
             />
+            <FieldError id="coupleNames-error" message={errors.coupleNames} />
           </div>
 
           {/* Email */}
@@ -190,29 +337,150 @@ export default function ContactForm() {
               placeholder="jana@priklad.cz"
               className={inputBase}
               aria-required="true"
+              aria-invalid={!!errors.email}
+              aria-describedby={errors.email ? 'email-error' : undefined}
             />
+            <FieldError id="email-error" message={errors.email} />
           </div>
+
+          {/* Způsob vytvoření alba — jen u objednávky */}
+          {!isDotaz && (
+            <fieldset aria-describedby={errors.flow ? 'flow-error' : undefined}>
+              <legend className={labelBase}>
+                Jak chcete album vytvořit{' '}
+                <span className="text-wine" aria-hidden="true">*</span>
+              </legend>
+              <div className="grid sm:grid-cols-2 gap-3">
+                {(
+                  [
+                    {
+                      value: 'sam',
+                      title: 'Udělám si album sám',
+                      text: 'Dostanete odkaz a PIN, fotky nahrajete a seřadíte sami.',
+                    },
+                    {
+                      value: 'na-klic',
+                      title: 'Pošlu fotky, vytvořte mi to',
+                      text: 'Pošlete odkaz na fotky a album sestavíme my (na klíč).',
+                    },
+                  ] as const
+                ).map((opt) => (
+                  <label
+                    key={opt.value}
+                    htmlFor={`flow-${opt.value}`}
+                    className={`flex items-start gap-3 cursor-pointer rounded-sm border px-4 py-3 transition-colors duration-200 ${
+                      data.flow === opt.value
+                        ? 'border-wine bg-champagne-light'
+                        : 'border-charcoal/15 bg-cream hover:border-wine/50'
+                    }`}
+                  >
+                    <input
+                      id={`flow-${opt.value}`}
+                      type="radio"
+                      name="flow"
+                      value={opt.value}
+                      checked={data.flow === opt.value}
+                      onChange={handleChange}
+                      className="mt-1 accent-wine"
+                    />
+                    <span>
+                      <span className="block text-sm font-medium text-charcoal">{opt.title}</span>
+                      <span className="block text-xs text-charcoal/55 mt-0.5 leading-relaxed">{opt.text}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+              <FieldError id="flow-error" message={errors.flow} />
+            </fieldset>
+          )}
+
+          {/* Šablona — jen u objednávky */}
+          {!isDotaz && (
+            <div>
+              <label htmlFor="templateId" className={labelBase}>
+                Šablona alba
+              </label>
+              <select
+                id="templateId"
+                name="templateId"
+                value={data.templateId}
+                onChange={handleChange}
+                className={inputBase}
+              >
+                <option value={TEMPLATE_ADVICE}>Poraďte mi</option>
+                {ALBUM_TEMPLATES.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.label} — {t.description}
+                  </option>
+                ))}
+              </select>
+              <p className="mt-1.5 text-xs text-charcoal/50">
+                <a
+                  href={templateDemoUrl(data.templateId)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-wine underline underline-offset-2 hover:text-wine/70 transition-colors"
+                >
+                  {selectedTemplate ? `Prohlédnout ukázku šablony ${selectedTemplate.label}` : 'Prohlédnout ukázky šablon'}
+                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                </a>
+              </p>
+            </div>
+          )}
 
           {/* Wedding date — skryté pro dotaz */}
           {!isDotaz && <div>
             <label htmlFor="weddingDate" className={labelBase}>
-              Datum svatby
+              Datum svatby{' '}
+              <span className="text-wine" aria-hidden="true">*</span>
             </label>
             <input
               id="weddingDate"
               name="weddingDate"
               type="date"
+              required
               value={data.weddingDate}
               onChange={handleChange}
               className={inputBase}
-              aria-label="Datum vaší svatby (nepovinné)"
+              aria-required="true"
+              aria-invalid={!!errors.weddingDate}
+              aria-describedby={errors.weddingDate ? 'weddingDate-error' : undefined}
             />
+            <FieldError id="weddingDate-error" message={errors.weddingDate} />
           </div>}
+
+          {/* Odkaz na fotky — jen při „na klíč“ */}
+          {!isDotaz && data.flow === 'na-klic' && (
+            <div>
+              <label htmlFor="photosLink" className={labelBase}>
+                Odkaz na fotky
+              </label>
+              <input
+                id="photosLink"
+                name="photosLink"
+                type="url"
+                inputMode="url"
+                autoComplete="off"
+                maxLength={500}
+                value={data.photosLink}
+                onChange={handleChange}
+                placeholder="https://www.uschovna.cz/…"
+                className={inputBase}
+                aria-label="Odkaz na fotky (WeTransfer, Úschovna, Google Drive, zip) — nepovinné"
+                aria-invalid={!!errors.photosLink}
+                aria-describedby={errors.photosLink ? 'photosLink-error' : 'photosLink-hint'}
+              />
+              <p id="photosLink-hint" className="mt-1.5 text-xs text-charcoal/50">
+                WeTransfer, Úschovna, Google Drive nebo zip — nepovinné, můžete poslat i později.
+              </p>
+              <FieldError id="photosLink-error" message={errors.photosLink} />
+            </div>
+          )}
 
           {/* Message */}
           <div>
             <label htmlFor="message" className={labelBase}>
-              {isDotaz ? 'Váš dotaz' : 'Zpráva / odkaz na fotky'}
+              {isDotaz ? 'Váš dotaz' : 'Zpráva'}
             </label>
             <textarea
               id="message"
@@ -220,9 +488,24 @@ export default function ContactForm() {
               value={data.message}
               onChange={handleChange}
               rows={4}
-              placeholder={isDotaz ? 'Na co se chcete zeptat?' : 'Odkaz na Google Drive s fotkami, styl který se vám líbí, nebo cokoliv dalšího co chcete sdělit...'}
+              maxLength={1000}
+              placeholder={isDotaz ? 'Na co se chcete zeptat?' : 'Styl, který se vám líbí, přání k albu, nebo cokoliv dalšího, co chcete sdělit...'}
               className={`${inputBase} resize-none`}
-              aria-label="Vaše zpráva nebo odkaz na fotky (nepovinné)"
+              aria-label="Vaše zpráva (nepovinné)"
+            />
+          </div>
+
+          {/* Honeypot — skryté pole proti botům, lidé ho nevidí ani nevyplňují */}
+          <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+            <label htmlFor="extraNote">Nevyplňujte toto pole</label>
+            <input
+              id="extraNote"
+              name="extraNote"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={data.extraNote}
+              onChange={handleChange}
             />
           </div>
 
@@ -261,6 +544,19 @@ export default function ContactForm() {
               <span>
                 Nepodařilo se odeslat zprávu. Zkuste to prosím znovu nebo nás kontaktujte
                 přímo.
+              </span>
+            </div>
+          )}
+
+          {formState === 'rate-limited' && (
+            <div
+              role="alert"
+              className="flex items-start gap-2 text-red-700 text-sm bg-red-50 border border-red-200 p-3 rounded-sm"
+            >
+              <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" aria-hidden="true" />
+              <span>
+                Z vašeho připojení přišlo příliš mnoho zpráv. Zkuste to prosím za pár minut nebo nám
+                napište na info@dneszitranavzdy.cz.
               </span>
             </div>
           )}

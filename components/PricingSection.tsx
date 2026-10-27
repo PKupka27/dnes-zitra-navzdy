@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Check, Clock, X } from 'lucide-react';
+import { Check, Clock, ExternalLink, X } from 'lucide-react';
 import {
   COMPARE_ROWS,
   DOMAIN_NOTE,
@@ -8,6 +8,7 @@ import {
   formatPrice,
 } from '@/data/pricing';
 import type { CompareRow, CompareValue, PricingPlan } from '@/data/pricing';
+import { ALBUM_DEMO_URL } from '@/data/templates';
 import { PRICE_NOTE } from '@/lib/hosting';
 
 /** Prezentační údaje úvodní stránky; obsah (ceny, funkce, srovnání, doplňky) pochází z data/pricing.ts. */
@@ -146,12 +147,21 @@ export default function PricingSection() {
                 ))}
               </ul>
 
-              <a
-                href="#kontakt"
+              <Link
+                href={`/?balicek=${plan.id}#kontakt`}
                 aria-label={`${style.cta} — balíček ${plan.name}, cena ${formatPrice(plan.price)}`}
                 className={`block text-center py-3.5 px-6 text-sm font-medium rounded-sm ${style.ctaClassName}`}
               >
                 {style.cta}
+              </Link>
+              <a
+                href={ALBUM_DEMO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex items-center justify-center gap-1.5 text-sm text-wine underline underline-offset-2 hover:text-wine/70 transition-colors"
+              >
+                Prohlédnout ukázku
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             </article>
             );
