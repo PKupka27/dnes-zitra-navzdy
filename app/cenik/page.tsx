@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Check, Clock, X } from 'lucide-react';
+import { Check, Clock, ExternalLink, X } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
@@ -20,6 +20,7 @@ import {
   HOSTING_EXTENSION,
   PRICE_NOTE,
 } from '@/lib/hosting';
+import { ALBUM_DEMO_URL } from '@/data/templates';
 import { SITE_URL, breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 import type { Crumb } from '@/lib/seo';
 
@@ -177,7 +178,7 @@ export default function CenikPage() {
                 </ul>
 
                 <Link
-                  href="/#kontakt"
+                  href={`/?balicek=${plan.id}#kontakt`}
                   aria-label={`Nezávazná objednávka — balíček ${plan.name}, cena ${formatPrice(plan.price)}`}
                   className={`block text-center py-3.5 px-6 text-sm font-medium rounded-sm transition-colors duration-300 ${
                     plan.highlighted
@@ -187,11 +188,32 @@ export default function CenikPage() {
                 >
                   Nezávazná objednávka
                 </Link>
+                <a
+                  href={ALBUM_DEMO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center justify-center gap-1.5 text-sm text-wine underline underline-offset-2 hover:text-wine/70 transition-colors"
+                >
+                  Prohlédnout ukázku
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
               </article>
             ))}
           </div>
 
-          <p className="text-center text-charcoal/50 text-xs mt-8 max-w-xl mx-auto">
+          <p className="text-center text-charcoal/65 text-sm mt-8 max-w-xl mx-auto">
+            Šablony si můžete vyzkoušet v{' '}
+            <a
+              href={ALBUM_DEMO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-wine underline underline-offset-2 hover:text-wine/70 transition-colors"
+            >
+              živých ukázkách
+            </a>
+            .
+          </p>
+          <p className="text-center text-charcoal/50 text-xs mt-4 max-w-xl mx-auto">
             {PRICE_NOTE} Platba převodem nebo kartou. Funkce označené „připravujeme“ ještě nejsou
             spuštěné.
           </p>
