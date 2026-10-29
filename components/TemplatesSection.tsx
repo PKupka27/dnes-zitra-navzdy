@@ -1,6 +1,6 @@
-import { ExternalLink } from 'lucide-react';
-
-const ALBUM_URL = 'https://album.dneszitranavzdy.cz/album';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import { ALBUM_TEMPLATES } from '@/data/templates';
 
 export default function TemplatesSection() {
   return (
@@ -25,19 +25,17 @@ export default function TemplatesSection() {
           Přepínejte mezi šablonami a najděte svůj styl.
         </p>
 
-        <a
-          href={ALBUM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Prohlédnout ukázky šablon na album.dneszitranavzdy.cz"
+        <Link
+          href="/ukazky"
+          aria-label={`Prohlédnout všech ${ALBUM_TEMPLATES.length} šablon alba`}
           className="group inline-flex items-center gap-3 bg-charcoal text-cream px-8 py-4 text-sm font-medium tracking-wide hover:bg-wine transition-all duration-300 rounded-sm shadow-md"
         >
           Prohlédnout ukázky šablon
-          <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" aria-hidden="true" />
-        </a>
+          <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" aria-hidden="true" />
+        </Link>
 
         <p className="mt-6 text-charcoal/35 text-xs">
-          album.dneszitranavzdy.cz
+          {ALBUM_TEMPLATES.length} šablon s živým demem
         </p>
       </div>
     </section>
