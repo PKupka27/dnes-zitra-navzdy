@@ -1,9 +1,8 @@
 import Link from 'next/link';
 import LogoDZN from '@/components/LogoDZN';
-import { ALBUM_DEMO_URL } from '@/data/templates';
 
 const links: { href: string; label: string; external?: boolean }[] = [
-  { href: ALBUM_DEMO_URL, label: 'Ukázky', external: true },
+  { href: '/ukazky', label: 'Ukázky' },
   { href: '/cenik', label: 'Ceník' },
   { href: '/faq', label: 'FAQ' },
   { href: '/clanky', label: 'Články' },

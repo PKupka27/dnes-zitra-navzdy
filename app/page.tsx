@@ -13,7 +13,6 @@ import ExploreSection from '@/components/ExploreSection';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import { PRICING_PLANS } from '@/data/pricing';
-import { ALBUM_DEMO_URL } from '@/data/templates';
 import { SITE_URL } from '@/lib/seo';
 
 const homeJsonLd = {
@@ -104,7 +103,7 @@ export default function HomePage() {
               {[
                 { href: '#proc-digitalni', label: 'Proč digitální?' },
                 { href: '#jak-to-funguje', label: 'Jak to funguje' },
-                { href: ALBUM_DEMO_URL, label: 'Ukázky', external: true },
+                { href: '/ukazky', label: 'Ukázky' },
                 { href: '#cenik', label: 'Ceník' },
                 { href: '/faq', label: 'FAQ' },
                 { href: '/clanky', label: 'Články' },
