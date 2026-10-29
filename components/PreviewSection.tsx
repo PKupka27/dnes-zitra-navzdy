@@ -67,7 +67,7 @@ export default function PreviewSection() {
 
         <div className="text-center mt-10">
           <a
-            href="https://album.dneszitranavzdy.cz/album"
+            href="https://dneszitranavzdy.cz/album"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-wine text-sm font-medium hover:text-wine-dark transition-colors duration-200 underline underline-offset-4 decoration-wine/40"

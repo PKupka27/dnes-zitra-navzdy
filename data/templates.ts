@@ -3,9 +3,10 @@
  *
  * Zdroj pravdy je `src/themes/catalog.ts` v repozitáři wedding-project (TEMPLATES) a `AlbumTemplates.IDS`
  * ve wedding-be – id, názvy a demo cesty zde musí zůstat shodné (při přidání šablony upravit na všech třech místech).
- * Demo = ukázkové album se schválenými fotkami na album.dneszitranavzdy.cz.
+ * Demo = ukázkové album se schválenými fotkami na dneszitranavzdy.cz/album… (obsluhuje album app).
  */
-export const ALBUM_APP_URL = 'https://album.dneszitranavzdy.cz';
+/** Dema běží přes hlavní doménu (neznámé cesty přeposílá next.config.ts na album app). */
+export const ALBUM_APP_URL = 'https://dneszitranavzdy.cz';
 
 /** Přehled všech ukázek (výchozí šablona). */
 export const ALBUM_DEMO_URL = `${ALBUM_APP_URL}/album`;
@@ -14,7 +15,7 @@ export interface AlbumTemplate {
   id: string;
   label: string;
   description: string;
-  /** Cesta dema na album.dneszitranavzdy.cz. */
+  /** Cesta dema na dneszitranavzdy.cz/album… (obsluhuje album app). */
   demo: string;
 }
 

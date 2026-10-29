@@ -67,7 +67,7 @@ export default function HeroSection() {
             />
           </a>
           <a
-            href="https://album.dneszitranavzdy.cz/album"
+            href="https://dneszitranavzdy.cz/album"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Ukázka — podívej se jak vypadá živá fotokniha"
