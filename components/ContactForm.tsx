@@ -23,9 +23,14 @@ interface FormData {
   templateId: string;
   /** Odkaz na fotky (jen při „na klíč“). */
   photosLink: string;
+  /** Slevový kód od fotografa / partnera (volitelné). */
+  partnerCode: string;
   /** Honeypot – skryté pole (záměrně ne „web“/„e-mail“, aby ho nevyplnil automatický doplňovač), u lidí vždy prázdné. */
   extraNote: string;
 }
+
+type CodeInfo = { code: string; partnerName: string; discountPercent: number; discountedPrices: Record<string, number> };
+type CodeCheck = { state: 'idle' | 'checking' | 'invalid' | 'error' } | { state: 'ok'; info: CodeInfo };
 
 const PLAN_IDS: string[] = [...PRICING_PLANS.map((p) => p.id), 'dotaz'];
 
@@ -73,7 +78,9 @@ export default function ContactForm() {
     templateId: TEMPLATE_ADVICE,
     photosLink: '',
     extraNote: '',
+    partnerCode: '',
   });
+  const [codeCheck, setCodeCheck] = useState<CodeCheck>({ state: 'idle' });
   const [errors, setErrors] = useState<Partial<Record<ErrorKey, string>>>({});
 
   const isDotaz = data.plan === 'dotaz';
@@ -84,14 +91,38 @@ export default function ContactForm() {
     const plan = params.get('balicek') ?? params.get('plan');
     const template = params.get('sablona');
     const flow = params.get('zpusob');
+    const kod = params.get('kod');
     setData((prev) => ({
       ...prev,
       plan: plan && PLAN_IDS.includes(plan) ? plan : prev.plan,
       templateId:
         template && (template === TEMPLATE_ADVICE || findTemplate(template)) ? template : prev.templateId,
       flow: flow === 'sam' || flow === 'na-klic' ? flow : prev.flow,
+      partnerCode: kod ? kod.slice(0, 40) : prev.partnerCode,
     }));
   }, []);
+
+  // Živé ověření slevového kódu (jen aktivní kódy), s krátkým zpožděním po psaní.
+  useEffect(() => {
+    const code = data.partnerCode.trim();
+    if (!code) { setCodeCheck({ state: 'idle' }); return; }
+    if (code.length < 3) { setCodeCheck({ state: 'invalid' }); return; }
+    setCodeCheck({ state: 'checking' });
+    const ctrl = new AbortController();
+    const t = setTimeout(async () => {
+      try {
+        const res = await fetch(`${API_URL}/api/partners/code/${encodeURIComponent(code)}`, { signal: ctrl.signal });
+        if (res.status === 404) setCodeCheck({ state: 'invalid' });
+        else if (!res.ok) setCodeCheck({ state: 'error' });
+        else setCodeCheck({ state: 'ok', info: (await res.json()) as CodeInfo });
+      } catch (err) {
+        if ((err as Error).name !== 'AbortError') setCodeCheck({ state: 'error' });
+      }
+    }, 450);
+    return () => { clearTimeout(t); ctrl.abort(); };
+  }, [data.partnerCode]);
+
+  const selectedPlan = PRICING_PLANS.find((p) => p.id === data.plan);
 
   const handleChange = (
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
@@ -142,6 +173,7 @@ export default function ContactForm() {
       payload.flow = data.flow;
       payload.templateId = data.templateId;
       if (data.flow === 'na-klic' && data.photosLink.trim()) payload.photosLink = data.photosLink.trim();
+      if (data.partnerCode.trim()) payload.partnerCode = data.partnerCode.trim();
     }
 
     try {
@@ -474,6 +506,53 @@ export default function ContactForm() {
                 WeTransfer, Úschovna, Google Drive nebo zip — nepovinné, můžete poslat i později.
               </p>
               <FieldError id="photosLink-error" message={errors.photosLink} />
+            </div>
+          )}
+
+          {/* Slevový kód od fotografa — jen u objednávky */}
+          {!isDotaz && (
+            <div>
+              <label htmlFor="partnerCode" className={labelBase}>
+                Slevový kód od fotografa
+              </label>
+              <input
+                id="partnerCode"
+                name="partnerCode"
+                type="text"
+                autoComplete="off"
+                autoCapitalize="characters"
+                maxLength={40}
+                value={data.partnerCode}
+                onChange={handleChange}
+                placeholder="např. NOVAK10"
+                className={`${inputBase} uppercase`}
+                aria-describedby="partnerCode-status"
+                aria-invalid={codeCheck.state === 'invalid'}
+              />
+              <p id="partnerCode-status" aria-live="polite" className="mt-1.5 text-xs">
+                {codeCheck.state === 'idle' && (
+                  <span className="text-charcoal/50">Nepovinné. Kód vám mohl dát fotograf nebo místo konání svatby.</span>
+                )}
+                {codeCheck.state === 'checking' && <span className="text-charcoal/50">Ověřuji kód…</span>}
+                {codeCheck.state === 'invalid' && (
+                  <span className="text-red-700">Tento kód neznáme nebo už neplatí. Zkontrolujte ho, případně pole nechte prázdné.</span>
+                )}
+                {codeCheck.state === 'error' && (
+                  <span className="text-charcoal/50">Kód teď nejde ověřit, ale klidně poptávku odešlete, zkontrolujeme ho ručně.</span>
+                )}
+                {codeCheck.state === 'ok' && (
+                  <span className="text-wine">
+                    Kód {codeCheck.info.code} platí, sleva {codeCheck.info.discountPercent} %
+                    {selectedPlan && codeCheck.info.discountedPrices[selectedPlan.id] !== undefined && (
+                      <>
+                        {' '}— {selectedPlan.name}:{' '}
+                        <s className="text-charcoal/40">{formatPrice(selectedPlan.price)}</s>{' '}
+                        <strong>{formatPrice(codeCheck.info.discountedPrices[selectedPlan.id])}</strong>
+                      </>
+                    )}
+                  </span>
+                )}
+              </p>
             </div>
           )}
 

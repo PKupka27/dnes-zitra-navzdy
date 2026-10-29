@@ -29,6 +29,8 @@ const nextConfig: NextConfig = {
         destination: 'https://dneszitranavzdy.cz/:path*',
         statusCode: 301,
       },
+      // Krátká adresa partnerského programu
+      { source: '/partneri', destination: '/pro-fotografy', permanent: false },
     ];
   },
   async headers() {

@@ -4,6 +4,7 @@ import { Camera, Gift, Handshake, Mail, Phone, Tag } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Footer from '@/components/Footer';
+import PartnerSignup from '@/components/PartnerSignup';
 import JsonLd from '@/components/JsonLd';
 import SiteHeader from '@/components/SiteHeader';
 import { SELLER } from '@/lib/hosting';
@@ -11,9 +12,9 @@ import { SITE_URL, breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 import type { Crumb } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Pro fotografy: partnerský program Živé fotoknihy',
+  title: 'Pro fotografy a místa konání: partnerský program',
   description:
-    'Jste svatební fotograf? Připravujeme partnerský program: hotové digitální album pro vaše páry, varianta pod vaší značkou a provize za doporučení.',
+    'Fotíte svatby nebo je pořádáte? Získejte vlastní slevový kód pro páry a provizi z každé objednávky živé digitální fotoknihy.',
   path: '/pro-fotografy',
 });
 
@@ -30,19 +31,19 @@ interface Idea {
 
 const ideas: Idea[] = [
   {
-    Icon: Gift,
-    title: 'Hotové album pro vaše páry',
-    text: 'Předáte nám fotky, my postavíme interaktivní album na klíč a pár ho dostane jako jeden odkaz ke sdílení s rodinou a přáteli. Ve standardním provozu trvá výroba do 3 pracovních dnů od doručení fotek.',
-  },
-  {
     Icon: Tag,
-    title: 'Pod vaší značkou (white-label)',
-    text: 'Balíčky STANDARD a PREMIUM už dnes fungují bez loga platformy. U partnerského programu chceme jít dál a umožnit vám nabízet album jako součást vaší služby.',
+    title: 'Sleva pro vaše páry',
+    text: 'Dostanete vlastní kód (třeba NOVAK10). Pár ho zadá při objednávce a má slevu 10 % na jakýkoli balíček. Vy jim tak k fotkám přidáte malý dárek navíc.',
   },
   {
     Icon: Handshake,
-    title: 'Provize za doporučení',
-    text: 'Za páry, které album objednají díky vám, počítáme s provizí. Podmínky zatím nejsou hotové, doladíme je společně s prvními fotografy.',
+    title: 'Provize z každé objednávky',
+    text: 'Z každého alba objednaného s vaším kódem vám náleží 15 % z ceny po slevě. Přehled objednávek vedeme my, vy nemusíte nic hlídat.',
+  },
+  {
+    Icon: Gift,
+    title: 'Hotové album pro vaše páry',
+    text: 'Interaktivní album s fotkami, příběhem dne a vzkazy hostů na jednom odkazu. Pár si ho poskládá sám, nebo nám pošle fotky a uděláme ho na klíč do 3 pracovních dnů.',
   },
 ];
 
@@ -72,7 +73,7 @@ export default function ProFotografyPage() {
 
           <div className="text-center mb-16">
             <span className="inline-block rounded-full bg-gold-light/40 px-3 py-1 text-xs font-medium text-gold-dark mb-4">
-              připravujeme
+              partnerský program
             </span>
             <p className="text-wine text-xs tracking-[0.2em] uppercase font-medium mb-3">
               Pro fotografy
@@ -82,9 +83,8 @@ export default function ProFotografyPage() {
               <em className="italic text-wine">pro svatební fotografy</em>
             </h1>
             <p className="text-charcoal/55 mt-5 max-w-2xl mx-auto text-base md:text-lg leading-relaxed">
-              Fotíte svatby? Připravujeme partnerský program, díky kterému můžete svým párům předat
-              k fotkám i živé digitální album. Zatím ladíme podmínky, proto se nám ozvěte a budeme
-              vás informovat.
+              Fotíte svatby, nebo je u vás páry slaví? Doporučte jim živou digitální fotoknihu.
+              Pár dostane slevu, vy provizi. Registrace je zdarma a k ničemu vás nezavazuje.
             </p>
           </div>
 
@@ -107,27 +107,18 @@ export default function ProFotografyPage() {
           >
             <Camera className="w-8 h-8 text-wine mx-auto mb-4" aria-hidden="true" />
             <h2 id="partner-contact-heading" className="font-serif text-2xl md:text-3xl text-charcoal mb-3">
-              Ozvěte se
+              Zapojte se
             </h2>
-            <p className="text-charcoal/60 text-sm md:text-base max-w-lg mx-auto mb-6 leading-relaxed">
-              Napište nám přes kontaktní formulář (v poli „Záměr“ zvolte „Mám dotaz“) nebo rovnou
-              e-mailem či telefonem. Rádi si o spolupráci popovídáme.
+            <p className="text-charcoal/60 text-sm md:text-base max-w-lg mx-auto mb-8 leading-relaxed">
+              Vyplňte pár údajů. Registraci schválíme ručně, obvykle do pár dnů, a pošleme vám
+              váš kód s krátkým návodem.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
-              <Link
-                href="/#kontakt"
-                className="inline-flex bg-charcoal text-cream text-sm px-6 py-3 hover:bg-wine transition-colors duration-300 rounded-sm font-medium"
-              >
-                Přejít na kontaktní formulář
-              </Link>
-              <a
-                href={`mailto:${SELLER.email}?subject=${encodeURIComponent('Partnerský program pro fotografy')}`}
-                className="inline-flex border border-charcoal/25 text-charcoal text-sm px-6 py-3 hover:border-wine hover:text-wine transition-colors duration-300 rounded-sm font-medium"
-              >
-                Napsat e-mail
-              </a>
+            <div className="max-w-xl mx-auto mb-8">
+              <PartnerSignup />
             </div>
+
+            <p className="text-charcoal/50 text-xs mb-3">Raději se nejdřív na něco zeptat?</p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-sm text-charcoal/60">
               <a
