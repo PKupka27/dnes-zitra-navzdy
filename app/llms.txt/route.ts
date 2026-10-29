@@ -39,7 +39,7 @@ Vlastní doména 2. řádu (např. jana-a-petr.cz) je součástí balíčku PREM
 
 ${addons}
 
-Funkce označené na webu jako „připravujeme“ (např. vzkazník s možností přiložit fotku) ještě nejsou spuštěné. Svatební web před svatbou a balíčky s ním jsou v přípravě, ceny zatím nejsou stanoveny.
+Vzkazník s možností přiložit fotku je spuštěný u balíčků STANDARD a PREMIUM (BASIC: jen text). Funkce označené na webu jako „připravujeme“ ještě nejsou spuštěné. Svatební web před svatbou a balíčky s ním jsou v přípravě, ceny zatím nejsou stanoveny.
 
 ## Hosting
 
