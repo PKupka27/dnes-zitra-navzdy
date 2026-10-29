@@ -70,7 +70,7 @@ export const ARTICLES: Article[] = [
           'výběr z několika šablon a barevných stylů.',
         ],
         after: [
-          'Možnost přiložit k vzkazu vlastní fotku je zatím ve fázi „připravujeme“, proto s ní zatím nepočítejte jako s hotovou funkcí. Aktuální stav funkcí najdete vždy v [ceníku digitálního svatebního alba](/cenik).',
+          'U balíčků STANDARD a PREMIUM mohou hosté ke vzkazu přiložit i vlastní fotku, třeba selfie z parketu nebo snímek, který fotograf nezachytil. U balíčku BASIC je vzkazník textový. Srovnání balíčků najdete v [ceníku digitálního svatebního alba](/cenik).',
         ],
       },
       {
@@ -145,7 +145,7 @@ export const ARTICLES: Article[] = [
         heading: 'Jak vzkazník funguje v Živé fotoknize',
         paragraphs: [
           'Vzkazník je součástí alba, najdete ho pod galerií fotek, a to u všech tří balíčků. Hosté v něm mohou zanechat textové přání. K otevření alba nepotřebují aplikaci ani registraci, stačí jim odkaz.',
-          'Možnost přiložit k vzkazu vlastní fotku (u balíčků STANDARD a PREMIUM) je zatím označená jako „připravujeme“. Dnes tedy počítejte s textovými přáními. Jakmile bude funkce spuštěná, objeví se to v [ceníku](/cenik).',
+          'U balíčků STANDARD a PREMIUM mohou hosté k přání přiložit i fotku přímo z telefonu. Fotky se zobrazí u vzkazu a zůstanou v albu po celou dobu hostingu. Podrobnosti najdete v [ceníku](/cenik).',
           'Jedna věc stojí za zmínku: vzkazy jsou součástí alba, a pokud po skončení hostingu album neprodloužíte, po 90 dnech se smaže spolu s fotkami i vzkazy. Pokud vám na přáních záleží, zvažte prodloužení hostingu, případně si je zkopírujte i jinam.',
         ],
       },
@@ -189,7 +189,7 @@ export const ARTICLES: Article[] = [
       },
       {
         question: 'Mohou hosté do vzkazníku přidat i fotku?',
-        answer: 'Zatím ne, tato funkce je u balíčků STANDARD a PREMIUM ve stavu „připravujeme“. Aktuálně vzkazník přijímá textová přání.',
+        answer: 'Ano, u balíčků STANDARD a PREMIUM může host ke vzkazu přiložit fotku z telefonu. U balíčku BASIC vzkazník přijímá jen text.',
       },
       {
         question: 'Je QR kód součástí alba?',
@@ -341,7 +341,7 @@ export const ARTICLES: Article[] = [
         heading: 'Kdy odkaz poslat a co s ním dál',
         paragraphs: [
           'Nejlepší chvíle je krátce po svatbě, kdy je zájem největší. Zpráva s odkazem může být osobní: pár vět poděkování, odkaz a prosba o vzkaz. Hosté se rádi vracejí k tomu, kde si mohou něco přečíst či napsat.',
-          `Na konci hostingu album uzamkneme. Hosting můžete prodloužit (${HOSTING_EXTENSION}), nebo si stáhnout všechny fotky v ZIP archivu a poslat je dál třeba na flash disku. Jste fotograf a chcete albem obohatit své služby? Mrkněte na [partnerský program pro svatební fotografy](/pro-fotografy), který právě připravujeme.`,
+          `Na konci hostingu album uzamkneme. Hosting můžete prodloužit (${HOSTING_EXTENSION}), nebo si stáhnout všechny fotky v ZIP archivu a poslat je dál třeba na flash disku. Jste fotograf a chcete albem obohatit své služby? Mrkněte na [partnerský program pro svatební fotografy](/pro-fotografy).`,
         ],
       },
     ],
@@ -402,7 +402,7 @@ export const ARTICLES: Article[] = [
         paragraphs: [
           `Cena je jednorázová a konečná. BASIC stojí ${formatPrice(basic.price)} (až ${basic.maxPhotos} fotek, hosting ${HOSTING.basic}), STANDARD ${formatPrice(standard.price)} (až ${standard.maxPhotos} fotek, hosting ${HOSTING.standard}, ochrana heslem) a PREMIUM ${formatPrice(premium.price)} (až ${premium.maxPhotos} fotek, hosting ${HOSTING.premium}, vlastní doména 2. řádu, kterou zařídíme za vás). Jedna fotka může mít nejvýše 3 MB.`,
           `Po skončení hostingu pošleme upozornění 30 dní předem. Můžete prodloužit (${HOSTING_EXTENSION}), nebo si stáhnout fotky v ZIP archivu. Bez prodloužení se album uzamkne a po 90 dnech trvale smaže. Album není indexované ve vyhledávačích.`,
-          'Album pro vás sestavíme do tří pracovních dnů od doručení fotek a jedno kolo korektur je v ceně. Funkce, které ještě nejsou spuštěné (například přikládání fotek ve vzkazníku), jsou v ceníku výslovně označeny jako „připravujeme“. Vše shrnuje [ceník digitálního svatebního alba](/cenik).',
+          'Album pro vás sestavíme do tří pracovních dnů od doručení fotek a jedno kolo korektur je v ceně. U balíčků STANDARD a PREMIUM mohou hosté přikládat fotky i do vzkazníku. Vše shrnuje [ceník digitálního svatebního alba](/cenik).',
         ],
       },
       {
