@@ -48,6 +48,15 @@ Vzkazník s možností přiložit fotku je spuštěný u balíčků STANDARD a P
 - ${HOSTING_AFTER_END}
 - Alba nejsou indexovaná ve vyhledávačích, vidí je jen ten, komu pár pošle odkaz.
 
+## Digitální svatební pozvánky a web před svatbou
+
+- Každý host nebo domácnost dostane vlastní pozvánku s oslovením, které pár napíše (např. „Honza s rodinou“, „Kuba +1“), a s nastaveným maximálním počtem osob.
+- Host na pozvánce potvrdí účast, počet osob a může připsat vzkaz. Pár vidí přehled odpovědí ve správě a stáhne si ho jako CSV.
+- Pozvánka odkazuje na samostatný web pro hosty: program s časy a místy, odkazy na mapu, ubytování, doprava, parkování, dress code, kontakty.
+- 12 šablon pozvánek, optimalizováno pro mobil, odkazy se posílají např. přes WhatsApp nebo SMS.
+- Pozvánky jsou součástí svatebního webu před svatbou za 390 Kč jednorázově. Po svatbě se na stejné adrese může zobrazit digitální svatební album.
+- Podrobnosti: [Digitální svatební pozvánka](${SITE_URL}/digitalni-svatebni-pozvanka), ukázky šablon: [${SITE_URL}/pozvanky-ukazka](${SITE_URL}/pozvanky-ukazka)
+
 ## Časté dotazy (výběr)
 
 ${faq}
@@ -57,6 +66,7 @@ ${faq}
 - [Úvodní stránka](${SITE_URL}/): popis služby, ukázka alba, postup objednávky
 - [Ceník](${SITE_URL}/cenik): balíčky BASIC, STANDARD, PREMIUM, hosting a srovnání
 - [Časté dotazy](${SITE_URL}/faq): všechny odpovědi na otázky o ceně, hostingu, soukromí a platbě
+- [Digitální svatební pozvánka](${SITE_URL}/digitalni-svatebni-pozvanka): online svatební oznámení a pozvánky s potvrzením účasti pro každého hosta zvlášť
 - [Pro fotografy](${SITE_URL}/pro-fotografy): připravovaný partnerský program pro svatební fotografy
 - [Články](${SITE_URL}/clanky): praktické články o digitálním svatebním albu (cena, sdílení fotek s hosty, vzkazník a QR kód, digitální vs. tištěné album, jak vybrat)
 
