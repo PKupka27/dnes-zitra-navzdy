@@ -14,6 +14,7 @@ export const PAGE_LASTMOD = {
   ukazky: '2026-10-29',
   faq: '2026-10-25',
   proFotografy: '2026-10-25',
+  digitalniPozvanka: '2026-11-02',
   obchodniPodminky: '2026-10-18',
   ochranaOsobnichUdaju: '2026-10-18',
   /** Index sekce /clanky (u jednotlivých článků se použije dateModified z data/articles.ts). */

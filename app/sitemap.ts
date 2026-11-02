@@ -29,6 +29,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${SITE_URL}/digitalni-svatebni-pozvanka`,
+      lastModified: PAGE_LASTMOD.digitalniPozvanka,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
       url: `${SITE_URL}/pro-fotografy`,
       lastModified: PAGE_LASTMOD.proFotografy,
       changeFrequency: 'monthly',

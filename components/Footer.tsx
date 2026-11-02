@@ -10,6 +10,7 @@ const navLinks = [
   { href: '/cenik', label: 'Ceník' },
   { href: '/faq', label: 'FAQ' },
   { href: '/clanky', label: 'Články' },
+  { href: '/digitalni-svatebni-pozvanka', label: 'Digitální pozvánky' },
   { href: '/pro-fotografy', label: 'Pro fotografy' },
   { href: '/#kontakt', label: 'Kontakt' },
 ];
