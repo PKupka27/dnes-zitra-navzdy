@@ -41,7 +41,11 @@ ${addons}
 
 Vzkazník s možností přiložit fotku je spuštěný u balíčků STANDARD a PREMIUM (BASIC: jen text). Funkce označené na webu jako „připravujeme“ ještě nejsou spuštěné.
 
-Svatební web před svatbou s digitálními pozvánkami stojí jednorázově 390 Kč. Běží až do 1 měsíce po svatbě a po svatbě se z něj může stát digitální svatební album.
+Svatební web před svatbou s digitálními pozvánkami stojí jednorázově 690 Kč, do 31. 3. 2027 platí zaváděcí cena 490 Kč. Běží až do 1 měsíce po svatbě a po svatbě se z něj může stát digitální svatební album.
+
+Balíčky album + pozvánky (web před svatbou a po svatbě album na stejné adrese): BASIC + pozvánky 1 890 Kč, STANDARD + pozvánky 2 790 Kč, PREMIUM 4 990 Kč (pozvánky už v ceně).
+
+Páry, které mají web před svatbou, dostanou na album slevu 15 % (nabídka platí od 7 dní před svatbou do 14 dní po ní). Slevy se nesčítají nad 22 % z ceny.
 
 ## Hosting
 
@@ -56,7 +60,7 @@ Svatební web před svatbou s digitálními pozvánkami stojí jednorázově 390
 - Host na pozvánce potvrdí účast, počet osob a může připsat vzkaz. Pár vidí přehled odpovědí ve správě a stáhne si ho jako CSV.
 - Pozvánka odkazuje na samostatný web pro hosty: program s časy a místy, odkazy na mapu, ubytování, doprava, parkování, dress code, kontakty.
 - 12 šablon pozvánek, optimalizováno pro mobil, odkazy se posílají např. přes WhatsApp nebo SMS.
-- Pozvánky jsou součástí svatebního webu před svatbou za 390 Kč jednorázově. Po svatbě se na stejné adrese může zobrazit digitální svatební album.
+- Pozvánky jsou součástí svatebního webu před svatbou za 690 Kč jednorázově (zaváděcí cena 490 Kč do 31. 3. 2027). V balíčku s albem: BASIC + pozvánky 1 890 Kč, STANDARD + pozvánky 2 790 Kč, u PREMIUM jsou v ceně. Po svatbě se na stejné adrese může zobrazit digitální svatební album.
 - Podrobnosti: [Digitální svatební pozvánka](${SITE_URL}/digitalni-svatebni-pozvanka), ukázky šablon: [${SITE_URL}/pozvanky-ukazka](${SITE_URL}/pozvanky-ukazka)
 
 ## Časté dotazy (výběr)

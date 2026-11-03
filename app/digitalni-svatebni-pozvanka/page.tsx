@@ -11,12 +11,14 @@ import type { Crumb } from '@/lib/seo';
 
 const PATH = '/digitalni-svatebni-pozvanka';
 const DEMO_URL = `${SITE_URL}/pozvanky-ukazka`;
-const PRICE = '390 Kč';
+const PRICE = '490 Kč';
+/** Zaváděcí cena 490 Kč do 31. 3. 2027, potom 690 Kč (data/pricing.ts INVITATIONS). */
+const PRICE_NOTE = 'zaváděcí cena do 31. 3. 2027, běžně 690 Kč';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Digitální svatební pozvánka s potvrzením účasti',
   description:
-    'Online svatební oznámení a pozvánka pro každého hosta zvlášť: oslovení „Honza s rodinou“ nebo „Kuba +1“, potvrzení účasti jedním klepnutím a web s programem, ubytováním a mapou. 12 šablon, 390 Kč jednorázově.',
+    'Online svatební oznámení a pozvánka pro každého hosta zvlášť: oslovení „Honza s rodinou“ nebo „Kuba +1“, potvrzení účasti jedním klepnutím a web s programem, ubytováním a mapou. 12 šablon, od 490 Kč jednorázově.',
   path: PATH,
 });
 
@@ -76,7 +78,7 @@ const faq = [
   },
   {
     q: 'Kolik digitální svatební pozvánka stojí?',
-    a: `Pozvánky jsou součástí svatebního webu před svatbou, který stojí ${PRICE} jednorázově. Počet hostů ani pozvánek neomezujeme (do 400 pozvánek na svatbu).`,
+    a: `Pozvánky jsou součástí svatebního webu před svatbou, který stojí ${PRICE} jednorázově (${PRICE_NOTE}). S albem v balíčku BASIC + pozvánky za 1 890 Kč nebo STANDARD + pozvánky za 2 790 Kč, u alba PREMIUM jsou pozvánky v ceně. Počet hostů ani pozvánek neomezujeme (do 400 pozvánek na svatbu).`,
   },
   {
     q: 'Jak napíšu, komu je pozvánka určená?',
@@ -113,7 +115,7 @@ export default function DigitalniPozvankaPage() {
         name: 'Svatební web před svatbou s digitálními pozvánkami',
         description: 'Personalizované online svatební pozvánky s potvrzením účasti a web s programem a informacemi pro hosty.',
         brand: { '@type': 'Brand', name: 'Dnes. Zítra. Navždy.' },
-        offers: { '@type': 'Offer', price: '390', priceCurrency: 'CZK', url: `${SITE_URL}${PATH}`, availability: 'https://schema.org/InStock' },
+        offers: { '@type': 'Offer', price: '490', priceCurrency: 'CZK', priceValidUntil: '2027-03-31', url: `${SITE_URL}${PATH}`, availability: 'https://schema.org/InStock' },
       },
       {
         '@type': 'FAQPage',
@@ -140,7 +142,7 @@ export default function DigitalniPozvankaPage() {
             <p className="text-charcoal/60 mt-5 max-w-2xl mx-auto text-base md:text-lg leading-relaxed">
               Každý host dostane vlastní odkaz s oslovením, které napíšete, třeba „Honza s rodinou“ nebo „Kuba +1“.
               Na pozvánce potvrdí účast a počet lidí a najde odkaz na web s programem, mapou, ubytováním a dress codem.
-              Celé to stojí {PRICE} jednorázově.
+              Celé to stojí {PRICE} jednorázově ({PRICE_NOTE}).
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
               <a href={DEMO_URL} className="rounded-full bg-wine px-7 py-3 text-sm font-medium text-white hover:bg-wine-dark transition-colors">
