@@ -4,7 +4,7 @@ import { Suspense, useCallback, useEffect, useState } from 'react';
 import type { FormEvent, ChangeEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Send, CheckCircle2, AlertCircle, Loader2, Mail, Phone, ExternalLink } from 'lucide-react';
-import { PRICING_PLANS, formatPrice } from '@/data/pricing';
+import { formatPrice, orderOptions } from '@/data/pricing';
 import { ALBUM_TEMPLATES, TEMPLATE_ADVICE, findTemplate, templateDemoUrl } from '@/data/templates';
 
 type FormState = 'idle' | 'loading' | 'success' | 'error' | 'rate-limited';
@@ -32,7 +32,8 @@ interface FormData {
 type CodeInfo = { code: string; partnerName: string; discountPercent: number; discountedPrices: Record<string, number> };
 type CodeCheck = { state: 'idle' | 'checking' | 'invalid' | 'error' } | { state: 'ok'; info: CodeInfo };
 
-const PLAN_IDS: string[] = [...PRICING_PLANS.map((p) => p.id), 'dotaz'];
+const ORDER_OPTIONS = orderOptions();
+const PLAN_IDS: string[] = [...ORDER_OPTIONS.map((p) => p.id), 'dotaz'];
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'https://api.dneszitranavzdy.cz';
 
@@ -122,7 +123,7 @@ export default function ContactForm() {
     return () => { clearTimeout(t); ctrl.abort(); };
   }, [data.partnerCode]);
 
-  const selectedPlan = PRICING_PLANS.find((p) => p.id === data.plan);
+  const selectedPlan = ORDER_OPTIONS.find((p) => p.id === data.plan);
 
   const handleChange = (
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
@@ -320,11 +321,27 @@ export default function ContactForm() {
               className={inputBase}
               aria-label="Vyberte plán nebo typ dotazu"
             >
-              {PRICING_PLANS.map((plan) => (
-                <option key={plan.id} value={plan.id}>
-                  Objednávka — {plan.name} ({formatPrice(plan.price)})
-                </option>
-              ))}
+              <optgroup label="Digitální album">
+                {ORDER_OPTIONS.filter((o) => ['basic', 'standard', 'premium'].includes(o.id)).map((o) => (
+                  <option key={o.id} value={o.id}>
+                    Objednávka — {o.label} ({formatPrice(o.price)})
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="Balíček album + pozvánky">
+                {ORDER_OPTIONS.filter((o) => o.id.endsWith('-pozvanky')).map((o) => (
+                  <option key={o.id} value={o.id}>
+                    Objednávka — {o.label} ({formatPrice(o.price)})
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="Jen pozvánky">
+                {ORDER_OPTIONS.filter((o) => o.id === 'web-pred-svatbou').map((o) => (
+                  <option key={o.id} value={o.id}>
+                    Objednávka — {o.label} ({formatPrice(o.price)})
+                  </option>
+                ))}
+              </optgroup>
               <option value="dotaz">Mám dotaz</option>
             </select>
           </div>
@@ -545,7 +562,7 @@ export default function ContactForm() {
                     Kód {codeCheck.info.code} platí, sleva {codeCheck.info.discountPercent} %
                     {selectedPlan && codeCheck.info.discountedPrices[selectedPlan.id] !== undefined && (
                       <>
-                        {' '}— {selectedPlan.name}:{' '}
+                        {' '}— {selectedPlan.label}:{' '}
                         <s className="text-charcoal/40">{formatPrice(selectedPlan.price)}</s>{' '}
                         <strong>{formatPrice(codeCheck.info.discountedPrices[selectedPlan.id])}</strong>
                       </>

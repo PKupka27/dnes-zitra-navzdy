@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Check, Clock, ExternalLink, X } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import BundleOffer from '@/components/BundleOffer';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import SiteHeader from '@/components/SiteHeader';
@@ -12,6 +13,8 @@ import {
   PRICING_ADDONS,
   PRICING_PLANS,
   formatPrice,
+  PRICING_BUNDLES,
+  INVITATIONS,
 } from '@/data/pricing';
 import type { CompareValue, PricingPlan } from '@/data/pricing';
 import {
@@ -85,6 +88,36 @@ export default function CenikPage() {
           position: i + 1,
           item: productJsonLd(plan),
         })),
+      },
+      ...PRICING_BUNDLES.filter((b) => b.id !== 'premium').map((b) => ({
+        '@type': 'Product',
+        '@id': `${SITE_URL}/cenik#${b.id}`,
+        name: `${b.name} (digitální album + svatební web s pozvánkami)`,
+        category: 'Digitální svatební album',
+        brand: { '@type': 'Brand', name: 'Dnes. Zítra. Navždy.' },
+        offers: {
+          '@type': 'Offer',
+          url: `${SITE_URL}/cenik#bundles-heading`,
+          price: String(b.price),
+          priceCurrency: 'CZK',
+          availability: 'https://schema.org/InStock',
+          seller: { '@id': `${SITE_URL}/#organization` },
+        },
+      })),
+      {
+        '@type': 'Product',
+        '@id': `${SITE_URL}/cenik#${INVITATIONS.id}`,
+        name: `${INVITATIONS.name} (digitální svatební pozvánky)`,
+        brand: { '@type': 'Brand', name: 'Dnes. Zítra. Navždy.' },
+        offers: {
+          '@type': 'Offer',
+          url: `${SITE_URL}/digitalni-svatebni-pozvanka`,
+          price: String(INVITATIONS.launchPrice),
+          priceValidUntil: INVITATIONS.launchUntil,
+          priceCurrency: 'CZK',
+          availability: 'https://schema.org/InStock',
+          seller: { '@id': `${SITE_URL}/#organization` },
+        },
       },
       ...PRICING_ADDONS.map((addon) => ({
         '@type': 'Service',
@@ -218,6 +251,8 @@ export default function CenikPage() {
             spuštěné.
           </p>
           <p className="text-center text-charcoal/50 text-xs mt-2 max-w-xl mx-auto">{DOMAIN_NOTE}</p>
+
+          <BundleOffer headingLevel="h2" />
 
           {/* Doplňky */}
           <section aria-labelledby="addons-heading" className="mt-20 max-w-3xl mx-auto">

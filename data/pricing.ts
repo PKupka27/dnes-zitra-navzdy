@@ -29,11 +29,11 @@ export const PRICING_PLANS: PricingPlan[] = [
     name: 'BASIC',
     subtitle: 'Komorní akce',
     price: 1490,
-    maxPhotos: 200,
+    maxPhotos: 300,
     hosting: HOSTING.basic,
     description: 'Menší rodinné oslavy, komorní obřady nebo portrétní fotosezení.',
     features: [
-      { text: 'Až 200 fotek (max. 3 MB / fotka)' },
+      { text: 'Až 300 fotek (max. 3 MB / fotka)' },
       { text: `Hosting ${HOSTING.basic}` },
       { text: 'Kategorizace fotek do záložek' },
       { text: 'Lajkování fotek srdíčky' },
@@ -47,11 +47,11 @@ export const PRICING_PLANS: PricingPlan[] = [
     name: 'STANDARD',
     subtitle: 'Zlatý střed',
     price: 2490,
-    maxPhotos: 300,
+    maxPhotos: 600,
     hosting: HOSTING.standard,
     description: 'Standardní svatby, rodinná setkání a běžné firemní akce.',
     features: [
-      { text: 'Až 300 fotek (max. 3 MB / fotka)' },
+      { text: 'Až 600 fotek (max. 3 MB / fotka)' },
       { text: `Hosting ${HOSTING.standard}` },
       { text: 'Ochrana galerie heslem' },
       { text: 'Vzkazník s možností přiložit fotku' },
@@ -66,11 +66,11 @@ export const PRICING_PLANS: PricingPlan[] = [
     name: 'PREMIUM',
     subtitle: 'All-Inclusive',
     price: 4990,
-    maxPhotos: 500,
+    maxPhotos: 1000,
     hosting: HOSTING.premium,
     description: 'Velké celodenní svatby, konference a náročné akce s velkým množstvím hostů.',
     features: [
-      { text: 'Až 500 fotek (max. 3 MB / fotka)' },
+      { text: 'Až 1 000 fotek (max. 3 MB / fotka)' },
       { text: `Hosting ${HOSTING.premium}` },
       { text: 'Vlastní doména 2. řádu (např. jana-a-petr.cz) — zařídíme ji za vás' },
       { text: 'Harmonogram / časová osa akce' },
@@ -78,6 +78,7 @@ export const PRICING_PLANS: PricingPlan[] = [
       { text: 'Ochrana galerie heslem' },
       { text: 'Kombinace šablon na míru (mix designů)' },
       { text: 'Prioritní zákaznická podpora' },
+      { text: 'Digitální pozvánky a web před svatbou v ceně' },
     ],
     highlighted: false,
   },
@@ -101,7 +102,7 @@ export interface CompareRow {
 }
 
 export const COMPARE_ROWS: CompareRow[] = [
-  { feature: 'Max. počet fotek', basic: '200', standard: '300', premium: '500' },
+  { feature: 'Max. počet fotek', basic: '300', standard: '600', premium: '1 000' },
   { feature: 'Max. velikost fotky', basic: '3 MB', standard: '3 MB', premium: '3 MB' },
   { feature: 'Hosting', basic: HOSTING.basic, standard: HOSTING.standard, premium: HOSTING.premium },
   { feature: 'Kategorizace (záložky)', basic: true, standard: true, premium: true },
@@ -113,6 +114,7 @@ export const COMPARE_ROWS: CompareRow[] = [
   { feature: 'Kombinace šablon na míru', basic: false, standard: false, premium: true },
   { feature: 'Prioritní podpora', basic: false, standard: false, premium: true },
   { feature: 'Vlastní doména 2. řádu (.cz)', basic: false, standard: false, premium: 'Zařídíme za vás' },
+  { feature: 'Digitální pozvánky + web před svatbou', basic: '+ 400 Kč (balíček)', standard: '+ 300 Kč (balíček)', premium: 'V ceně' },
   { feature: 'Fyzická fotokniha (volitelný doplněk)', basic: 'Za příplatek', standard: 'Za příplatek', premium: 'Za příplatek' },
 ];
 
@@ -138,3 +140,63 @@ export const PRICING_ADDONS: PricingAddon[] = [
 /** Poznámka k vlastní doméně (PREMIUM). Neuvádět poplatky ani kdo hradí roční registraci, dokud to majitel neurčí. */
 export const DOMAIN_NOTE =
   'Vlastní doménu zařídíme za vás celou — registraci, nastavení DNS i propojení s albem. Podrobnosti domluvíme při objednávce.';
+
+/**
+ * Digitální pozvánky + svatební web před svatbou (BE Pricing.WEB_PLAN).
+ * Běžná cena 690 Kč, zaváděcí cena 490 Kč do 31. 3. 2027 včetně.
+ */
+export const INVITATIONS = {
+  id: 'web-pred-svatbou',
+  name: 'Pozvánky + web před svatbou',
+  regularPrice: 690,
+  launchPrice: 490,
+  /** Poslední den zaváděcí ceny (ISO, včetně). */
+  launchUntil: '2027-03-31',
+  launchUntilText: '31. 3. 2027',
+} as const;
+
+/** Aktuální cena pozvánek k danému dni (zaváděcí do 31. 3. 2027 včetně). */
+export function invitationsPrice(now: Date = new Date()): number {
+  const today = now.toLocaleDateString('sv-SE', { timeZone: 'Europe/Prague' });
+  return today <= INVITATIONS.launchUntil ? INVITATIONS.launchPrice : INVITATIONS.regularPrice;
+}
+
+export function isInvitationsLaunch(now: Date = new Date()): boolean {
+  return invitationsPrice(now) === INVITATIONS.launchPrice;
+}
+
+/** Balíčky album + pozvánky (PREMIUM má pozvánky už v ceně). */
+export interface PricingBundle {
+  id: 'basic-pozvanky' | 'standard-pozvanky' | 'premium';
+  name: string;
+  price: number;
+  /** Cena alba samotného (pro srovnání). */
+  albumPrice: number;
+  note?: string;
+}
+
+export const PRICING_BUNDLES: PricingBundle[] = [
+  { id: 'basic-pozvanky', name: 'BASIC + pozvánky', price: 1890, albumPrice: 1490 },
+  { id: 'standard-pozvanky', name: 'STANDARD + pozvánky', price: 2790, albumPrice: 2490 },
+  { id: 'premium', name: 'PREMIUM', price: 4990, albumPrice: 4990, note: 'pozvánky v ceně' },
+];
+
+/** Sleva na album pro páry, které mají web před svatbou (od 7 dní před do 14 dní po svatbě). */
+export const CROSS_SELL_DISCOUNT_PERCENT = 15;
+/** Strop celkové slevy (slevové kódy se nesčítají nad tuto hranici). */
+export const MAX_TOTAL_DISCOUNT_PERCENT = 22;
+
+/** Položky výběru v objednávkovém formuláři (id musí znát BE Pricing). */
+export interface OrderOption { id: string; label: string; price: number }
+
+export function orderOptions(now: Date = new Date()): OrderOption[] {
+  return [
+    ...PRICING_PLANS.map((p) => ({
+      id: p.id,
+      label: p.id === 'premium' ? `${p.name} (pozvánky v ceně)` : p.name,
+      price: p.price,
+    })),
+    ...PRICING_BUNDLES.filter((b) => b.id !== 'premium').map((b) => ({ id: b.id, label: b.name, price: b.price })),
+    { id: INVITATIONS.id, label: INVITATIONS.name, price: invitationsPrice(now) },
+  ];
+}

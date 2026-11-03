@@ -10,6 +10,7 @@ import {
 import type { CompareRow, CompareValue, PricingPlan } from '@/data/pricing';
 import { ALBUM_DEMO_URL } from '@/data/templates';
 import { PRICE_NOTE } from '@/lib/hosting';
+import BundleOffer from '@/components/BundleOffer';
 
 /** Prezentační údaje úvodní stránky; obsah (ceny, funkce, srovnání, doplňky) pochází z data/pricing.ts. */
 interface PlanStyle {
@@ -218,6 +219,8 @@ export default function PricingSection() {
           {PRICE_NOTE} Platba převodem nebo kartou.
         </p>
         <p className="text-center text-charcoal/38 text-xs mt-2 max-w-lg mx-auto">{DOMAIN_NOTE}</p>
+
+        <BundleOffer />
 
         {/* Volitelné doplňky */}
         <div className="mt-16 max-w-3xl mx-auto">
