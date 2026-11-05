@@ -73,7 +73,7 @@ ${faq}
 - [Ceník](${SITE_URL}/cenik): balíčky BASIC, STANDARD, PREMIUM, hosting a srovnání
 - [Časté dotazy](${SITE_URL}/faq): všechny odpovědi na otázky o ceně, hostingu, soukromí a platbě
 - [Digitální svatební pozvánka](${SITE_URL}/digitalni-svatebni-pozvanka): online svatební oznámení a pozvánky s potvrzením účasti pro každého hosta zvlášť
-- [Pro fotografy](${SITE_URL}/pro-fotografy): připravovaný partnerský program pro svatební fotografy
+- [Pro fotografy](${SITE_URL}/pro-fotografy): partnerský program pro svatební fotografy a místa konání (spuštěný, přihláška na stránce)
 - [Články](${SITE_URL}/clanky): praktické články o digitálním svatebním albu (cena, sdílení fotek s hosty, vzkazník a QR kód, digitální vs. tištěné album, jak vybrat)
 
 ### Články

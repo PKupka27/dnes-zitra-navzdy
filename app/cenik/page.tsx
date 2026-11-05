@@ -356,18 +356,21 @@ export default function CenikPage() {
             </div>
           </section>
 
-          {/* Připravujeme */}
-          <section aria-labelledby="soon-heading" className="mt-20 max-w-3xl mx-auto">
-            <div className="rounded-2xl border border-dashed border-wine/30 bg-cream/60 p-6 md:p-8 text-center">
-              <span className="inline-block rounded-full bg-gold-light/40 px-3 py-1 text-xs font-medium text-gold-dark mb-3">
-                připravujeme
-              </span>
-              <h2 id="soon-heading" className="font-serif text-2xl text-charcoal mb-3">
-                Svatební web před svatbou
+          {/* Svatební web před svatbou */}
+          <section aria-labelledby="web-heading" className="mt-20 max-w-3xl mx-auto">
+            <div className="rounded-2xl border border-wine/20 bg-cream/60 p-6 md:p-8 text-center">
+              <h2 id="web-heading" className="font-serif text-2xl text-charcoal mb-3">
+                Svatební web před svatbou s digitálními pozvánkami
               </h2>
               <p className="text-charcoal/65 text-sm leading-relaxed">
-                Připravujeme svatební web, který poběží ještě před svatbou, a balíčky s ním. Ceny
-                oznámíme, jakmile budou hotové.
+                Jednorázově 690 Kč, do 31. 3. 2027 zaváděcí cena 490 Kč. Web běží až do 1 měsíce po
+                svatbě a po svatbě se z něj může stát digitální svatební album.{' '}
+                <Link
+                  href="/digitalni-svatebni-pozvanka"
+                  className="text-wine underline underline-offset-2 hover:text-wine/70 transition-colors"
+                >
+                  Více o digitálních pozvánkách
+                </Link>
               </p>
             </div>
           </section>
