@@ -80,7 +80,7 @@ export const ARTICLES: Article[] = [
         ],
         list: [
           `BASIC za ${formatPrice(basic.price)}: až ${basic.maxPhotos} fotek, hosting ${HOSTING.basic}, textový vzkazník. Hodí se pro komorní obřady a menší oslavy.`,
-          `STANDARD za ${formatPrice(standard.price)}: až ${standard.maxPhotos} fotek, hosting ${HOSTING.standard}, ochrana heslem, bez loga platformy. Pro běžné svatby.`,
+          `STANDARD za ${formatPrice(standard.price)}: až ${standard.maxPhotos} fotek, hosting ${HOSTING.standard}, ochrana heslem. Pro běžné svatby.`,
           `PREMIUM za ${formatPrice(premium.price)}: až ${premium.maxPhotos} fotek, hosting ${HOSTING.premium}, vlastní doména 2. řádu (například jana-a-petr.cz), kterou za vás zařídíme, a prioritní podpora. Pro velké celodenní svatby.`,
         ],
         after: [
@@ -410,7 +410,7 @@ export const ARTICLES: Article[] = [
         paragraphs: ['Orientační vodítko podle popisu balíčků:'],
         list: [
           `BASIC (${formatPrice(basic.price)}) se hodí pro menší rodinné oslavy, komorní obřady nebo portrétní focení.`,
-          `STANDARD (${formatPrice(standard.price)}) je určen pro běžné svatby a rodinná setkání a přidává ochranu galerie heslem a variantu bez loga platformy.`,
+          `STANDARD (${formatPrice(standard.price)}) je určen pro běžné svatby a rodinná setkání a přidává ochranu galerie heslem.`,
           `PREMIUM (${formatPrice(premium.price)}) je pro velké celodenní svatby s velkým množstvím hostů, nabízí harmonogram akce, kombinaci šablon na míru, vlastní doménu a prioritní podporu.`,
         ],
         after: [
