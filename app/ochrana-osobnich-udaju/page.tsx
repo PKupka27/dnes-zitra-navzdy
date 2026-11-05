@@ -41,6 +41,7 @@ export default function OchranaOsobnichUdajuPage() {
           title: 'Osobní údaje páru a hostů',
           paragraphs: [
             'Album obsahuje fotografie předané párem a vzkazy, jména a fotky, které do vzkazníku vloží hosté. Za obsah alba odpovídá pár. Lajky u fotek ukládáme anonymně (bez IP adresy). Host může požádat o odstranění svého vzkazu nebo fotky u páru nebo na našem e-mailu.',
+            'Pozvánky a potvrzení účasti: oslovení, případně e-mail hosta a odpověď (kdo přijde, jména, výběr jídla, dieta nebo alergie, vzkaz). Údaje zadává pár a hosté, slouží jen k přípravě svatby. Mažeme je 30 dní po dni svatby; fotky a vzkazy v albu se řídí dobou hostingu alba.',
           ],
         },
         {

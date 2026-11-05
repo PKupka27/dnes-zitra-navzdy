@@ -94,7 +94,7 @@ const faq = [
   },
   {
     q: 'Co se stane s pozvánkou po svatbě?',
-    a: 'Potvrzování účasti se po svatbě zavře. Pokud máte i digitální fotoknihu, odkaz na webu vede na album s fotkami. Údaje hostů z odpovědí po svatbě mažeme.',
+    a: 'Potvrzování účasti se po svatbě zavře. Pokud máte i digitální fotoknihu, odkaz na webu vede na album s fotkami. Údaje hostů z pozvánek a odpovědí (jména, e-maily, jídlo a strava) mažeme 30 dní po svatbě, fotky v albu tím nejsou dotčené.',
   },
 ];
 
