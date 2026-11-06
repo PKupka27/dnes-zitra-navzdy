@@ -5,6 +5,8 @@ interface Feature {
   Icon: LucideIcon;
   title: string;
   description: string;
+  /** true = ještě není spuštěné (ceníková značka „připravujeme“). */
+  soon?: boolean;
 }
 
 const features: Feature[] = [
@@ -29,8 +31,9 @@ const features: Feature[] = [
   {
     Icon: Lock,
     title: 'Skrytý vzkaz k výročí',
+    soon: true,
     description:
-      'Host může napsat tajný vzkaz, který se zobrazí přesně rok po svatbě. Překvapení na první výročí přímo od vašich nejbližších.',
+      'Připravujeme: hosté budou moci napsat tajný vzkaz, který se páru zobrazí přesně rok po svatbě. Spustíme až po bezpečném zapnutí připomínek e-mailem.',
   },
   {
     Icon: PenTool,
@@ -71,7 +74,7 @@ export default function FeaturesSection() {
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {features.map(({ Icon, title, description }) => (
+          {features.map(({ Icon, title, description, soon }) => (
             <article
               key={title}
               className="group flex flex-col gap-4 rounded-2xl border border-wine/10 bg-champagne-light/50 p-7 hover:border-wine/30 hover:bg-champagne-light transition-all duration-200"
@@ -79,7 +82,14 @@ export default function FeaturesSection() {
               <div className="w-11 h-11 rounded-full bg-champagne border border-wine/20 group-hover:border-wine/50 transition-colors duration-200 flex items-center justify-center flex-shrink-0">
                 <Icon className="w-5 h-5 text-wine" aria-hidden="true" />
               </div>
-              <h3 className="font-serif text-lg text-charcoal font-medium">{title}</h3>
+              <h3 className="font-serif text-lg text-charcoal font-medium">
+                {title}
+                {soon && (
+                  <span className="ml-2 align-middle rounded-full bg-gold-light/40 px-2 py-0.5 text-[10px] font-sans font-medium uppercase tracking-wide text-gold-dark">
+                    připravujeme
+                  </span>
+                )}
+              </h3>
               <p className="text-charcoal/60 text-sm leading-relaxed">{description}</p>
             </article>
           ))}
