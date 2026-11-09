@@ -41,7 +41,7 @@ Vlastní doména 2. řádu (např. jana-a-petr.cz) je součástí balíčku PREM
 
 ${addons}
 
-Vzkazník s možností přiložit fotku je spuštěný u balíčků STANDARD a PREMIUM (BASIC: jen text). Funkce označené na webu jako „připravujeme“ ještě nejsou spuštěné.
+Vzkazník s možností přiložit fotky (až 3 ke vzkazu) je spuštěný u všech balíčků včetně BASIC. Funkce označené na webu jako „připravujeme“ ještě nejsou spuštěné.
 
 Svatební web před svatbou s digitálními pozvánkami stojí jednorázově 690 Kč, do 31. 3. 2027 platí zaváděcí cena 490 Kč. Běží až do 1 měsíce po svatbě a po svatbě se z něj může stát digitální svatební album.
 

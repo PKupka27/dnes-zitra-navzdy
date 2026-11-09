@@ -64,13 +64,13 @@ export const ARTICLES: Article[] = [
         list: [
           'galerii fotek rozdělenou do kategorií (záložek),',
           'lajkování fotek srdíčky,',
-          'vzkazník pod galerií, kam hosté píšou textová přání,',
+          'vzkazník pod galerií, kam hosté píšou přání a mohou přiložit fotky,',
           'sdílení jedním odkazem, který se otevře bez registrace,',
           'u balíčků STANDARD a PREMIUM ochranu galerie heslem,',
           'výběr z několika šablon a barevných stylů.',
         ],
         after: [
-          'U balíčků STANDARD a PREMIUM mohou hosté ke vzkazu přiložit i vlastní fotku, třeba selfie z parketu nebo snímek, který fotograf nezachytil. U balíčku BASIC je vzkazník textový. Srovnání balíčků najdete v [ceníku digitálního svatebního alba](/cenik).',
+          'U všech balíčků mohou hosté ke vzkazu přiložit i vlastní fotky, třeba selfie z parketu nebo snímek, který fotograf nezachytil. Do limitu fotek alba se nepočítají. Srovnání balíčků najdete v [ceníku digitálního svatebního alba](/cenik).',
         ],
       },
       {
@@ -79,7 +79,7 @@ export const ARTICLES: Article[] = [
           'Platí se jednorázově, bez měsíčního předplatného. Ceny jsou konečné, protože prodejce není plátce DPH. Dostupné jsou tři balíčky:',
         ],
         list: [
-          `BASIC za ${formatPrice(basic.price)}: až ${basic.maxPhotos} fotek, hosting ${HOSTING.basic}, textový vzkazník. Hodí se pro komorní obřady a menší oslavy.`,
+          `BASIC za ${formatPrice(basic.price)}: až ${basic.maxPhotos} fotek, hosting ${HOSTING.basic}, vzkazník s fotkami od hostů. Hodí se pro komorní obřady a menší oslavy.`,
           `STANDARD za ${formatPrice(standard.price)}: až ${standard.maxPhotos} fotek, hosting ${HOSTING.standard}, ochrana heslem. Pro běžné svatby.`,
           `PREMIUM za ${formatPrice(premium.price)}: až ${premium.maxPhotos} fotek, hosting ${HOSTING.premium}, vlastní doména 2. řádu (například jana-a-petr.cz), kterou za vás zařídíme, a prioritní podpora. Pro velké celodenní svatby.`,
         ],
@@ -144,8 +144,8 @@ export const ARTICLES: Article[] = [
       {
         heading: 'Jak vzkazník funguje v Živé fotoknize',
         paragraphs: [
-          'Vzkazník je součástí alba, najdete ho pod galerií fotek, a to u všech tří balíčků. Hosté v něm mohou zanechat textové přání. K otevření alba nepotřebují aplikaci ani registraci, stačí jim odkaz.',
-          'U balíčků STANDARD a PREMIUM mohou hosté k přání přiložit i fotku přímo z telefonu. Fotky se zobrazí u vzkazu a zůstanou v albu po celou dobu hostingu. Podrobnosti najdete v [ceníku](/cenik).',
+          'Vzkazník je součástí alba, najdete ho pod galerií fotek, a to u všech tří balíčků. Hosté v něm mohou zanechat přání a přiložit fotky. K otevření alba nepotřebují aplikaci ani registraci, stačí jim odkaz.',
+          'U všech balíčků včetně BASIC mohou hosté k přání přiložit i fotky přímo z telefonu (až 3), do limitu fotek alba se nepočítají. Fotky se zobrazí u vzkazu a zůstanou v albu po celou dobu hostingu. Podrobnosti najdete v [ceníku](/cenik).',
           'Jedna věc stojí za zmínku: vzkazy jsou součástí alba, a pokud po skončení hostingu album neprodloužíte, po 90 dnech se smaže spolu s fotkami i vzkazy. Pokud vám na přáních záleží, zvažte prodloužení hostingu, případně si je zkopírujte i jinam.',
         ],
       },
@@ -189,7 +189,7 @@ export const ARTICLES: Article[] = [
       },
       {
         question: 'Mohou hosté do vzkazníku přidat i fotku?',
-        answer: 'Ano, u balíčků STANDARD a PREMIUM může host ke vzkazu přiložit fotku z telefonu. U balíčku BASIC vzkazník přijímá jen text.',
+        answer: 'Ano, u všech balíčků včetně BASIC může host ke vzkazu přiložit fotky z telefonu (až 3). Do limitu fotek alba se nepočítají.',
       },
       {
         question: 'Je QR kód součástí alba?',
@@ -402,7 +402,7 @@ export const ARTICLES: Article[] = [
         paragraphs: [
           `Cena je jednorázová a konečná. BASIC stojí ${formatPrice(basic.price)} (až ${basic.maxPhotos} fotek, hosting ${HOSTING.basic}), STANDARD ${formatPrice(standard.price)} (až ${standard.maxPhotos} fotek, hosting ${HOSTING.standard}, ochrana heslem) a PREMIUM ${formatPrice(premium.price)} (až ${premium.maxPhotos} fotek, hosting ${HOSTING.premium}, vlastní doména 2. řádu, kterou zařídíme za vás). Jedna fotka může mít nejvýše 3 MB.`,
           `Po skončení hostingu pošleme upozornění 30 dní předem. Můžete prodloužit (${HOSTING_EXTENSION}), nebo si stáhnout fotky v ZIP archivu. Bez prodloužení se album uzamkne a po 90 dnech trvale smaže. Album není indexované ve vyhledávačích.`,
-          'Album pro vás sestavíme do tří pracovních dnů od doručení fotek a jedno kolo korektur je v ceně. U balíčků STANDARD a PREMIUM mohou hosté přikládat fotky i do vzkazníku. Vše shrnuje [ceník digitálního svatebního alba](/cenik).',
+          'Album pro vás sestavíme do tří pracovních dnů od doručení fotek a jedno kolo korektur je v ceně. U všech balíčků mohou hosté přikládat fotky i do vzkazníku. Vše shrnuje [ceník digitálního svatebního alba](/cenik).',
         ],
       },
       {

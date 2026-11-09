@@ -48,7 +48,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Mohou hosté zanechat vzkazy a fotky?',
     answer:
-      'Ano. Všechny balíčky mají vzkazník pod galerií pro textová přání. STANDARD a PREMIUM navíc umožňují hostům přiložit vlastní fotku z mobilu — momentky z vaší svatby přímo od vašich hostů.',
+      'Ano. Všechny balíčky (BASIC, STANDARD i PREMIUM) mají vzkazník pod galerií. Hosté v něm napíšou přání a mohou přiložit i fotky z mobilu (až 3 ke vzkazu) — momentky z vaší svatby přímo od vašich hostů. Do limitu fotek alba se nepočítají.',
   },
   {
     question: 'Jak probíhá platba?',
