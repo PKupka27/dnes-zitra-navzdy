@@ -10,11 +10,12 @@ export const SITE_NAME = 'Živá fotokniha – Dnes. Zítra. Navždy.';
  */
 export const PAGE_LASTMOD = {
   home: '2026-10-25',
-  cenik: '2026-10-25',
+  cenik: '2026-11-09',
   ukazky: '2026-10-29',
-  faq: '2026-10-25',
+  faq: '2026-11-09',
   proFotografy: '2026-10-25',
-  digitalniPozvanka: '2026-11-02',
+  digitalniPozvanka: '2026-11-09',
+  navod: '2026-11-09',
   obchodniPodminky: '2026-10-18',
   ochranaOsobnichUdaju: '2026-10-18',
   /** Index sekce /clanky (u jednotlivých článků se použije dateModified z data/articles.ts). */

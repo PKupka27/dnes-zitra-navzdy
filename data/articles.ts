@@ -356,7 +356,7 @@ export const ARTICLES: Article[] = [
       },
       {
         question: 'Kolik fotek se do alba vejde?',
-        answer: `Podle balíčku až ${basic.maxPhotos} (BASIC), ${standard.maxPhotos} (STANDARD) nebo ${premium.maxPhotos} (PREMIUM) fotek, každá nejvýše 3 MB. Přehled je v [ceníku](/cenik).`,
+        answer: `Podle balíčku až ${basic.maxPhotos} (BASIC), ${standard.maxPhotos} (STANDARD) nebo ${premium.maxPhotos} (PREMIUM) fotek v albu, každá nejvýše 3 MB. Fotky, které přidají hosté ve vzkazníku, se do limitu nepočítají. Přehled je v [ceníku](/cenik).`,
       },
       {
         question: 'Mohu si fotky později stáhnout?',
@@ -428,7 +428,7 @@ export const ARTICLES: Article[] = [
     faq: [
       {
         question: 'Kolik fotek budu k albu potřebovat?',
-        answer: `Záleží na velikosti svatby. BASIC pojme až ${basic.maxPhotos} fotek, STANDARD ${standard.maxPhotos} a PREMIUM ${premium.maxPhotos}. Jedna fotka může mít nejvýše 3 MB.`,
+        answer: `Záleží na velikosti svatby. BASIC pojme až ${basic.maxPhotos} fotek, STANDARD ${standard.maxPhotos} a PREMIUM ${premium.maxPhotos}. Jedna fotka může mít nejvýše 3 MB. Fotky od hostů ze vzkazníku jsou navíc a do limitu se nepočítají.`,
       },
       {
         question: 'Vyplatí se PREMIUM?',

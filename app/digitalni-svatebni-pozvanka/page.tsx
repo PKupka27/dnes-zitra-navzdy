@@ -148,6 +148,12 @@ export default function DigitalniPozvankaPage() {
               <a href={DEMO_URL} className="rounded-full bg-wine px-7 py-3 text-sm font-medium text-white hover:bg-wine-dark transition-colors">
                 Prohlédnout šablony pozvánek
               </a>
+              <a href={`${SITE_URL}/web-ukazka/pozvanka`} className="rounded-full border border-wine/30 px-7 py-3 text-sm font-medium text-wine hover:bg-white transition-colors">
+                Vyzkoušet ukázkovou pozvánku
+              </a>
+              <a href={`${SITE_URL}/web-ukazka`} className="rounded-full border border-wine/30 px-7 py-3 text-sm font-medium text-wine hover:bg-white transition-colors">
+                Ukázkový web pro hosty
+              </a>
               <Link href="/#kontakt" className="rounded-full border border-wine/30 px-7 py-3 text-sm font-medium text-wine hover:bg-white transition-colors">
                 Chci pozvánky
               </Link>
@@ -174,6 +180,9 @@ export default function DigitalniPozvankaPage() {
                 </li>
               ))}
             </ol>
+            <p className="mt-6 text-center text-sm text-charcoal/60">
+              Podrobný postup s názvy tlačítek najdete v <Link href="/navod" className="text-wine underline underline-offset-4">návodu ke správě</Link>.
+            </p>
           </section>
 
           <section aria-labelledby="faq-heading" className="mb-16">
