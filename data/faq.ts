@@ -23,7 +23,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: 'Kolik stojí digitální svatební album?',
-    answer: `Ceny jsou jednorázové: BASIC 1 490 Kč (až 300 fotek, hosting ${HOSTING.basic}), STANDARD 2 490 Kč (až 600 fotek, hosting ${HOSTING.standard}, ochrana heslem), PREMIUM 4 990 Kč (až 1 000 fotek, hosting ${HOSTING.premium}, vlastní doména 2. řádu — zařídíme ji za vás, prioritní podpora, digitální pozvánky v ceně). Album s digitálními pozvánkami a webem před svatbou vyjde v balíčku BASIC + pozvánky na 1 890 Kč a STANDARD + pozvánky na 2 790 Kč. Hosting po uvedenou dobu, funkce i sdílení jsou v ceně — žádné skryté poplatky. Volitelně si k jakémukoli balíčku můžete přidat fyzickou fotoknihu (${PRICING_ADDONS[0].priceNote.toLowerCase()}). Podrobné srovnání balíčků najdete v [ceníku digitálního svatebního alba](/cenik).`,
+    answer: `Ceny jsou jednorázové: BASIC 1 490 Kč (až 200 fotek v albu, hosting ${HOSTING.basic}), STANDARD 2 490 Kč (až 300 fotek v albu, hosting ${HOSTING.standard}, ochrana heslem), PREMIUM 4 990 Kč (až 500 fotek v albu, hosting ${HOSTING.premium}, vlastní doména 2. řádu — zařídíme ji za vás, prioritní podpora, digitální pozvánky v ceně). Album s digitálními pozvánkami a webem před svatbou vyjde v balíčku BASIC + pozvánky na 1 890 Kč a STANDARD + pozvánky na 2 790 Kč. Fotky, které hosté přiloží ve vzkazníku, se do limitu alba nepočítají. Hosting po uvedenou dobu, funkce i sdílení jsou v ceně — žádné skryté poplatky. Volitelně si k jakémukoli balíčku můžete přidat fyzickou fotoknihu (${PRICING_ADDONS[0].priceNote.toLowerCase()}). Podrobné srovnání balíčků najdete v [ceníku digitálního svatebního alba](/cenik).`,
   },
   {
     question: 'Jak dlouho trvá vytvoření digitálního alba?',
@@ -48,7 +48,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Mohou hosté zanechat vzkazy a fotky?',
     answer:
-      'Ano. Všechny balíčky mají vzkazník pod galerií pro textová přání. STANDARD a PREMIUM navíc umožňují hostům přiložit vlastní fotku z mobilu — momentky z vaší svatby přímo od vašich hostů.',
+      'Ano. Všechny balíčky (BASIC, STANDARD i PREMIUM) mají vzkazník pod galerií. Hosté v něm napíšou přání a mohou přiložit i fotky z mobilu (až 3 ke vzkazu) — momentky z vaší svatby přímo od vašich hostů. Do limitu fotek alba se nepočítají.',
   },
   {
     question: 'Jak probíhá platba?',

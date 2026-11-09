@@ -10,7 +10,7 @@ export const dynamic = 'force-static';
 function buildLlmsTxt(): string {
   const plans = PRICING_PLANS.map(
     (p) =>
-      `- **${p.name}** (${p.subtitle}): ${formatPrice(p.price)}, až ${p.maxPhotos} fotek, hosting ${p.hosting}.`,
+      `- **${p.name}** (${p.subtitle}): ${formatPrice(p.price)}, až ${p.maxPhotos} fotek v albu, hosting ${p.hosting}.`,
   ).join('\n');
 
   const addons = PRICING_ADDONS.map((a) => `- **${a.name}** (volitelný doplněk): ${a.description} ${a.priceNote}.`).join('\n');
@@ -33,13 +33,15 @@ Ceny jsou jednorázové a konečné, prodejce není plátce DPH.
 
 ${plans}
 
+Limit fotek platí pro fotky v albu. Fotky, které hosté přiloží ve vzkazníku, se do limitu nepočítají.
+
 Vlastní doména 2. řádu (např. jana-a-petr.cz) je součástí balíčku PREMIUM. ${DOMAIN_NOTE}
 
 ### Volitelné doplňky (k jakémukoli balíčku)
 
 ${addons}
 
-Vzkazník s možností přiložit fotku je spuštěný u balíčků STANDARD a PREMIUM (BASIC: jen text). Funkce označené na webu jako „připravujeme“ ještě nejsou spuštěné.
+Vzkazník s možností přiložit fotky (až 3 ke vzkazu) je spuštěný u všech balíčků včetně BASIC. Funkce označené na webu jako „připravujeme“ ještě nejsou spuštěné.
 
 Svatební web před svatbou s digitálními pozvánkami stojí jednorázově 690 Kč, do 31. 3. 2027 platí zaváděcí cena 490 Kč. Běží až do 1 měsíce po svatbě a po svatbě se z něj může stát digitální svatební album.
 
@@ -61,7 +63,8 @@ Páry, které mají web před svatbou, dostanou na album slevu 15 % (nabídka pl
 - Pozvánka odkazuje na samostatný web pro hosty: program s časy a místy, odkazy na mapu, ubytování, doprava, parkování, dress code, kontakty.
 - 12 šablon pozvánek, optimalizováno pro mobil, odkazy se posílají např. přes WhatsApp nebo SMS.
 - Pozvánky jsou součástí svatebního webu před svatbou za 690 Kč jednorázově (zaváděcí cena 490 Kč do 31. 3. 2027). V balíčku s albem: BASIC + pozvánky 1 890 Kč, STANDARD + pozvánky 2 790 Kč, u PREMIUM jsou v ceně. Po svatbě se na stejné adrese může zobrazit digitální svatební album.
-- Podrobnosti: [Digitální svatební pozvánka](${SITE_URL}/digitalni-svatebni-pozvanka), ukázky šablon: [${SITE_URL}/pozvanky-ukazka](${SITE_URL}/pozvanky-ukazka)
+- Podrobnosti: [Digitální svatební pozvánka](${SITE_URL}/digitalni-svatebni-pozvanka), ukázky šablon: [${SITE_URL}/pozvanky-ukazka](${SITE_URL}/pozvanky-ukazka), ukázkový web pro hosty (smyšlený pár): [${SITE_URL}/web-ukazka](${SITE_URL}/web-ukazka), ukázková osobní pozvánka: [${SITE_URL}/web-ukazka/pozvanka](${SITE_URL}/web-ukazka/pozvanka)
+- Návod ke správě alba, webu pro hosty a pozvánek: [${SITE_URL}/navod](${SITE_URL}/navod)
 
 ## Časté dotazy (výběr)
 
@@ -73,6 +76,7 @@ ${faq}
 - [Ceník](${SITE_URL}/cenik): balíčky BASIC, STANDARD, PREMIUM, hosting a srovnání
 - [Časté dotazy](${SITE_URL}/faq): všechny odpovědi na otázky o ceně, hostingu, soukromí a platbě
 - [Digitální svatební pozvánka](${SITE_URL}/digitalni-svatebni-pozvanka): online svatební oznámení a pozvánky s potvrzením účasti pro každého hosta zvlášť
+- [Návod](${SITE_URL}/navod): jak spravovat album, web pro hosty a pozvánky krok za krokem (přihlášení PINem, nahrání fotek, zveřejnění alba, rozeslání pozvánek)
 - [Pro fotografy](${SITE_URL}/pro-fotografy): partnerský program pro svatební fotografy a místa konání (spuštěný, přihláška na stránce)
 - [Články](${SITE_URL}/clanky): praktické články o digitálním svatebním albu (cena, sdílení fotek s hosty, vzkazník a QR kód, digitální vs. tištěné album, jak vybrat)
 

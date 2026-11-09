@@ -246,6 +246,17 @@ export default function CenikPage() {
             </a>
             .
           </p>
+          <p className="text-center text-charcoal/65 text-sm mt-3 max-w-xl mx-auto">
+            Web pro hosty a pozvánky:{' '}
+            <a href={`${SITE_URL}/web-ukazka`} className="text-wine underline underline-offset-2 hover:text-wine/70">ukázkový web</a>
+            {' · '}
+            <a href={`${SITE_URL}/web-ukazka/pozvanka`} className="text-wine underline underline-offset-2 hover:text-wine/70">ukázková pozvánka</a>
+            {' · '}
+            <Link href="/navod" className="text-wine underline underline-offset-2 hover:text-wine/70">návod ke správě</Link>
+          </p>
+          <p className="text-center text-charcoal/50 text-xs mt-2 max-w-xl mx-auto">
+            Limit fotek platí pro fotky v albu. Fotky, které přidají hosté ve vzkazníku, jsou navíc a do limitu se nepočítají.
+          </p>
           <p className="text-center text-charcoal/50 text-xs mt-4 max-w-xl mx-auto">
             {PRICE_NOTE} Platba převodem nebo kartou. Funkce označené „připravujeme“ ještě nejsou
             spuštěné.

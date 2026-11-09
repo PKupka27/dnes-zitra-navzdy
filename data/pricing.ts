@@ -2,6 +2,8 @@ import { HOSTING } from '@/lib/hosting';
 
 /**
  * Data ceníku pro stránku /cenik a /llms.txt (ceny a fakta shodné s úvodní stránkou a lib/hosting.ts).
+ * Limit fotek (maxPhotos) = fotky alba, shodně s wedding-be PackageType (200 / 300 / 500).
+ * Fotky, které hosté přiloží ve vzkazníku, se do limitu nepočítají.
  * Funkce s `soon: true` ještě nejsou spuštěné → na webu se zobrazují jako „připravujeme“.
  */
 export interface PlanFeature {
@@ -29,15 +31,15 @@ export const PRICING_PLANS: PricingPlan[] = [
     name: 'BASIC',
     subtitle: 'Komorní akce',
     price: 1490,
-    maxPhotos: 300,
+    maxPhotos: 200,
     hosting: HOSTING.basic,
     description: 'Menší rodinné oslavy, komorní obřady nebo portrétní fotosezení.',
     features: [
-      { text: 'Až 300 fotek (max. 3 MB / fotka)' },
+      { text: 'Až 200 fotek v albu (max. 3 MB / fotka)' },
       { text: `Hosting ${HOSTING.basic}` },
       { text: 'Kategorizace fotek do záložek' },
       { text: 'Lajkování fotek srdíčky' },
-      { text: 'Textový vzkazník pro hosty' },
+      { text: 'Vzkazník pro hosty s možností přiložit fotky' },
       { text: 'Sdílení přes volně přístupný odkaz' },
     ],
     highlighted: false,
@@ -47,14 +49,14 @@ export const PRICING_PLANS: PricingPlan[] = [
     name: 'STANDARD',
     subtitle: 'Zlatý střed',
     price: 2490,
-    maxPhotos: 600,
+    maxPhotos: 300,
     hosting: HOSTING.standard,
     description: 'Standardní svatby, rodinná setkání a běžné firemní akce.',
     features: [
-      { text: 'Až 600 fotek (max. 3 MB / fotka)' },
+      { text: 'Až 300 fotek v albu (max. 3 MB / fotka)' },
       { text: `Hosting ${HOSTING.standard}` },
       { text: 'Ochrana galerie heslem' },
-      { text: 'Vzkazník s možností přiložit fotku' },
+      { text: 'Vzkazník s možností přiložit fotky' },
       { text: 'Lajkování fotek' },
       { text: 'Výběr ze všech šablon a barev' },
     ],
@@ -65,11 +67,11 @@ export const PRICING_PLANS: PricingPlan[] = [
     name: 'PREMIUM',
     subtitle: 'All-Inclusive',
     price: 4990,
-    maxPhotos: 1000,
+    maxPhotos: 500,
     hosting: HOSTING.premium,
     description: 'Velké celodenní svatby, konference a náročné akce s velkým množstvím hostů.',
     features: [
-      { text: 'Až 1 000 fotek (max. 3 MB / fotka)' },
+      { text: 'Až 500 fotek v albu (max. 3 MB / fotka)' },
       { text: `Hosting ${HOSTING.premium}` },
       { text: 'Vlastní doména 2. řádu (např. jana-a-petr.cz) — zařídíme ji za vás' },
       { text: 'Harmonogram / časová osa akce' },
@@ -101,13 +103,13 @@ export interface CompareRow {
 }
 
 export const COMPARE_ROWS: CompareRow[] = [
-  { feature: 'Max. počet fotek', basic: '300', standard: '600', premium: '1 000' },
+  { feature: 'Max. počet fotek v albu', basic: '200', standard: '300', premium: '500' },
   { feature: 'Max. velikost fotky', basic: '3 MB', standard: '3 MB', premium: '3 MB' },
   { feature: 'Hosting', basic: HOSTING.basic, standard: HOSTING.standard, premium: HOSTING.premium },
   { feature: 'Kategorizace (záložky)', basic: true, standard: true, premium: true },
   { feature: 'Odkaz na web / fotografa', basic: true, standard: true, premium: true },
   { feature: 'Lajkování fotek', basic: true, standard: true, premium: true },
-  { feature: 'Vzkazník', basic: 'Jen text', standard: 'Text + foto', premium: 'Text + foto' },
+  { feature: 'Vzkazník (fotky hostů mimo limit)', basic: 'Text + foto', standard: 'Text + foto', premium: 'Text + foto' },
   { feature: 'Ochrana heslem', basic: false, standard: true, premium: true },
   { feature: 'Kombinace šablon na míru', basic: false, standard: false, premium: true },
   { feature: 'Prioritní podpora', basic: false, standard: false, premium: true },

@@ -35,6 +35,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${SITE_URL}/navod`,
+      lastModified: PAGE_LASTMOD.navod,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
       url: `${SITE_URL}/pro-fotografy`,
       lastModified: PAGE_LASTMOD.proFotografy,
       changeFrequency: 'monthly',
