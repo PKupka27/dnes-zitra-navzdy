@@ -29,7 +29,17 @@ interface FormData {
   extraNote: string;
 }
 
-type CodeInfo = { code: string; partnerName: string; discountPercent: number; discountedPrices: Record<string, number> };
+type CodeInfo = {
+  code: string; partnerName: string; discountPercent: number; discountedPrices: Record<string, number>;
+  /** fotograf | misto | jine (starší BE pole nemá) */
+  partnerType?: string;
+  /** veřejný web / Instagram partnera, nebo null */
+  partnerUrl?: string | null;
+};
+
+const PARTNER_KIND: Record<string, string> = { fotograf: 'Kód fotografa', misto: 'Kód místa konání' };
+/** Jen http(s) odkazy (BE je už čistí, tady pro jistotu). */
+const safeUrl = (u?: string | null) => (u && /^https?:\/\/[^\s"'<>]+$/i.test(u) ? u : null);
 type CodeCheck = { state: 'idle' | 'checking' | 'invalid' | 'error' } | { state: 'ok'; info: CodeInfo };
 
 const ORDER_OPTIONS = orderOptions();
@@ -230,7 +240,7 @@ export default function ContactForm() {
               <div className="text-left bg-cream rounded-2xl p-6 border border-wine/10 max-w-md mx-auto">
                 <h3 className="font-serif text-xl text-charcoal mb-3">Co bude dál</h3>
                 <ol className="space-y-3 text-sm text-charcoal/70 leading-relaxed list-decimal list-inside">
-                  <li>Ozveme se vám, potvrdíme balíček, šablonu a termín.</li>
+                  <li>Ozveme se vám, potvrdíme balíček, šablonu a termín a pošleme e-mailem fakturu. Zaplatíte ji bankovním převodem.</li>
                   {data.flow === 'sam' ? (
                     <li>
                       Založíme vám album a pošleme odkaz a PIN — fotky si do něj nahrajete a seřadíte
@@ -559,7 +569,14 @@ export default function ContactForm() {
                 )}
                 {codeCheck.state === 'ok' && (
                   <span className="text-wine">
-                    Kód {codeCheck.info.code} platí, sleva {codeCheck.info.discountPercent} %
+                    {PARTNER_KIND[codeCheck.info.partnerType ?? ''] ?? 'Kód partnera'}{' '}
+                    {safeUrl(codeCheck.info.partnerUrl) ? (
+                      <a href={safeUrl(codeCheck.info.partnerUrl)!} target="_blank" rel="noopener noreferrer nofollow"
+                        className="font-medium underline underline-offset-2 hover:text-wine/70">{codeCheck.info.partnerName}</a>
+                    ) : (
+                      <span className="font-medium">{codeCheck.info.partnerName}</span>
+                    )}{' '}
+                    – sleva {codeCheck.info.discountPercent} %
                     {selectedPlan && codeCheck.info.discountedPrices[selectedPlan.id] !== undefined && (
                       <>
                         {' '}— {selectedPlan.label}:{' '}

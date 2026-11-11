@@ -25,7 +25,7 @@ export default function ObchodniPodminkyPage() {
         {
           title: 'Objednávka a uzavření smlouvy',
           paragraphs: [
-            'Objednávku lze učinit formulářem na webu nebo e-mailem. Smlouva je uzavřena potvrzením objednávky ze strany prodávajícího a úhradou zálohy.',
+            'Objednávku lze učinit formulářem na webu nebo e-mailem. Objednávka odeslaná formulářem je nezávazná. Smlouva je uzavřena potvrzením objednávky ze strany prodávajícího e-mailem.',
             'Kupující předá fotografie (např. odkazem na Google Drive nebo Úschovnu, případně kontaktem na fotografa). Prodávající album připraví do 3 pracovních dnů od doručení kompletních podkladů a předá jej ke schválení. V ceně je jedno kolo korektur.',
           ],
         },
@@ -33,7 +33,7 @@ export default function ObchodniPodminkyPage() {
           title: 'Cena a platba',
           paragraphs: [
             `Ceny balíčků jsou uvedeny v ceníku na webu. ${PRICE_NOTE}`,
-            'Po potvrzení objednávky vystavíme zálohovou fakturu na 50 % ceny se splatností 7 dní. Zbývajících 50 % kupující uhradí po schválení finální verze alba. Platit lze bankovním převodem nebo kartou.',
+            'Po potvrzení objednávky vystaví prodávající fakturu na celou cenu a zašle ji kupujícímu e-mailem. Splatnost faktury je 7 dní. Platí se bankovním převodem na účet uvedený na faktuře. Platbu kartou prodávající zatím nenabízí.',
             `Doba hostingu v ceně: BASIC ${HOSTING.basic}, STANDARD ${HOSTING.standard}, PREMIUM ${HOSTING.premium}. Po skončení hostingu: ${HOSTING_AFTER_END}`,
           ],
         },
@@ -42,7 +42,7 @@ export default function ObchodniPodminkyPage() {
           paragraphs: [
             'Spotřebitel může od smlouvy odstoupit bez udání důvodu do 14 dnů ode dne jejího uzavření, a to oznámením na e-mail prodávajícího.',
             'Pokud spotřebitel výslovně požádá, aby prodávající začal album připravovat před uplynutím lhůty, a služba je poté zcela poskytnuta, právo na odstoupení zaniká (§ 1837 písm. a) občanského zákoníku). Při odstoupení během přípravy uhradí spotřebitel poměrnou část ceny za již poskytnuté plnění.',
-            'Platby vrátíme do 14 dnů od odstoupení stejným způsobem, jakým byly přijaty.',
+            'Přijaté platby vrátíme do 14 dnů od odstoupení bankovním převodem na účet, ze kterého byly zaplaceny, pokud se s kupujícím nedohodneme jinak.',
           ],
         },
         {

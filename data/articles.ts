@@ -98,7 +98,7 @@ export const ARTICLES: Article[] = [
         heading: 'Jak album vzniká a jak dlouho trvá',
         paragraphs: [
           'Vyberete balíček a styl a pošlete nám fotky, třeba přes Google Drive nebo Úschovnu.cz. Můžete nám také dát kontakt na fotografa a my si fotky vyžádáme sami. Album sestavíme do tří pracovních dnů od doručení fotek a pošleme ho ke schválení. Jedno kolo korektur je v ceně.',
-          'Platba probíhá ve dvou krocích: po potvrzení objednávky zašleme zálohovou fakturu na 50 % ceny a zbylých 50 % doplatíte po schválení finální verze. Platit lze bankovním převodem i kartou. Odpovědi na další praktické otázky shrnuje stránka [časté dotazy k digitálnímu albu](/faq).',
+          'Platba je jednoduchá: objednávka přes formulář je nezávazná, po jejím potvrzení vám pošleme e-mailem fakturu na celou částku se splatností 7 dní a zaplatíte ji bankovním převodem. Platbu kartou zatím nenabízíme. Odpovědi na další praktické otázky shrnuje stránka [časté dotazy k digitálnímu albu](/faq).',
         ],
       },
     ],
