@@ -243,14 +243,15 @@ export default function ContactForm() {
                   <li>Ozveme se vám, potvrdíme balíček, šablonu a termín a pošleme e-mailem fakturu. Zaplatíte ji bankovním převodem.</li>
                   {data.flow === 'sam' ? (
                     <li>
-                      Založíme vám album a pošleme odkaz a PIN — fotky si do něj nahrajete a seřadíte
-                      sami.
+                      Po připsání platby vám založíme album a pošleme odkaz a PIN — fotky si do něj
+                      nahrajete a seřadíte sami.
                     </li>
                   ) : (
                     <li>
                       Pošlete nám fotky (odkaz z Úschovny, WeTransferu nebo Google Drive
                       {data.photosLink.trim() ? ' — ten jste už vyplnili' : ', stačí odpovědět na náš email'}
-                      ). Album sestavíme do 3 pracovních dnů od doručení fotek.
+                      ). Album sestavíme do 3 pracovních dnů od připsání platby a doručení fotek.
+                      Přístup (PIN) vám předáme až po připsání platby.
                     </li>
                   )}
                   <li>Album vám před zveřejněním ukážeme ke schválení a pošleme odkaz ke sdílení.</li>
@@ -415,7 +416,7 @@ export default function ContactForm() {
                     {
                       value: 'sam',
                       title: 'Udělám si album sám',
-                      text: 'Dostanete odkaz a PIN, fotky nahrajete a seřadíte sami.',
+                      text: 'Po připsání platby dostanete odkaz a PIN, fotky nahrajete a seřadíte sami.',
                     },
                     {
                       value: 'na-klic',

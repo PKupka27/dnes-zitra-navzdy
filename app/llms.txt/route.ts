@@ -25,7 +25,7 @@ function buildLlmsTxt(): string {
 
   return `# Živá fotokniha — Dnes. Zítra. Navždy.
 
-> Živá fotokniha je digitální svatební album na klíč: interaktivní galerie fotek ze svatby v kategoriích, vzkazník pro hosty, lajkování fotek a sdílení jedním odkazem. Album sestavíme za novomanžele do 3 pracovních dnů od doručení fotek. Služba je určena českým párům, web je v češtině.
+> Živá fotokniha je digitální svatební album na klíč: interaktivní galerie fotek ze svatby v kategoriích, vzkazník pro hosty, lajkování fotek a sdílení jedním odkazem. Objednávka je nezávazná; po potvrzení posíláme fakturu na celou částku se splatností 7 dní, platí se bankovním převodem. Přístup (PIN ke správě alba, webu pro hosty nebo pozvánek) předáme až po připsání platby. Album sestavíme do 3 pracovních dnů od připsání platby a doručení fotek. Služba je určena českým párům, web je v češtině.
 
 ## Balíčky a ceny
 
