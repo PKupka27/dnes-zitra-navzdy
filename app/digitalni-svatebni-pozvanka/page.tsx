@@ -61,7 +61,7 @@ const features: { Icon: LucideIcon; title: string; text: string }[] = [
 ];
 
 const steps = [
-  'Napíšete nám, my vám pošleme odkaz do správy a PIN.',
+  'Objednáte, zaplatíte fakturu převodem a po připsání platby dostanete odkaz do správy a PIN.',
   'Vyplníte program, místa a praktické informace a vyberete vzhled pozvánky.',
   'Zadáte hosty: oslovení, počet osob, případně e-mail. Každý dostane vlastní odkaz.',
   'Odkazy rozešlete zprávou. Odpovědi uvidíte ve správě a můžete si je stáhnout do Excelu.',

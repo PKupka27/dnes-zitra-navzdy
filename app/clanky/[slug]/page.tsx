@@ -181,7 +181,7 @@ export default async function ArticlePage({ params }: PageProps) {
               Chcete vlastní digitální svatební album?
             </h2>
             <p className="text-charcoal/60 text-sm md:text-base max-w-xl mx-auto mb-6 leading-relaxed">
-              Pošlete nám fotky a my album sestavíme do 3 pracovních dnů od jejich doručení. Ceny a
+              Pošlete nám fotky a my album sestavíme do 3 pracovních dnů od připsání platby a doručení fotek. Ceny a
               rozdíly mezi balíčky najdete v{' '}
               <Link href="/cenik" className={linkClass}>
                 ceníku digitálního svatebního alba

@@ -29,7 +29,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: 'Jak dlouho trvá vytvoření digitálního alba?',
     llms: true,
     answer:
-      'Do 3 pracovních dnů od doručení fotek. Stačí nám poslat odkaz na Google Drive nebo Úschovna.cz — nebo dejte kontakt na fotografa a my si fotky vyžádáme sami. Po dokončení dostanete album ke schválení a jedno kolo korektur je v ceně.',
+      'Do 3 pracovních dnů od připsání platby a doručení fotek. Stačí nám poslat odkaz na Google Drive nebo Úschovna.cz — nebo dejte kontakt na fotografa a my si fotky vyžádáme sami. Po dokončení dostanete album ke schválení a jedno kolo korektur je v ceně.',
   },
   {
     question: 'Jak dlouho bude album online?',
@@ -54,7 +54,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: 'Jak probíhá platba?',
     llms: true,
     answer:
-      'Objednávka přes formulář je nezávazná. Ozveme se vám, potvrdíme balíček a pošleme vám e-mailem fakturu na celou částku se splatností 7 dní. Zaplatíte ji bankovním převodem. Platbu kartou zatím nenabízíme.',
+      'Objednávka přes formulář je nezávazná. Ozveme se vám, potvrdíme balíček a pošleme vám e-mailem fakturu na celou částku se splatností 7 dní. Zaplatíte ji bankovním převodem. Přístup (PIN ke správě alba, webu pro hosty nebo pozvánek) vám předáme až po připsání platby. Platbu kartou zatím nenabízíme.',
   },
   {
     question: 'Lze objednat i tisk fyzické fotoknihy?',

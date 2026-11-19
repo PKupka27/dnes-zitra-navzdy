@@ -1,4 +1,3 @@
-import { Heart } from 'lucide-react';
 import LogoDZN from '@/components/LogoDZN';
 import CheappsCredit from '@/components/CheappsCredit';
 import NewsletterSignup from '@/components/NewsletterSignup';
@@ -75,10 +74,6 @@ export default function Footer() {
             vyhrazena.
           </p>
           <div className="flex items-center gap-4">
-            <p className="flex items-center gap-1.5">
-              Vytvořeno s{' '}
-              <Heart className="w-3 h-3 text-wine fill-wine" aria-hidden="true" /> pro české páry
-            </p>
             <CheappsCredit />
           </div>
         </div>

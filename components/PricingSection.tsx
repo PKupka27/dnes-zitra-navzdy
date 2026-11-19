@@ -216,7 +216,7 @@ export default function PricingSection() {
         </div>
 
         <p className="text-center text-charcoal/38 text-xs mt-8 max-w-lg mx-auto">
-          {PRICE_NOTE} Platba bankovním převodem na základě faktury, kterou vám pošleme e-mailem.
+          {PRICE_NOTE} Platba bankovním převodem na základě faktury, kterou vám pošleme e-mailem. Přístup (PIN) vám předáme až po připsání platby.
         </p>
         <p className="text-center text-charcoal/38 text-xs mt-2 max-w-lg mx-auto">{DOMAIN_NOTE}</p>
 

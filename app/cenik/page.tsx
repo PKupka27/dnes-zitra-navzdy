@@ -258,7 +258,7 @@ export default function CenikPage() {
             Limit fotek platí pro fotky v albu. Fotky, které přidají hosté ve vzkazníku, jsou navíc a do limitu se nepočítají.
           </p>
           <p className="text-center text-charcoal/50 text-xs mt-4 max-w-xl mx-auto">
-            {PRICE_NOTE} Platba bankovním převodem na základě faktury, kterou vám pošleme e-mailem. Funkce označené „připravujeme“ ještě nejsou
+            {PRICE_NOTE} Platba bankovním převodem na základě faktury, kterou vám pošleme e-mailem. Přístup (PIN) vám předáme až po připsání platby. Funkce označené „připravujeme“ ještě nejsou
             spuštěné.
           </p>
           <p className="text-center text-charcoal/50 text-xs mt-2 max-w-xl mx-auto">{DOMAIN_NOTE}</p>

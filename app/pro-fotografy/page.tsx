@@ -43,7 +43,7 @@ const ideas: Idea[] = [
   {
     Icon: Gift,
     title: 'Hotové album pro vaše páry',
-    text: 'Interaktivní album s fotkami, příběhem dne a vzkazy hostů na jednom odkazu. Pár si ho poskládá sám, nebo nám pošle fotky a uděláme ho na klíč do 3 pracovních dnů.',
+    text: 'Interaktivní album s fotkami, příběhem dne a vzkazy hostů na jednom odkazu. Pár si ho poskládá sám, nebo nám pošle fotky a uděláme ho na klíč do 3 pracovních dnů od připsání platby a doručení fotek.',
   },
 ];
 

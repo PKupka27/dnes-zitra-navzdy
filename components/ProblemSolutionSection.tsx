@@ -14,7 +14,7 @@ const solutions = [
   'Sdílíte jedním odkazem — vidí ji svatebčané odkudkoliv',
   'Hned po svatbě sdílíte a vidíte reakce hostů v reálném čase',
   'Hudební podkres, časová osa, interaktivní galerie',
-  'Hotovo do 3 pracovních dnů, korektura zdarma',
+  'Hotovo do 3 pracovních dnů od připsání platby, korektura zdarma',
 ];
 
 export default function ProblemSolutionSection() {

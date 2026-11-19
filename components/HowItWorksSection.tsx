@@ -23,8 +23,8 @@ const steps: Step[] = [
     Icon: Wand2,
     title: 'My postavíme váš web na klíč',
     description:
-      'Náš tým sestaví krásný interaktivní příběh vašeho dne — časová osa, galerie, váš příběh. Do 3 pracovních dnů máte výsledek ke schválení.',
-    detail: '≤ 3 pracovní dny · 1 kolo korektur zdarma',
+      'Náš tým sestaví krásný interaktivní příběh vašeho dne — časová osa, galerie, váš příběh. Do 3 pracovních dnů od připsání platby a doručení fotek máte výsledek ke schválení.',
+    detail: '≤ 3 pracovní dny od připsání platby · 1 kolo korektur zdarma',
   },
   {
     number: '03',

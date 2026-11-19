@@ -97,8 +97,8 @@ export const ARTICLES: Article[] = [
       {
         heading: 'Jak album vzniká a jak dlouho trvá',
         paragraphs: [
-          'Vyberete balíček a styl a pošlete nám fotky, třeba přes Google Drive nebo Úschovnu.cz. Můžete nám také dát kontakt na fotografa a my si fotky vyžádáme sami. Album sestavíme do tří pracovních dnů od doručení fotek a pošleme ho ke schválení. Jedno kolo korektur je v ceně.',
-          'Platba je jednoduchá: objednávka přes formulář je nezávazná, po jejím potvrzení vám pošleme e-mailem fakturu na celou částku se splatností 7 dní a zaplatíte ji bankovním převodem. Platbu kartou zatím nenabízíme. Odpovědi na další praktické otázky shrnuje stránka [časté dotazy k digitálnímu albu](/faq).',
+          'Vyberete balíček a styl a pošlete nám fotky, třeba přes Google Drive nebo Úschovnu.cz. Můžete nám také dát kontakt na fotografa a my si fotky vyžádáme sami. Album sestavíme do tří pracovních dnů od připsání platby a doručení fotek a pošleme ho ke schválení. Jedno kolo korektur je v ceně.',
+          'Platba je jednoduchá: objednávka přes formulář je nezávazná, po jejím potvrzení vám pošleme e-mailem fakturu na celou částku se splatností 7 dní a zaplatíte ji bankovním převodem. Přístup (PIN ke správě alba, webu pro hosty nebo pozvánek) vám předáme až po připsání platby. Platbu kartou zatím nenabízíme. Odpovědi na další praktické otázky shrnuje stránka [časté dotazy k digitálnímu albu](/faq).',
         ],
       },
     ],
@@ -109,7 +109,7 @@ export const ARTICLES: Article[] = [
       },
       {
         question: 'Jak rychle bude album hotové?',
-        answer: 'Do 3 pracovních dnů od doručení fotek. Poté ho dostanete ke schválení a jedno kolo korektur je v ceně.',
+        answer: 'Do 3 pracovních dnů od připsání platby a doručení fotek. Poté ho dostanete ke schválení a jedno kolo korektur je v ceně.',
       },
       {
         question: 'Co se stane s albem po skončení hostingu?',
@@ -160,7 +160,7 @@ export const ARTICLES: Article[] = [
         heading: 'Důležité upřesnění: QR kód není samostatná funkce alba',
         paragraphs: [
           'Aby nedošlo k omylu: v nabídce Živé fotoknihy nenajdete QR kód jako zvláštní funkci. Album má svůj odkaz a QR kód si z něj můžete vytvořit sami v libovolném generátoru QR kódů (mnohé jsou zdarma), nebo ho za vás vytvoří vaše tiskárna či grafik.',
-          'Pamatujte také na časový sled. Album sestavujeme z hotových fotek, tedy po svatbě, do tří pracovních dnů od jejich doručení. QR kód na kartičkách přímo na svatbě by tedy zatím vedl na album, které ještě neexistuje. Nejlépe funguje na poděkováních, která rozesíláte po svatbě, nebo ve zprávě, kterou hostům pošlete s odkazem na hotové album.',
+          'Pamatujte také na časový sled. Album sestavujeme z hotových fotek, tedy po svatbě, do tří pracovních dnů od připsání platby a doručení fotek. QR kód na kartičkách přímo na svatbě by tedy zatím vedl na album, které ještě neexistuje. Nejlépe funguje na poděkováních, která rozesíláte po svatbě, nebo ve zprávě, kterou hostům pošlete s odkazem na hotové album.',
         ],
       },
       {
@@ -234,7 +234,7 @@ export const ARTICLES: Article[] = [
       {
         heading: 'Co je na digitálním albu skvělé',
         paragraphs: [
-          'Digitální album je vždy po ruce: v telefonu, v tabletu i v počítači. Přes jeden odkaz ho otevře celá rodina, ať je kdekoli. U nás je hotové do tří pracovních dnů od doručení fotek a jedno kolo korektur je v ceně, takže nemusíte týdny čekat na tiskárnu.',
+          'Digitální album je vždy po ruce: v telefonu, v tabletu i v počítači. Přes jeden odkaz ho otevře celá rodina, ať je kdekoli. U nás je hotové do tří pracovních dnů od připsání platby a doručení fotek a jedno kolo korektur je v ceně, takže nemusíte týdny čekat na tiskárnu.',
           'Díky vzkazníku a lajkování fotek je album živé: hosté se do něj mohou vracet a zanechávat přání. U balíčků STANDARD a PREMIUM navíc můžete album zamknout heslem a rozhodnout, kdo ho smí vidět.',
         ],
       },
@@ -322,7 +322,7 @@ export const ARTICLES: Article[] = [
         ],
         list: [
           'Pošlete nám fotky (Google Drive, Úschovna.cz, nebo dejte kontakt na fotografa).',
-          'Do tří pracovních dnů od doručení fotek dostanete album ke schválení, jedna korektura je v ceně.',
+          'Do tří pracovních dnů od připsání platby a doručení fotek dostanete album ke schválení, jedna korektura je v ceně.',
           'Odkaz rozešlete rodině a přátelům e-mailem, přes chat nebo ho přidejte do poděkování.',
           'Hosté kliknou, prohlížejí kategorie, lajkují fotky srdíčky a napíšou vzkaz do vzkazníku.',
         ],
@@ -402,7 +402,7 @@ export const ARTICLES: Article[] = [
         paragraphs: [
           `Cena je jednorázová a konečná. BASIC stojí ${formatPrice(basic.price)} (až ${basic.maxPhotos} fotek, hosting ${HOSTING.basic}), STANDARD ${formatPrice(standard.price)} (až ${standard.maxPhotos} fotek, hosting ${HOSTING.standard}, ochrana heslem) a PREMIUM ${formatPrice(premium.price)} (až ${premium.maxPhotos} fotek, hosting ${HOSTING.premium}, vlastní doména 2. řádu, kterou zařídíme za vás). Jedna fotka může mít nejvýše 3 MB.`,
           `Po skončení hostingu pošleme upozornění 30 dní předem. Můžete prodloužit (${HOSTING_EXTENSION}), nebo si stáhnout fotky v ZIP archivu. Bez prodloužení se album uzamkne a po 90 dnech trvale smaže. Album není indexované ve vyhledávačích.`,
-          'Album pro vás sestavíme do tří pracovních dnů od doručení fotek a jedno kolo korektur je v ceně. U všech balíčků mohou hosté přikládat fotky i do vzkazníku. Vše shrnuje [ceník digitálního svatebního alba](/cenik).',
+          'Album pro vás sestavíme do tří pracovních dnů od připsání platby a doručení fotek a jedno kolo korektur je v ceně. U všech balíčků mohou hosté přikládat fotky i do vzkazníku. Vše shrnuje [ceník digitálního svatebního alba](/cenik).',
         ],
       },
       {

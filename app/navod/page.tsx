@@ -36,7 +36,7 @@ const sections: Section[] = [
     id: 'prihlaseni',
     title: '1. Přihlášení do správy',
     steps: [
-      <>Po založení alba vám přijde e-mail s odkazem na album, odkazem na <strong>správu alba</strong> (adresa končí <code>/sprava</code>) a PINem.</>,
+      <>Po připsání platby vám založíme album a přijde e-mail s odkazem na album, odkazem na <strong>správu alba</strong> (adresa končí <code>/sprava</code>) a PINem.</>,
       <>Otevřete odkaz na správu a zadejte PIN. PIN si nechte pro sebe, hostům posílejte jen odkaz na album nebo pozvánky.</>,
       <>Ve správě jsou záložky <strong>Pozvánky</strong>, <strong>Web pro hosty</strong>, <strong>Fotky a uspořádání</strong>, <strong>Rámečky</strong>, <strong>Nastavení</strong>, <strong>Vzkazy</strong> a <strong>Poděkování za dary</strong>.</>,
       <>PIN jste ztratili? Napište nám, pošleme nový.</>,
