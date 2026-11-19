@@ -54,7 +54,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: 'Jak probíhá platba?',
     llms: true,
     answer:
-      'Po potvrzení objednávky zašleme zálohovou fakturu na 50 % ceny. Po schválení finální verze doplatíte zbývajících 50 %. Přijímáme bankovní převod i platbu kartou.',
+      'Objednávka přes formulář je nezávazná. Ozveme se vám, potvrdíme balíček a pošleme vám e-mailem fakturu na celou částku se splatností 7 dní. Zaplatíte ji bankovním převodem. Platbu kartou zatím nenabízíme.',
   },
   {
     question: 'Lze objednat i tisk fyzické fotoknihy?',
