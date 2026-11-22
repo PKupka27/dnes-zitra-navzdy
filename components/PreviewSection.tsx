@@ -1,4 +1,6 @@
 import Image from 'next/image';
+import { ExternalLink } from 'lucide-react';
+import { ALBUM_DEMO_URL } from '@/data/templates';
 
 const previews = [
   {
@@ -67,12 +69,13 @@ export default function PreviewSection() {
 
         <div className="text-center mt-10">
           <a
-            href="https://dneszitranavzdy.cz/album"
+            href={ALBUM_DEMO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-wine text-sm font-medium hover:text-wine-dark transition-colors duration-200 underline underline-offset-4 decoration-wine/40"
+            className="inline-flex items-center justify-center gap-2 bg-charcoal text-cream px-8 py-4 text-sm font-medium tracking-wide hover:bg-wine transition-all duration-300 rounded-sm shadow-md"
           >
-            Prohlédnout živé demo →
+            Prohlédnout živé demo
+            <ExternalLink className="w-4 h-4" aria-hidden="true" />
           </a>
         </div>
       </div>
