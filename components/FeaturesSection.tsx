@@ -1,4 +1,4 @@
-import { Gift, MessageCircle, Lock, Share2, PenTool, ImageIcon } from 'lucide-react';
+import { Gift, MessageCircle, CalendarHeart, Share2, PenTool, ImageIcon } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 interface Feature {
@@ -29,11 +29,10 @@ const features: Feature[] = [
       'Nechte svatebčany, aby vám zanechali vzkaz přímo v albu. Sbírejte přání, vzpomínky a slova na pamětnou.',
   },
   {
-    Icon: Lock,
-    title: 'Skrytý vzkaz k výročí',
-    soon: true,
+    Icon: CalendarHeart,
+    title: 'Vzkazy k výročí svatby',
     description:
-      'Připravujeme: hosté budou moci napsat tajný vzkaz, který se páru zobrazí přesně rok po svatbě. Spustíme až po bezpečném zapnutí připomínek e-mailem.',
+      'Rok po svatbě pošleme novomanželům e-mail a na stránce výročí mohou hosté 30 dní psát vzkazy a přidávat fotky. Soukromý vzkaz uvidí jen pár, veřejný se ostatním ukáže až po jeho schválení. Hosté o připomínku požádají e-mailem ve vzkazníku. U balíčku BASIC jen tehdy, když prodloužíte hosting.',
   },
   {
     Icon: PenTool,

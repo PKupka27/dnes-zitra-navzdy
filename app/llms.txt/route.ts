@@ -43,6 +43,8 @@ ${addons}
 
 Vzkazník s možností přiložit fotky (až 3 ke vzkazu) je spuštěný u všech balíčků včetně BASIC. Funkce označené na webu jako „připravujeme“ ještě nejsou spuštěné.
 
+Výročí svatby: rok po svatbě dostanou novomanželé e-mail, hosté, kteří o to požádali e-mailem ve vzkazníku, dostanou připomínku a pozvánku na stránku výročí. Tam mohou 30 dní psát vzkazy a přidávat fotky. Soukromé vzkazy vidí jen pár, veřejné až po jeho schválení. U balíčku BASIC se výroční e-maily posílají jen, když je hosting prodloužený i na výročí.
+
 Svatební web před svatbou s digitálními pozvánkami stojí jednorázově 690 Kč, do 31. 3. 2027 platí zaváděcí cena 490 Kč. Běží až do 1 měsíce po svatbě a po svatbě se z něj může stát digitální svatební album.
 
 Balíčky album + pozvánky (web před svatbou a po svatbě album na stejné adrese): BASIC + pozvánky 1 890 Kč, STANDARD + pozvánky 2 790 Kč, PREMIUM 4 990 Kč (pozvánky už v ceně).
