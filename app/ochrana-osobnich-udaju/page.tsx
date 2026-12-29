@@ -42,12 +42,13 @@ export default function OchranaOsobnichUdajuPage() {
           paragraphs: [
             'Album obsahuje fotografie předané párem a vzkazy, jména a fotky, které do vzkazníku vloží hosté. Za obsah alba odpovídá pár. Lajky u fotek ukládáme anonymně (bez IP adresy). Host může požádat o odstranění svého vzkazu nebo fotky u páru nebo na našem e-mailu.',
             'Pozvánky a potvrzení účasti: oslovení, případně e-mail hosta a odpověď (kdo přijde, jména, výběr jídla, dieta nebo alergie, vzkaz). Údaje zadává pár a hosté, slouží jen k přípravě svatby. Mažeme je 30 dní po dni svatby; fotky a vzkazy v albu se řídí dobou hostingu alba.',
+            'Výročí svatby, skryté vzkazy a novinky od páru: pokud host ve vzkazníku nebo na stránce výročí výslovně požádá o připomenutí výročí e-mailem, ukládáme jeho e-mailovou adresu, text uděleného souhlasu a čas potvrzení (dvojité potvrzení – double opt-in, právní základ čl. 6 odst. 1 písm. a) GDPR a § 7 zákona č. 480/2004 Sb.). IP adresu ani prohlížeč u odběru neukládáme a e-mail není provázán s konkrétním vzkazem. Odhlásit se lze jedním kliknutím v každém e-mailu. Skryté vzkazy ze svatby (odemčené novomanželům v den výročí), výroční příspěvky hostů a novinky od páru (kronika) včetně případných fotografií jsou součástí alba.',
           ],
         },
         {
           title: 'Doba uložení',
           paragraphs: [
-            'Poptávky, které nevedly k objednávce, uchováváme 12 měsíců. Účetní doklady 10 let. Album, fotky a vzkazy po dobu hostingu; po jeho skončení se album uzamkne a po 90 dnech jej trvale smažeme.',
+            'Poptávky, které nevedly k objednávce, uchováváme 12 měsíců. Účetní doklady 10 let. Album, fotky, vzkazy, skryté vzkazy, výroční příspěvky a novinky od páru uchováváme po dobu hostingu; po jeho skončení se album uzamkne a po 90 dnech jej trvale smažeme (včetně všech přihlášených e-mailů k výročí). Nepotvrzené e-mailové přihlášky k výročí se bez potvrzení do 7 dnů nepoužijí a odhlášené adresy nadále neoslovujeme.',
           ],
         },
         {
