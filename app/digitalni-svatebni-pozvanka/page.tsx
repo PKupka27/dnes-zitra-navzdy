@@ -149,6 +149,9 @@ export default function DigitalniPozvankaPage() {
               <Link href="/pozvanka-ukazka" className="rounded-full bg-wine px-7 py-3 text-sm font-medium text-white hover:bg-wine-dark transition-colors">
                 Pozvánka v obálce s pečetí
               </Link>
+              <Link href="/pozvanka-ukazka-skrin" className="rounded-full border border-wine/30 px-7 py-3 text-sm font-medium text-wine hover:bg-white transition-colors">
+                Pozvánka ve starožitné skříni
+              </Link>
               <a href={DEMO_URL} className="rounded-full border border-wine/30 px-7 py-3 text-sm font-medium text-wine hover:bg-white transition-colors">
                 Prohlédnout šablony pozvánek
               </a>
@@ -166,11 +169,11 @@ export default function DigitalniPozvankaPage() {
 
           <section id="ukazky-pozvanek" aria-labelledby="ukazky-pozvanek-heading" className="mb-16">
             <h2 id="ukazky-pozvanek-heading" className="font-serif text-2xl md:text-3xl text-charcoal text-center mb-8">Ukázky pozvánek</h2>
-            <ul className="grid md:grid-cols-[1.4fr_1fr] gap-6" role="list">
-              <li className="md:row-span-2">
+            <ul className="grid md:grid-cols-2 gap-6" role="list">
+              <li>
                 <Link href="/pozvanka-ukazka" className="group flex h-full flex-col overflow-hidden rounded-2xl border border-wine/10 bg-white shadow-sm hover:shadow-md transition-shadow">
                   <Image
-                    src="/pozvanka-obalka-nahled.webp"
+                    src="/pozvanka-obalka-nahled-v2.webp"
                     alt="Šalvějově zelená obálka s pečetí a otevřená pozvánka Kláry a Ondřeje"
                     width={1000}
                     height={800}
@@ -181,6 +184,24 @@ export default function DigitalniPozvankaPage() {
                   <div className="p-5">
                     <h3 className="font-serif text-xl text-charcoal">Pozvánka v obálce s pečetí</h3>
                     <p className="mt-1 text-sm text-charcoal/65">Klepněte na pečeť a obálka se otevře. Barvu obálky si můžete přepnout.</p>
+                    <span className="mt-3 inline-block text-sm text-wine group-hover:underline">Otevřít ukázku →</span>
+                  </div>
+                </Link>
+              </li>
+              <li>
+                <Link href="/pozvanka-ukazka-skrin" className="group flex h-full flex-col overflow-hidden rounded-2xl border border-wine/10 bg-white shadow-sm hover:shadow-md transition-shadow">
+                  <Image
+                    src="/pozvanka-skrin-nahled.webp"
+                    alt="Starožitná dřevěná skříň zavřená a otevřená s pozvánkou Kláry a Ondřeje"
+                    width={1000}
+                    height={800}
+                    sizes="(min-width: 768px) 520px, 100vw"
+                    className="h-72 sm:h-80 w-full bg-[#e8e4d6] object-contain"
+                    priority
+                  />
+                  <div className="p-5">
+                    <h3 className="font-serif text-xl text-charcoal">Pozvánka ve starožitné skříni</h3>
+                    <p className="mt-1 text-sm text-charcoal/65">Klepněte na klíček a dvířka dřevěné skříně se otevřou.</p>
                     <span className="mt-3 inline-block text-sm text-wine group-hover:underline">Otevřít ukázku →</span>
                   </div>
                 </Link>

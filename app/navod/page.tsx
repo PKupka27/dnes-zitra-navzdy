@@ -137,6 +137,9 @@ export default function NavodPage() {
               <Link href="/pozvanka-ukazka" className="rounded-full border border-wine/30 px-7 py-3 text-sm font-medium text-wine hover:bg-white transition-colors">
                 Pozvánka v obálce s pečetí
               </Link>
+              <Link href="/pozvanka-ukazka-skrin" className="rounded-full border border-wine/30 px-7 py-3 text-sm font-medium text-wine hover:bg-white transition-colors">
+                Pozvánka ve starožitné skříni
+              </Link>
               <a href={DEMO_INVITATION_URL} className="rounded-full border border-wine/30 px-7 py-3 text-sm font-medium text-wine hover:bg-white transition-colors">
                 Ukázková pozvánka
               </a>
@@ -170,7 +173,8 @@ export default function NavodPage() {
             <h2 className="font-serif text-2xl md:text-3xl text-charcoal mb-3">Nevíte si rady?</h2>
             <p className="text-charcoal/60 max-w-xl mx-auto mb-6 leading-relaxed">
               Odpovězte na e-mail s přístupem do správy nebo nám napište. Podívejte se na{' '}
-              <Link href="/pozvanka-ukazka" className="text-wine underline underline-offset-4">ukázku pozvánky v obálce s pečetí</Link>.
+              <Link href="/pozvanka-ukazka" className="text-wine underline underline-offset-4">ukázku pozvánky v obálce s pečetí</Link>{' '}nebo{' '}
+              <Link href="/pozvanka-ukazka-skrin" className="text-wine underline underline-offset-4">ukázku pozvánky ve starožitné skříni</Link>.
               Šablony pozvánek si můžete prohlédnout{' '}
               <a href={TEMPLATES_URL} className="text-wine underline underline-offset-4">tady</a>.
             </p>

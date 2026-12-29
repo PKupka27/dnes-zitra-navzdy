@@ -172,7 +172,7 @@ function CornerFlower({ cx, cy, s, rot, fill }: { cx: number; cy: number; s: num
   return (
     <g transform={`translate(${cx} ${cy}) rotate(${rot}) scale(${s})`}>
       {[0, 60, 120, 180, 240, 300].map((a) => (
-        <ellipse key={a} cx="0" cy="-9" rx="6.5" ry="9.5" transform={`rotate(${a})`} fill={fill} stroke="#d9cdb6" strokeWidth="0.6" />
+        <ellipse key={a} cx="0" cy="-9" rx="6.5" ry="9.5" transform={`rotate(${a})`} fill={fill} stroke="#b78b74" strokeWidth="0.6" />
       ))}
       <circle r="4" fill="#e3cfa3" />
       <circle r="1.8" fill="#c9a86e" />
@@ -203,20 +203,20 @@ function CornerArt() {
           <ellipse key={i} cx={x} cy={y} rx="3" ry="6" transform={`rotate(${i * 40} ${x} ${y})`} />
         ))}
       </g>
-      <CornerFlower cx={62} cy={52} s={2.1} rot={10} fill="#fbf7ee" />
-      <CornerFlower cx={118} cy={22} s={1.2} rot={30} fill="#f8f2e6" />
-      <CornerFlower cx={24} cy={118} s={1.3} rot={-15} fill="#f8f2e6" />
-      <CornerFlower cx={96} cy={92} s={0.9} rot={0} fill="#fbf7ee" />
+      <CornerFlower cx={62} cy={52} s={2.1} rot={10} fill="#d8ae99" />
+      <CornerFlower cx={118} cy={22} s={1.2} rot={30} fill="#c99b85" />
+      <CornerFlower cx={24} cy={118} s={1.3} rot={-15} fill="#c99b85" />
+      <CornerFlower cx={96} cy={92} s={0.9} rot={0} fill="#d8ae99" />
     </>
   );
 }
 
-/** Květinové rohy pozvánky (krémové květy, zelené listy). Rohy vzniknou zrcadlením. */
+/** Květiny na pozvánce: dvě protilehlé kytice, vpravo nahoře a vlevo dole. */
 export function FloralCorners() {
   return (
     <>
-      {(["tl", "tr", "bl", "br"] as const).map((c) => (
-        <svg key={c} className={`pu-corner pu-corner-${c}`} viewBox="0 0 200 200" aria-hidden="true">
+      {(["tr", "bl"] as const).map((c) => (
+        <svg key={c} className={'pu-corner pu-corner-' + c} viewBox="0 0 200 200" aria-hidden="true">
           <CornerArt />
         </svg>
       ))}
@@ -224,18 +224,32 @@ export function FloralCorners() {
   );
 }
 
-/** Tenký rámeček s vyklenutými (obloukovými) rohy. */
-export function ArchFrame() {
+/** Tenký rámeček se zkosenými rohy. */
+export function ChamferFrame() {
   return (
     <svg className="pu-frame" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true">
       <path
-        d="M14 3 H86 C 86 9, 91 14, 97 14 V136 C 91 136, 86 141, 86 147 H14 C 14 141, 9 136, 3 136 V14 C 9 14, 14 9, 14 3 Z"
+        d="M5 .5 H95 L99.5 5 V145 L95 149.5 H5 L.5 145 V5 Z"
         fill="none"
-        stroke="#cbb48c"
-        strokeWidth="0.45"
+        stroke="#a98756"
+        strokeWidth="1"
         vectorEffect="non-scaling-stroke"
-        opacity="0.9"
       />
     </svg>
+  );
+}
+
+/** Propletené iniciály v kruhu. */
+export function Monogram({ initials }: { initials: [string, string] }) {
+  return (
+    <span className="pu-mono">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="47" fill="none" stroke="#a98756" strokeWidth="1.5" />
+        <circle cx="50" cy="50" r="41.5" fill="none" stroke="#cdb791" strokeWidth="1" />
+        <text x="62" y="67" textAnchor="middle" className="pu-mono-second">{initials[1]}</text>
+        <text x="37" y="62" textAnchor="middle" className="pu-mono-first">{initials[0]}</text>
+      </svg>
+      <span className="sr-only">{initials[0]} {initials[1]}</span>
+    </span>
   );
 }
