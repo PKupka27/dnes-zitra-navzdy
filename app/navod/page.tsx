@@ -130,10 +130,13 @@ export default function NavodPage() {
             <p className="text-charcoal/60 mt-5 max-w-2xl mx-auto text-base md:text-lg leading-relaxed">
               Všechno nastavíte sami ve správě alba, z mobilu i z počítače. Tady je postup krok za krokem.
             </p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+            <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3 justify-center">
               <a href={DEMO_SITE_URL} className="rounded-full bg-wine px-7 py-3 text-sm font-medium text-white hover:bg-wine-dark transition-colors">
                 Ukázkový web pro hosty
               </a>
+              <Link href="/pozvanka-ukazka" className="rounded-full border border-wine/30 px-7 py-3 text-sm font-medium text-wine hover:bg-white transition-colors">
+                Pozvánka v obálce s pečetí
+              </Link>
               <a href={DEMO_INVITATION_URL} className="rounded-full border border-wine/30 px-7 py-3 text-sm font-medium text-wine hover:bg-white transition-colors">
                 Ukázková pozvánka
               </a>
@@ -166,7 +169,9 @@ export default function NavodPage() {
           <section className="rounded-2xl bg-champagne-light p-8 md:p-10 text-center">
             <h2 className="font-serif text-2xl md:text-3xl text-charcoal mb-3">Nevíte si rady?</h2>
             <p className="text-charcoal/60 max-w-xl mx-auto mb-6 leading-relaxed">
-              Odpovězte na e-mail s přístupem do správy nebo nám napište. Šablony pozvánek si můžete prohlédnout{' '}
+              Odpovězte na e-mail s přístupem do správy nebo nám napište. Podívejte se na{' '}
+              <Link href="/pozvanka-ukazka" className="text-wine underline underline-offset-4">ukázku pozvánky v obálce s pečetí</Link>.
+              Šablony pozvánek si můžete prohlédnout{' '}
               <a href={TEMPLATES_URL} className="text-wine underline underline-offset-4">tady</a>.
             </p>
             <Link href="/#kontakt" className="inline-block rounded-full bg-wine px-7 py-3 text-sm font-medium text-white hover:bg-wine-dark transition-colors">

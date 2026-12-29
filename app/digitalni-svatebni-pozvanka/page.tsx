@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { CalendarCheck, Link2, MapPin, Palette, Smartphone, Users } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
@@ -144,8 +145,11 @@ export default function DigitalniPozvankaPage() {
               Na pozvánce potvrdí účast a počet lidí a najde odkaz na web s programem, mapou, ubytováním a dress codem.
               Celé to stojí {PRICE} jednorázově ({PRICE_NOTE}).
             </p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-              <a href={DEMO_URL} className="rounded-full bg-wine px-7 py-3 text-sm font-medium text-white hover:bg-wine-dark transition-colors">
+            <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3 justify-center">
+              <Link href="/pozvanka-ukazka" className="rounded-full bg-wine px-7 py-3 text-sm font-medium text-white hover:bg-wine-dark transition-colors">
+                Pozvánka v obálce s pečetí
+              </Link>
+              <a href={DEMO_URL} className="rounded-full border border-wine/30 px-7 py-3 text-sm font-medium text-wine hover:bg-white transition-colors">
                 Prohlédnout šablony pozvánek
               </a>
               <a href={`${SITE_URL}/web-ukazka/pozvanka`} className="rounded-full border border-wine/30 px-7 py-3 text-sm font-medium text-wine hover:bg-white transition-colors">
@@ -158,13 +162,45 @@ export default function DigitalniPozvankaPage() {
                 Chci pozvánky
               </Link>
             </div>
-            <p className="mt-5 text-sm text-charcoal/60">
-              Novinka:{' '}
-              <a href={`${SITE_URL}/pozvanka-ukazka`} className="text-wine underline underline-offset-2 hover:text-wine/70">
-                ukázka animované pozvánky v obálce s pečetí
-              </a>
-            </p>
           </div>
+
+          <section id="ukazky-pozvanek" aria-labelledby="ukazky-pozvanek-heading" className="mb-16">
+            <h2 id="ukazky-pozvanek-heading" className="font-serif text-2xl md:text-3xl text-charcoal text-center mb-8">Ukázky pozvánek</h2>
+            <ul className="grid md:grid-cols-[1.4fr_1fr] gap-6" role="list">
+              <li className="md:row-span-2">
+                <Link href="/pozvanka-ukazka" className="group flex h-full flex-col overflow-hidden rounded-2xl border border-wine/10 bg-white shadow-sm hover:shadow-md transition-shadow">
+                  <Image
+                    src="/pozvanka-obalka-nahled.webp"
+                    alt="Šalvějově zelená obálka s pečetí a otevřená pozvánka Kláry a Ondřeje"
+                    width={1000}
+                    height={800}
+                    sizes="(min-width: 768px) 520px, 100vw"
+                    className="h-72 sm:h-80 w-full bg-[#e8e4d6] object-contain"
+                    priority
+                  />
+                  <div className="p-5">
+                    <h3 className="font-serif text-xl text-charcoal">Pozvánka v obálce s pečetí</h3>
+                    <p className="mt-1 text-sm text-charcoal/65">Klepněte na pečeť a obálka se otevře. Barvu obálky si můžete přepnout.</p>
+                    <span className="mt-3 inline-block text-sm text-wine group-hover:underline">Otevřít ukázku →</span>
+                  </div>
+                </Link>
+              </li>
+              <li>
+                <a href={`${SITE_URL}/web-ukazka/pozvanka`} className="group flex h-full min-h-32 flex-col justify-center rounded-2xl border border-wine/10 bg-white/70 p-6 hover:shadow-md transition-shadow">
+                  <h3 className="font-serif text-xl text-charcoal">Osobní pozvánka s odpovědí</h3>
+                  <p className="mt-1 text-sm text-charcoal/65">Vyzkoušejte si, jak host potvrdí účast a vybere jídlo.</p>
+                  <span className="mt-3 inline-block text-sm text-wine group-hover:underline">Vyzkoušet pozvánku →</span>
+                </a>
+              </li>
+              <li>
+                <a href={DEMO_URL} className="group flex h-full min-h-32 flex-col justify-center rounded-2xl border border-wine/10 bg-white/70 p-6 hover:shadow-md transition-shadow">
+                  <h3 className="font-serif text-xl text-charcoal">Šablony pozvánek</h3>
+                  <p className="mt-1 text-sm text-charcoal/65">Prohlédněte si 12 vzhledů pozvánky, světlých i tmavých.</p>
+                  <span className="mt-3 inline-block text-sm text-wine group-hover:underline">Zobrazit šablony →</span>
+                </a>
+              </li>
+            </ul>
+          </section>
 
           <ul className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 mb-16" role="list">
             {features.map(({ Icon, title, text }) => (
