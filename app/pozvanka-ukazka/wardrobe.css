@@ -1,0 +1,111 @@
+/* Starožitná dubová skříň. Vlastní kresba SVG + CSS. */
+.pu-scene.pu-scene-wardrobe {
+  width: min(100%, 500px);
+  aspect-ratio: 400 / 620;
+  background:
+    radial-gradient(ellipse at 50% 35%, #f7efe1 0%, #e9dcc7 55%, #d8c5aa 100%);
+}
+.pu-scene-wardrobe .pu-card-wrap {
+  inset: auto;
+  z-index: 2;
+  padding: 0;
+  background: transparent;
+}
+.pu-scene-wardrobe .pu-card {
+  box-shadow: 0 5px 18px rgba(30, 17, 8, .5);
+  transform: rotate(-1deg);
+  transition: transform 2.2s cubic-bezier(.2,.7,.25,1) .35s;
+}
+.pu-scene-wardrobe[data-open="true"] .pu-card { transform: rotate(0); }
+
+.pu-w-cabinet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+.pu-w-doors {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  perspective: 1100px;
+  perspective-origin: 50% 45%;
+  pointer-events: none;
+}
+.pu-w-door {
+  position: absolute;
+  transform-style: preserve-3d;
+  transition: transform 2.4s cubic-bezier(.45,.05,.2,1) .4s;
+  will-change: transform;
+}
+.pu-w-door-left { transform-origin: left center; }
+.pu-w-door-right { transform-origin: right center; }
+.pu-w-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: #8b4c26;
+}
+.pu-w-face > svg { display: block; width: 100%; height: 100%; }
+.pu-w-back {
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.pu-scene-wardrobe[data-open="true"] .pu-w-door-left { transform: rotateY(-100deg); }
+.pu-scene-wardrobe[data-open="true"] .pu-w-door-right { transform: rotateY(100deg); }
+.pu-scene-wardrobe[data-open="false"] .pu-w-door {
+  transition: transform 1.2s cubic-bezier(.45,.05,.2,1);
+}
+
+.pu-w-handle, .pu-w-lock {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max(44px, 34%);
+  height: 17%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  border-radius: 12px;
+  -webkit-tap-highlight-color: transparent;
+}
+.pu-w-handle { top: 38%; }
+.pu-w-handle-left { right: -2%; }
+.pu-w-handle-right { left: -2%; }
+.pu-w-lock { top: 55%; left: -2%; height: 18%; }
+.pu-w-handle svg { width: 12cqw; height: 17cqw; filter: drop-shadow(1px 2px 1px rgba(40,20,8,.55)); transition: transform .2s ease; }
+.pu-w-lock svg { width: 13cqw; height: 21cqw; filter: drop-shadow(1px 2px 1px rgba(40,20,8,.55)); }
+.pu-w-handle:hover svg { transform: scale(1.08); }
+.pu-w-handle:focus-visible, .pu-w-lock:focus-visible { outline: 3px solid #fff8e8; outline-offset: 1px; }
+.pu-w-key {
+  transform-box: view-box;
+  transform-origin: 24px 28px;
+  transition: transform .35s ease;
+}
+.pu-scene-wardrobe[data-open="true"] .pu-w-key { transform: rotate(-85deg); }
+.pu-scene-wardrobe[data-open="true"] .pu-w-handle,
+.pu-scene-wardrobe[data-open="true"] .pu-w-lock { pointer-events: none; }
+
+.pu-w-hint {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 14px;
+  color: #5b4630;
+  min-height: 21px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pu-w-door, .pu-w-key, .pu-w-handle svg,
+  .pu-scene-wardrobe .pu-card,
+  .pu-scene-wardrobe[data-open="false"] .pu-w-door {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -2,7 +2,8 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { ArchFrame, FloralCorners, NOISE_URI, ReliefLayer, WaxSeal } from './art';
+import { ChamferFrame, FloralCorners, Monogram, NOISE_URI, ReliefLayer, WaxSeal } from './art';
+import { Wardrobe, WARDROBE_CARD_STYLE } from './Wardrobe';
 import './pozvanka.css';
 
 /** Údaje na pozvánce (HTML šablona). */
@@ -27,6 +28,8 @@ export type InvitationCardSource =
   | { kind: 'template'; content: InvitationContent }
   | { kind: 'image'; src: string; alt: string };
 
+export type InvitationVariant = 'envelope' | 'wardrobe';
+
 export type EnvelopeColor = { id: string; name: string; color: string };
 
 export const ENVELOPE_COLORS: EnvelopeColor[] = [
@@ -40,42 +43,62 @@ export const ENVELOPE_COLORS: EnvelopeColor[] = [
 
 const OPEN_MS = 4600;
 
-function TemplateCard({ c }: { c: InvitationContent }) {
+function TemplateCard({ c, flowers }: { c: InvitationContent; flowers: boolean }) {
   return (
     <>
-      <FloralCorners />
-      <ArchFrame />
+      {flowers && <FloralCorners />}
+      <ChamferFrame />
       <div className="pu-card-body">
-        <p className="pu-mono">
-          {c.monogram[0]}<span>|</span>{c.monogram[1]}
+        <p className="pu-greeting">Pozvánka na svatbu</p>
+        <p className="pu-names">
+          <span className="pu-name">{c.name1}</span>
+          <span className="pu-name pu-name-second"><span className="pu-amp">&amp;</span>{c.name2}</span>
         </p>
         <p className="pu-intro">
           {c.intro.map((line, i) => (
             <span key={i} className="block">{line}</span>
           ))}
         </p>
-        <p className="pu-names">
-          {c.name1}
-          <span className="pu-amp">a</span>
-          {c.name2}
-        </p>
-        <p className="pu-day">{c.day}</p>
-        <p className="pu-date">
-          <span>{c.date[0]}</span><i /><span>{c.date[1]}</span><i /><span>{c.date[2]}</span>
-        </p>
-        <p className="pu-time">{c.time}</p>
-        <span className="pu-rule" />
-        <p className="pu-place">{c.place}</p>
-        {c.address && <p className="pu-address">{c.address}</p>}
+
+        <div className="pu-venue">
+          <span className="pu-dot" aria-hidden="true" />
+          <p className="pu-place">{c.place}</p>
+          {c.address && <p className="pu-address">{c.address}</p>}
+        </div>
+
+        <div className="pu-when">
+          <span className="pu-date-number">{c.date[0]}</span>
+          <div className="pu-date-details">
+            <p className="pu-date">{c.date[1]} {c.date[2]}</p>
+            <p className="pu-day">{c.day}</p>
+            <p className="pu-time">{c.time}</p>
+          </div>
+        </div>
+
+        <div className="pu-signature">
+          <span className="pu-rule" />
+          <Monogram initials={c.monogram} />
+          <span className="pu-rule" />
+        </div>
         <p className="pu-closing">{c.closing}</p>
       </div>
     </>
   );
 }
 
-export function AnimatedInvitation({ card, rsvpHref }: { card: InvitationCardSource; rsvpHref: string }) {
+export function AnimatedInvitation({
+  card,
+  rsvpHref,
+  variant = 'envelope',
+}: {
+  card: InvitationCardSource;
+  rsvpHref: string;
+  variant?: InvitationVariant;
+}) {
+  const wardrobe = variant === 'wardrobe';
   const [open, setOpen] = useState(false);
   const [revealed, setRevealed] = useState(false);
+  const [flowers, setFlowers] = useState(true);
   const [colorId, setColorId] = useState(ENVELOPE_COLORS[0].id);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const color = ENVELOPE_COLORS.find((c) => c.id === colorId) ?? ENVELOPE_COLORS[0];
@@ -86,7 +109,7 @@ export function AnimatedInvitation({ card, rsvpHref }: { card: InvitationCardSou
     if (open) return;
     setOpen(true);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    timer.current = setTimeout(() => setRevealed(true), reduced ? 0 : OPEN_MS);
+    timer.current = setTimeout(() => setRevealed(true), reduced ? 0 : wardrobe ? 2900 : OPEN_MS);
   };
 
   const closeEnvelope = () => {
@@ -103,20 +126,24 @@ export function AnimatedInvitation({ card, rsvpHref }: { card: InvitationCardSou
   return (
     <div>
       <div
-        className="pu-scene"
+        className={wardrobe ? "pu-scene pu-scene-wardrobe" : "pu-scene"}
         data-open={open ? 'true' : 'false'}
         style={{ '--env': color.color, '--pu-noise': NOISE_URI } as CSSProperties}
       >
-        <div className="pu-card-wrap">
-          <div className="pu-card" role="img" aria-label={cardLabel} aria-hidden={!open}>
+        <div className="pu-card-wrap" style={wardrobe ? WARDROBE_CARD_STYLE : undefined}>
+          <div className="pu-card" data-flowers={card.kind === 'template' && flowers ? 'true' : 'false'} role="img" aria-label={cardLabel} aria-hidden={!open}>
             {card.kind === 'image' ? (
               <img className="pu-card-img" src={card.src} alt="" />
             ) : (
-              <TemplateCard c={card.content} />
+              <TemplateCard c={card.content} flowers={flowers} />
             )}
           </div>
         </div>
 
+        {wardrobe ? (
+          <Wardrobe open={open} onOpen={openEnvelope} />
+        ) : (
+          <>
         <div className="pu-panel pu-panel-left" aria-hidden="true">
           <ReliefLayer id="pu-relief-l" side="left" />
         </div>
@@ -137,8 +164,23 @@ export function AnimatedInvitation({ card, rsvpHref }: { card: InvitationCardSou
         <p className="pu-hint" aria-hidden="true">
           <span>Klepněte na pečeť</span>
         </p>
+          </>
+        )}
       </div>
 
+
+      {wardrobe && !open && <p className="pu-w-hint" aria-hidden="true">Klepněte na klíček</p>}
+
+      {card.kind === 'template' && (
+        <div className="mt-5 text-center">
+          <div className="pu-switch" role="group" aria-label="Výzdoba pozvánky">
+            <button type="button" aria-pressed={flowers} onClick={() => setFlowers(true)}>S květinami</button>
+            <button type="button" aria-pressed={!flowers} onClick={() => setFlowers(false)}>Bez květin</button>
+          </div>
+        </div>
+      )}
+
+      {!wardrobe && (
       <div className="mt-6 text-center">
         <p className="text-sm text-[#5b5044] mb-3" id="pu-palette-label">Barva obálky</p>
         <div className="pu-palette" role="radiogroup" aria-labelledby="pu-palette-label">
@@ -158,6 +200,8 @@ export function AnimatedInvitation({ card, rsvpHref }: { card: InvitationCardSou
         </div>
         <p className="mt-2 text-xs text-[#7a6e60]">{color.name}</p>
       </div>
+
+      )}
 
       <div
         className={`mt-8 flex flex-col items-center gap-3 transition-opacity duration-700 ${
@@ -186,10 +230,10 @@ export function AnimatedInvitation({ card, rsvpHref }: { card: InvitationCardSou
           tabIndex={revealed ? 0 : -1}
           className="mt-1 text-xs text-[#7a6e60] underline underline-offset-4"
         >
-          Zavřít obálku a pustit znovu
+          {wardrobe ? 'Zavřít skříň a pustit znovu' : 'Zavřít obálku a pustit znovu'}
         </button>
       </div>
-      <p className="sr-only" aria-live="polite">{revealed ? 'Obálka je otevřená, pozvánka je vidět.' : ''}</p>
+      <p className="sr-only" aria-live="polite">{revealed ? (wardrobe ? 'Skříň je otevřená, pozvánka je vidět.' : 'Obálka je otevřená, pozvánka je vidět.') : ''}</p>
     </div>
   );
 }
