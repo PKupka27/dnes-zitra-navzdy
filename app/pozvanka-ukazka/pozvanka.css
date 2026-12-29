@@ -1,0 +1,310 @@
+/* Ukázková animovaná pozvánka: obálka se dvěma reliéfními deskami a pečetí.
+   Barva obálky = --env (nastavuje přepínač palety). Odvozené odstíny se počítají z --env. */
+
+.pu-page {
+  --pu-bronze: #9a7440;
+  --pu-bronze-dark: #7a5a2e;
+  --pu-paper: #f6f0e4;
+  min-height: 100vh;
+  background: #efe8dc;
+  color: #3a332b;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* ── Scéna ─────────────────────────────────────────────────────────────── */
+.pu-scene {
+  --env: #a9b596;
+  --env-light: color-mix(in srgb, var(--env) 78%, #ffffff);
+  --env-mid: var(--env);
+  --env-dark: color-mix(in srgb, var(--env) 72%, #2b2a22);
+  --env-deep: color-mix(in srgb, var(--env) 55%, #1f1e18);
+  --pu-dur: 4.6s;
+  --pu-ease: cubic-bezier(0.62, 0.02, 0.24, 1);
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 9 / 14;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e9e1d2;
+  box-shadow: 0 18px 50px -22px rgba(60, 45, 25, 0.45);
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+/* ── Pozvánka (karta) ──────────────────────────────────────────────────── */
+.pu-card-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5cqw;
+  background:
+    radial-gradient(ellipse at 50% 40%, #f1ebdf 0%, #e4dccb 100%);
+}
+.pu-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 3px;
+  background-color: var(--pu-paper);
+  box-shadow: 0 2px 10px rgba(80, 60, 30, 0.12);
+  color: var(--pu-bronze-dark);
+}
+/* akvarelový papír: jemný šum + skvrny */
+.pu-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse at 20% 15%, rgba(190, 165, 120, 0.13), transparent 45%),
+    radial-gradient(ellipse at 80% 85%, rgba(170, 150, 110, 0.14), transparent 50%),
+    radial-gradient(ellipse at 70% 30%, rgba(210, 190, 150, 0.12), transparent 40%),
+    var(--pu-noise);
+  background-size: auto, auto, auto, 180px 180px;
+  mix-blend-mode: multiply;
+}
+.pu-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--pu-paper);
+}
+.pu-frame {
+  position: absolute;
+  inset: 4.5cqw;
+  pointer-events: none;
+}
+.pu-corner {
+  position: absolute;
+  width: 46cqw;
+  height: auto;
+  pointer-events: none;
+}
+.pu-corner-tl { top: 0; left: 0; }
+.pu-corner-tr { top: 0; right: 0; transform: scaleX(-1); }
+.pu-corner-bl { bottom: 0; left: 0; transform: scaleY(-1); }
+.pu-corner-br { bottom: 0; right: 0; transform: scale(-1, -1); }
+
+.pu-card-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12cqw 13cqw;
+  text-align: center;
+  color: var(--pu-bronze);
+}
+.pu-mono {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 7.2cqw;
+  letter-spacing: 0.18em;
+  color: var(--pu-bronze-dark);
+}
+.pu-mono span { margin: 0 0.25em; opacity: 0.7; font-weight: 300; }
+.pu-intro {
+  margin-top: 4.5cqw;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 2.55cqw;
+  line-height: 1.7;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+.pu-names {
+  margin-top: 3cqw;
+  font-family: var(--font-pinyon), "Pinyon Script", cursive;
+  font-size: 17cqw;
+  line-height: 0.95;
+  color: #8f6a36;
+}
+.pu-names .pu-amp {
+  display: block;
+  font-size: 0.55em;
+  line-height: 1.1;
+  margin: 0.5cqw 0;
+}
+.pu-day {
+  margin-top: 4.5cqw;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 2.9cqw;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+}
+.pu-date {
+  margin-top: 1.6cqw;
+  display: flex;
+  align-items: center;
+  gap: 2.6cqw;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 3.6cqw;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.pu-date i {
+  display: inline-block;
+  width: 1px;
+  height: 4.2cqw;
+  background: currentColor;
+  opacity: 0.6;
+}
+.pu-time {
+  margin-top: 1.8cqw;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 2.9cqw;
+  letter-spacing: 0.2em;
+}
+.pu-rule {
+  margin-top: 3.2cqw;
+  width: 30cqw;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+  opacity: 0.6;
+}
+.pu-place {
+  margin-top: 3cqw;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 3.1cqw;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+.pu-address {
+  margin-top: 1cqw;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 2.4cqw;
+  letter-spacing: 0.12em;
+  opacity: 0.85;
+}
+.pu-closing {
+  margin-top: 4.5cqw;
+  font-family: var(--font-pinyon), "Pinyon Script", cursive;
+  font-size: 7.5cqw;
+  line-height: 1;
+  color: #8f6a36;
+}
+
+/* ── Desky obálky ──────────────────────────────────────────────────────── */
+.pu-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 3;
+  background:
+    linear-gradient(90deg, var(--env-dark) 0%, var(--env-mid) 8%, var(--env-light) 50%, var(--env-mid) 92%, var(--env-dark) 100%);
+  transition: transform var(--pu-dur) var(--pu-ease);
+  will-change: transform;
+}
+.pu-panel-left {
+  left: 0;
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.35), 6px 0 14px -6px rgba(30, 30, 20, 0.45);
+}
+.pu-panel-right {
+  right: 0;
+  box-shadow: inset 1px 0 0 rgba(40, 40, 30, 0.25), -6px 0 14px -6px rgba(30, 30, 20, 0.35);
+}
+.pu-scene[data-open="true"] .pu-panel-left { transform: translateX(-104%); }
+.pu-scene[data-open="true"] .pu-panel-right { transform: translateX(104%); }
+
+/* reliéfní botanický vzor: stejná kresba 2× posunutá (světlo + stín) = emboss */
+.pu-relief {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.pu-relief-hi { transform: translate(-0.7px, -1px); opacity: 0.9; }
+.pu-relief-lo { transform: translate(0.8px, 1.1px); opacity: 0.5; }
+.pu-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--pu-noise);
+  background-size: 160px 160px;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+}
+
+/* ── Pečeť ─────────────────────────────────────────────────────────────── */
+.pu-seal {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  width: 27cqw;
+  height: 27cqw;
+  margin: -13.5cqw 0 0 -13.5cqw;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.35s ease, filter 0.35s ease, opacity 0.8s ease 3.2s;
+}
+.pu-seal svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 3px 4px rgba(40, 25, 10, 0.45)); }
+.pu-seal:hover { transform: scale(1.04); }
+.pu-seal:focus-visible { outline: 3px solid #ffffff; outline-offset: 4px; }
+.pu-scene[data-open="false"] .pu-seal { animation: pu-pulse 2.6s ease-in-out infinite; }
+.pu-scene[data-open="true"] .pu-seal {
+  /* pečeť zůstává na levé desce a odjede s ní */
+  /* levá deska odjede o 104 % své šířky (= 52 % scény); pečeť s ní, a navíc se celá schová za okraj */
+  transform: translateX(-66cqw);
+  transition: transform var(--pu-dur) var(--pu-ease), opacity 0.8s ease 3.2s;
+  animation: none;
+  pointer-events: none;
+}
+@keyframes pu-pulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.08); }
+}
+
+.pu-hint {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  right: 0;
+  top: calc(50% + 17cqw);
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.pu-hint span {
+  display: inline-block;
+  padding: 0.45em 1.1em;
+  border-radius: 999px;
+  background: rgba(255, 252, 245, 0.82);
+  color: #5b4630;
+  font-size: 3.4cqw;
+  letter-spacing: 0.08em;
+  box-shadow: 0 2px 8px rgba(40, 30, 15, 0.18);
+}
+.pu-scene[data-open="true"] .pu-hint { opacity: 0; }
+
+/* ── Omezený pohyb ─────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .pu-panel, .pu-seal, .pu-hint { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  .pu-seal { animation: none !important; }
+}
+
+/* ── Paleta ────────────────────────────────────────────────────────────── */
+.pu-palette { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.pu-swatch {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 1px rgba(80, 60, 30, 0.25);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.pu-swatch:hover { transform: scale(1.08); }
+.pu-swatch[aria-checked="true"] { box-shadow: 0 0 0 2px #6b4a2a; }
+.pu-swatch:focus-visible { outline: 2px solid #6b4a2a; outline-offset: 3px; }

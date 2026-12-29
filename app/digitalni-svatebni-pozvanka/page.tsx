@@ -158,6 +158,12 @@ export default function DigitalniPozvankaPage() {
                 Chci pozvánky
               </Link>
             </div>
+            <p className="mt-5 text-sm text-charcoal/60">
+              Novinka:{' '}
+              <a href={`${SITE_URL}/pozvanka-ukazka`} className="text-wine underline underline-offset-2 hover:text-wine/70">
+                ukázka animované pozvánky v obálce s pečetí
+              </a>
+            </p>
           </div>
 
           <ul className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 mb-16" role="list">
