@@ -250,6 +250,8 @@ export default function CenikPage() {
             Web pro hosty a pozvánky:{' '}
             <a href={`${SITE_URL}/web-ukazka`} className="text-wine underline underline-offset-2 hover:text-wine/70">ukázkový web</a>
             {' · '}
+            <a href={`${SITE_URL}/pozvanka-ukazka`} className="text-wine underline underline-offset-2 hover:text-wine/70">ukázka pozvánky v obálce s pečetí</a>
+            {' · '}
             <a href={`${SITE_URL}/web-ukazka/pozvanka`} className="text-wine underline underline-offset-2 hover:text-wine/70">ukázková pozvánka</a>
             {' · '}
             <Link href="/navod" className="text-wine underline underline-offset-2 hover:text-wine/70">návod ke správě</Link>

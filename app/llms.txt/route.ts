@@ -63,7 +63,7 @@ Páry, které mají web před svatbou, dostanou na album slevu 15 % (nabídka pl
 - Pozvánka odkazuje na samostatný web pro hosty: program s časy a místy, odkazy na mapu, ubytování, doprava, parkování, dress code, kontakty.
 - 12 šablon pozvánek, optimalizováno pro mobil, odkazy se posílají např. přes WhatsApp nebo SMS.
 - Pozvánky jsou součástí svatebního webu před svatbou za 690 Kč jednorázově (zaváděcí cena 490 Kč do 31. 3. 2027). V balíčku s albem: BASIC + pozvánky 1 890 Kč, STANDARD + pozvánky 2 790 Kč, u PREMIUM jsou v ceně. Po svatbě se na stejné adrese může zobrazit digitální svatební album.
-- Podrobnosti: [Digitální svatební pozvánka](${SITE_URL}/digitalni-svatebni-pozvanka), ukázky šablon: [${SITE_URL}/pozvanky-ukazka](${SITE_URL}/pozvanky-ukazka), ukázkový web pro hosty (smyšlený pár): [${SITE_URL}/web-ukazka](${SITE_URL}/web-ukazka), ukázková osobní pozvánka: [${SITE_URL}/web-ukazka/pozvanka](${SITE_URL}/web-ukazka/pozvanka)
+- Podrobnosti: [Digitální svatební pozvánka](${SITE_URL}/digitalni-svatebni-pozvanka), ukázka animované pozvánky v obálce s pečetí: [${SITE_URL}/pozvanka-ukazka](${SITE_URL}/pozvanka-ukazka), ukázky šablon: [${SITE_URL}/pozvanky-ukazka](${SITE_URL}/pozvanky-ukazka), ukázkový web pro hosty (smyšlený pár): [${SITE_URL}/web-ukazka](${SITE_URL}/web-ukazka), ukázková osobní pozvánka: [${SITE_URL}/web-ukazka/pozvanka](${SITE_URL}/web-ukazka/pozvanka)
 - Návod ke správě alba, webu pro hosty a pozvánek: [${SITE_URL}/navod](${SITE_URL}/navod)
 
 ## Časté dotazy (výběr)
