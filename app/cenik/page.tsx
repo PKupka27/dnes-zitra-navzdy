@@ -268,8 +268,9 @@ export default function CenikPage() {
           <p className="text-center text-charcoal/50 text-xs mt-2 max-w-xl mx-auto">{DOMAIN_NOTE}</p>
 
           <p className="text-center text-charcoal/65 text-sm mt-4 max-w-xl mx-auto">
-            K prvnímu výročí svatby vám pošleme připomínku a hosté mohou přidat nové vzkazy a fotky,
-            včetně soukromých vzkazů jen pro vás. U balíčku BASIC je k tomu potřeba prodloužit hosting.{' '}
+            Součástí alba jsou skryté vzkazy ze svatby odemčené na 1. výročí, novinky od páru pro hosty
+            a výroční vzkazy se souhrnem e-mailem (pro 1., 2. i 5. výročí podle délky hostingu).
+            U balíčku BASIC je k tomu potřeba prodloužit hosting.{' '}
             <Link href="/#cim-se-lisime" className="text-wine underline underline-offset-2 hover:text-wine/70">
               Čím se lišíme
             </Link>
