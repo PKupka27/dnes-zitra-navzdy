@@ -78,8 +78,18 @@ export default function HeroSection() {
           </a>
         </div>
 
+        <p className="mt-8 flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-6 text-sm">
+          <a href="#cim-se-lisime" className="text-wine underline underline-offset-4 hover:text-wine-dark">
+            Čím se naše album liší
+          </a>
+          <span className="hidden sm:inline text-charcoal/30" aria-hidden="true">|</span>
+          <a href="#pozvanky" className="text-wine underline underline-offset-4 hover:text-wine-dark">
+            Digitální svatební pozvánky
+          </a>
+        </p>
+
         {/* Micro social proof */}
-        <p className="mt-10 text-charcoal/38 text-xs tracking-wide">
+        <p className="mt-5 text-charcoal/38 text-xs tracking-wide">
           Zaváděcí cena pro prvních 10 párů &nbsp;·&nbsp; Bez technických znalostí
         </p>
       </div>

@@ -2,6 +2,8 @@ import Link from 'next/link';
 import LogoDZN from '@/components/LogoDZN';
 import HeroSection from '@/components/HeroSection';
 import FeaturesSection from '@/components/FeaturesSection';
+import DifferencesSection from '@/components/DifferencesSection';
+import InvitationsSection from '@/components/InvitationsSection';
 import TemplatesSection from '@/components/TemplatesSection';
 import ProblemSolutionSection from '@/components/ProblemSolutionSection';
 import HowItWorksSection from '@/components/HowItWorksSection';
@@ -137,6 +139,8 @@ export default function HomePage() {
       {/* ─── Main content ─────────────────────────────────────────────── */}
       <main id="main-content" role="main">
         <HeroSection />
+        <DifferencesSection />
+        <InvitationsSection />
         <PreviewSection />
         <FeaturesSection />
         <TemplatesSection />
